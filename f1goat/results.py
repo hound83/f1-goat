@@ -134,6 +134,9 @@ def _fit_fold(rows, pairs, fold):
                    car_pct=car, driver_effect_pp=driver, expected_pct=expected,
                    vs_car_pp=row["finish_pct"] - car if n else None,
                    surprise_pp=row["finish_pct"] - expected if n and m else None)
+    # Include constructors with no finisher in the evaluation fold. Their
+    # training evidence still determines which cars belong to the top three.
+    return {key: 50 + car_total[key] / (n + _CAR_PENALTY) for key,n in car_n.items()}
 
 
 def estimate(db: sqlite3.Connection) -> dict:

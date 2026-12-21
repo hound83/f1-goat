@@ -2,7 +2,7 @@
 
 Hoeveel van een prestatie kun je aan de coureur toeschrijven? Dit onderzoeksproject onderzoekt die vraag vanuit drie kanten. Kwalificaties laten zien hoe snel teamgenoten over één ronde zijn. Reeksen van vijf en tien ronden laten zien wanneer een coureur afstand nam van het veld. Het uitslagenmodel schat hoe een doorsnee coureur bij die constructeur in dat seizoen zou finishen.
 
-De eerste versie geeft die uitkomsten afzonderlijk. Een algemene ranglijst komt pas in beeld als duidelijk is hoe betrouwbaar de vergelijking tussen tijdperken is.
+Versie 0.2 combineert de uitkomsten tot één verkennende **GOAT-index**. Het interactieve rapport biedt een ranglijst, vijf wegingen, een vergelijking tussen coureurs en alle races achter de scores. De schuifregelaars herberekenen de ranglijst direct. Lees [hoe de index tot stand komt](docs/index.md).
 
 ## Gegevens
 
@@ -26,10 +26,10 @@ Gebruik Python 3.11 of hoger. Alle berekeningen draaien met de standaardbiblioth
 python -m f1goat build
 python -m unittest discover -s tests -v
 python -m f1goat summary
-python -m f1goat report f1-rapport.html
+python -m f1goat index --html f1-index.html --csv f1-index.csv
 ```
 
-De eerste opdracht haalt de vastgelegde bronnen op en maakt `data/f1.sqlite`. De rapportopdracht maakt een zelfstandig HTML-bestand voor je browser. Met een al gevulde database volstaan de laatste drie opdrachten. Gebruik `python -m f1goat --db pad/naar/f1.sqlite summary` voor een afwijkende locatie.
+De eerste opdracht haalt de vastgelegde bronnen op en maakt `data/f1.sqlite`. De laatste maakt een zelfstandig HTML-bestand en een CSV met de basisweging en alternatieve posities. Met een al gevulde database volstaan de laatste drie opdrachten. Gebruik `python -m f1goat --db pad/naar/f1.sqlite summary` voor een afwijkende locatie. Voor de eerste tien plaatsen in de terminal gebruik je `python -m f1goat index --top 10`. Het losse raceoverzicht blijft beschikbaar via `python -m f1goat report f1-rapport.html`.
 
 Na de eerste download kun je lokaal opnieuw rekenen met `python -m f1goat build --offline --replace`. Vervanging gebeurt pas na de controles. Een gewijzigde bronversie vereist een bewuste wijziging van de URL, controlesom en dekkingstests in de code.
 

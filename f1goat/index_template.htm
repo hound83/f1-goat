@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>F1 GOAT-index · 1950–2026</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#121e2c;--muted:#516479;--teal:#00745f;--line:#dce4eb;--nav:#101c2a;--orange:#ff7654;--blue:#2452a2}
+html{scroll-padding-top:12px}
+body{margin:0;color:var(--ink);background:#eff3f6;font:14px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,4vw,47px);letter-spacing:-1.6px;line-height:1.04}h2{font-size:20px;letter-spacing:-.4px}h3{font-size:15px}
+button,input,select{font:inherit;color:inherit;min-width:0}button,select{cursor:pointer}button{background:transparent;border:0;text-align:inherit;padding:0}
+input[type=search],select{border:1px solid #c9d4df;border-radius:7px;padding:8px 10px;background:white;max-width:100%}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #3e94ff;outline-offset:2px}
+.wrap{width:min(1360px,96%);margin:auto}header{background:var(--nav);color:white;padding:25px 0 23px}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.label{font-size:11px;letter-spacing:1.35px;font-weight:750;text-transform:uppercase;color:var(--muted)}
+.brand{display:flex;gap:13px;align-items:center;color:#ff987e;margin-bottom:8px}
+.brand:before{content:"";width:31px;height:16px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,var(--orange) 0 7px,transparent 7px 11px)}
+header p{color:#c8d8e6;font-size:14px;margin-top:8px}
+.ghost{color:#fff;border:1px solid #677b90;padding:9px 14px;border-radius:8px;font-weight:650}
+.ghost:hover{background:#243951}
+#podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.podium{display:flex;align-items:center;gap:12px;border-radius:8px;border:1px solid #405164;background:#1a2b3f;color:white;min-width:0;padding:14px 16px}
+.podium:first-child{background:#123d3b;border-color:#40877b}.podium:hover{border-color:white}
+.podium .pos{color:#b4c6d9;font-size:18px;font-weight:850;font-style:italic}.podium b{font-size:clamp(15px,1.4vw,21px);line-height:1.16;letter-spacing:-.4px}
+.podium strong{color:#8eefd4;font-size:24px;margin-left:auto}
+.card{background:white;border:1px solid #dae2eb;border-radius:12px;min-width:0}
+.controls{margin:16px 0;padding:16px 20px}
+#presets{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+#presets button,.compact{border:1px solid var(--line);border-radius:8px;padding:6px 11px;color:#30465d;font-size:13px;font-weight:650;background:#fff}
+#presets button:hover,.compact:hover{border-color:var(--muted)}
+#presets button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#knobs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:16px}
+#knobs label{font-size:13px;font-weight:660;min-width:0}#knobs output{color:var(--teal);font-weight:750}
+#knobs input{width:100%;margin:7px 0 0;accent-color:var(--teal);cursor:pointer;height:16px}
+#knobs label:last-child{padding-left:20px;border-left:1px solid var(--line)}#knobs label:last-child input{accent-color:var(--blue)}#knobs label:last-child output{color:var(--blue)}
+.note,footer{font-size:12.5px;line-height:1.55;color:var(--muted)}.note{margin-top:8px}
+#columns{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);align-items:start;gap:15px}
+.pad{padding:18px 19px}.heading{padding:18px 19px 13px}.heading input{font-size:13px;width:170px}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:right;white-space:nowrap}th,td{padding:9px 8px;border-bottom:1px solid #e6ecf1}
+th{font-size:11px;color:#546679;font-weight:700;background:#f6f8fa}th:first-child,td:first-child{padding-left:16px}th:last-child,td:last-child{padding-right:16px}
+.left{text-align:left}.scroll{overflow:auto;max-width:100%}#board tbody tr:hover{background:#f4f9fa}
+#board tbody tr{cursor:pointer}#board tbody tr.chosen{background:#e5f5f0;box-shadow:inset 4px 0 var(--teal)}
+#board .driver{font-size:14px;font-weight:700;letter-spacing:-.25px}.driver:hover{text-decoration:underline}
+#board td strong{font-size:15px}#board .place{font-weight:700;color:var(--muted);width:38px}
+.heat{display:inline-block;min-width:42px;padding:3px;border-radius:4px;text-align:center;font-weight:600}
+.dim{color:#718096}.good{color:var(--teal)}.bad{color:#a53622}
+#pager{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 15px}
+button:disabled{opacity:.42;cursor:default}#pageinfo{font-size:12px}
+#person{border-top:4px solid var(--teal)}#person h2{font-size:23px}
+#person .score{font-size:32px;font-weight:760;letter-spacing:-.9px;color:var(--teal)}
+#person .pad{padding-bottom:14px}.line{border-top:1px solid var(--line)}
+#person select{font-size:13px;width:185px}
+#person td,#person th{padding-top:8px;padding-bottom:8px}
+#person td:first-child,#person th:first-child{text-align:left}
+#person td b{font-weight:700}#person td small{display:block;color:var(--muted);font-size:11px}
+#scenarioGrid{display:grid;grid-template-columns:repeat(5,1fr);margin:10px 0 4px;gap:5px}
+#scenarioGrid button{text-align:center;background:#eff3f7;border-radius:7px;padding:8px 1px;color:#43586e;font-size:11px}
+#scenarioGrid b{font-size:18px;display:block;color:var(--ink)}
+#scenarioGrid button:hover{background:#d9e7f2}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:12px 17px;font-weight:700}summary:hover,a{color:var(--teal)}
+details .note{margin:0 17px 12px}.example{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 17px;border-top:1px solid #e6ecf1}
+.example:hover{background:#f3f8f8}.example small{font-size:12px;color:var(--muted);display:block}.example strong{white-space:nowrap}
+.explain{margin:16px 0 0}.explain p{margin:0 17px 12px;max-width:1100px;line-height:1.6}
+footer{padding:15px 0 28px}.backbar{background:var(--nav);padding:10px 3%;position:sticky;top:0;z-index:5}
+@media(max-width:1120px){#columns{grid-template-columns:1fr}#board th,#board td{padding-block:7px}.wrap{width:min(94%,900px)}#knobs{gap:12px}#knobs label:last-child{padding-left:12px}.podium{display:grid;grid-template-columns:auto 1fr}.podium strong{grid-column:2;margin:0;line-height:1.1}.podium .pos{grid-row:span 2}}
+@media(max-width:710px){.wrap{width:94%}header{padding:20px 0 15px}header .ghost{padding:6px 10px;font-size:13px}#podium{display:flex;flex-direction:column;gap:5px;margin-top:12px}.podium{display:flex;padding:7px 12px}.podium strong{margin-left:auto;font-size:19px}.podium .pos{font-size:15px}
+#knobs{grid-template-columns:1fr 1fr;gap:8px 16px}#knobs label:last-child{grid-column:span 2;border:0;padding:0}.controls{padding:12px}#presets button{font-size:12px;padding:5px 8px}.heading,.pad{padding:13px}
+#board td,#board th{padding-inline:6px}#board .driver{font-size:13px}#board td:first-child,#board th:first-child{padding-left:10px}#board .optional{display:none}#board td:last-child,#board th:last-child{padding-right:10px}
+#person td,#person th{padding-inline:7px;font-size:12px}#person th{font-size:10px}#person td:first-child,#person th:first-child{padding-left:10px}#scenarioGrid button{font-size:10px}
+.heading input{width:100%}#pager{gap:6px;padding:9px}.compact{padding:6px 8px}#person select{max-width:55%}
+}
+</style></head>
+<body>
+<div id="home">
+<header><div class="wrap">
+<div class="flex"><div><div class="label brand">FORMULE 1 &nbsp; / &nbsp; 1950–2026</div>
+<h1>GOAT-index</h1></div><button class="ghost" id="browse">Alle 1.172 races &nbsp; ↗</button></div>
+<p id="intro"></p>
+<div id="podium"></div>
+</div></header>
+<main class="wrap">
+<section class="card controls">
+<div class="flex"><h2>Wat telt mee?</h2><div id="presets"></div></div>
+<div id="knobs"></div>
+<p class="note">De eerste vier gewichten worden omgerekend naar 100%. De laatste schuif bepaalt hoeveel het beste derde deel van iemands seizoenen extra meetelt. <a href="#method" id="more">Zo werkt de index</a></p>
+</section>
+<div id="columns">
+<section class="card" id="ranking">
+<div class="heading"><div class="flex"><h2>Ranglijst <span id="count" class="dim"></span></h2>
+<input type="search" id="search" aria-label="Zoek coureur" placeholder="Zoek coureur…"></div>
+<p class="note">Kies een coureur voor de onderbouwing. Een streepje betekent te weinig gegevens. De overige onderdelen krijgen dan evenredig meer gewicht.</p></div>
+<div class="scroll"><table id="board"><thead><tr><th>#</th><th class="left">Coureur</th><th>Index</th>
+<th class="optional">Race</th><th class="optional">Kwali</th><th class="optional">Piek</th><th class="optional">Auto¹</th><th title="Hoogste en laagste plaats in de vijf standaardscenario’s">Bereik²</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="pager"><button class="compact" id="prev">← Vorige</button><span id="pageinfo"></span><button class="compact" id="next">Volgende →</button></div>
+<div class="pad line"><p class="note">¹ Prestaties buiten de geschatte top drie van constructeurs. ² Beste en laagste plek in de vijf vaste wegingen met 40% topvorm. Dit bereik laat gevoeligheid voor keuzes zien en is geen betrouwbaarheidsinterval.</p>
+<p class="note">De referentie voor elk onderdeel is het gemiddelde van tijdgenoten. Een verschil van 100 punten komt op seizoensniveau overeen met één standaardafwijking. De rangorde gebruikt onafgeronde scores.</p></div>
+</section>
+<section class="card" id="person">
+<div class="pad"><div class="label" id="period"></div><div class="flex"><h2 id="who"></h2><span class="score" id="total"></span></div>
+<div class="flex"><label for="other">Vergelijk met</label><select id="other"></select></div><p class="note" id="versus"></p></div>
+<div class="scroll"><table><thead><tr><th>Onderdeel</th><th>Score</th><th>Gewicht</th><th>Bijdrage</th><th>Verschil¹</th></tr></thead><tbody id="parts"></tbody></table></div>
+<div class="pad"><p class="note" id="footDiff"></p><p class="note" id="coverage"></p></div>
+<div class="pad line"><h3>Positie bij andere wegingen</h3><div id="scenarioGrid"></div><p class="note">Kies een scenario om de ranglijst te herberekenen met 40% topvorm.</p></div>
+<div id="proof"></div>
+</section></div>
+<details class="card explain" id="method"><summary>Methode, aannames en ontbrekende gegevens</summary>
+<p><b>Wie komt op de lijst?</b> In de 1.172 WK-races staan 867 verschillende coureurs in de uitslagen. De 11 edities van de Indianapolis 500 blijven in het archief, maar het deelnemersveld stond grotendeels los van de overige WK-races. De index gebruikt 1.161 races. Er zijn minstens 15 bruikbare finishes met autoschatting nodig, verspreid over minstens drie seizoenen, en minstens tien GP’s met een kwalificatieduel. In het zoekveld kun je ook coureurs zonder rang opzoeken.</p>
+<p><b>Race.</b> Welk percentage van de andere bevestigde finishers liet de coureur achter zich? We trekken de geschatte waarde voor die auto en dat seizoen ervan af. De schatting komt uit andere GP’s met een correctie voor de sterkte van de coureurs via onderlinge teamduels. De eigen resultaten elders kunnen de schatting nog beïnvloeden. Uitval telt hier niet mee. Daardoor kan een snelle maar vaak uitvallende coureur te hoog uitkomen.</p>
+<p><b>Kwalificatie.</b> We nemen het tijdverschil in de laatste gezamenlijke kwalificatiesessie en schatten de sterkte van de tegenstanders via hun andere teamgenoten. Bij meerdere teamgenoten delen we het gewicht. Een constructeur kan privéteams met ander materiaal omvatten. Waar verschillende motorleveranciers bekend zijn, splitsen we de kwalificatieduels.</p>
+<p><b>Piektempo.</b> We nemen per GP de beste aaneengesloten reeks van vijf en van tien ronden tegenover de snelste andere auto per ronde. Beide reeksen moeten beschikbaar zijn. Per lengte vergelijken we de prestatie met de andere pieken van die GP. Het gemiddelde van die twee relatieve scores bepaalt welke 20% van de races per seizoen meetellen. Tijd vóór uitval kan dus meetellen. Ten minste tien GP’s zijn nodig. Er is geen volledige correctie voor auto, banden, brandstof, verkeer of weer. Vóór 1982 ontbreekt deze meting.</p>
+<p><b>Mindere auto.</b> Voor elke constructeur combineren we het gemiddelde finishresultaat met het voor de coureurs gecorrigeerde gemiddelde, steeds buiten de te beoordelen groep races. Bij een geschatte vierde plek of lager telt de afwijking ten opzichte van de auto ook hier mee. Minimaal zes van zulke finishes zijn vereist. Dit benadrukt een deel van de races bewust dubbel. De schatting zegt weinig over schade of hoe goed een auto bij iemands rijstijl past.</p>
+<p><b>Generaties.</b> Per onderdeel vergelijken we een seizoen met coureur-seizoenen uit hetzelfde jaar en de drie jaren ervoor en erna, voor zover beschikbaar. We beperken elke seizoensscore tot ±300. Een seizoen met weinig waarnemingen telt minder zwaar. De basisweging gebruikt per onderdeel 60% loopbaangemiddelde en 40% topvorm. Topvorm is het beste gewogen derde deel van de seizoenen, met een correctie voor kleine steekproeven. Overwinningen, titels en dienstjaren leveren geen afzonderlijke punten op.</p>
+<p><b>Vergelijking.</b> De standaardweging is 40% race, 25% kwalificatie, 20% piektempo en 15% mindere auto. Ontbrekende onderdelen krijgen geen gewicht. Kies ‘Gelijke basis’ voor uitsluitend race en kwalificatie bij iedereen. De statistische correcties zijn schattingen. Hoe sterk het veld tussen tijdperken verschilde, is onbekend.</p>
+</details>
+<footer>Model 0.2 · <a href="https://github.com/hound83/f1-goat/blob/main/docs/index.md">Volledige berekening</a> · Afgeleide data van <a href="https://github.com/TracingInsights/RaceData">TracingInsights</a>, <a href="https://github.com/jolpica/jolpica-f1">Jolpica F1</a> en jtrotman onder <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Aanvullende kwalificaties van <a href="https://github.com/f1db/f1db">F1DB</a> onder <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer>
+</main></div>
+<div id="gp" hidden><div class="backbar"><button class="ghost" id="back">← Terug naar de GOAT-index</button></div><div id="raceHost"></div></div>
+<template id="raceTemplate"><style>%%RACE_STYLE%%</style>%%RACE_BODY%%</template>
+<script type="application/json" id="scores">%%DATA%%</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const db=JSON.parse(el("scores").textContent), people=db.drivers, byRef=new Map(people.map(d=>[d.ref,d]));
+const keys=db.keys, labels=["Race","Kwalificatie","Piektempo","Mindere auto"], presets=["Basis","Gelijke basis","Piektempo","Kwalificatie","Mindere auto"], short=["Basis","Gelijk","Piek","Kwali","Auto"];
+const fmt=(x,n=1,sign=false)=>x==null?"—":x.toLocaleString("nl-NL",{minimumFractionDigits:n,maximumFractionDigits:n,signDisplay:sign?"exceptZero":"auto"});
+function node(tag,parent,txt,cls){
+ const a=document.createElement(tag); if(txt!==undefined)a.textContent=txt;
+ if(cls)a.className=cls;parent.append(a);return a;
+}
+function btn(parent,txt,cls,act){const b=node("button",parent,txt,cls);b.onclick=act;return b;}
+function calc(d,w,form){
+ const a=keys.map(k=>d.parts[k] ? (1-form)*d.parts[k][0]+form*d.parts[k][1] : null);
+ const total=a.reduce((s,v,i)=>s+(v==null?0:w[i]),0);
+ const share=a.map((v,i)=>!total||v==null?null:w[i]/total);
+ const add=a.map((x,i)=>share[i]==null?null:share[i]*x);
+ const score=total&&d.eligible?add.reduce((s,v)=>s+(v??0),0):null;
+ return {d,a,share,add,score};
+}
+function ranking(w,form){
+ const list=people.filter(d=>d.eligible).map(d=>calc(d,w,form)).filter(o=>o.score!=null);
+ list.sort((a,b)=>b.score-a.score||(a.d.ref<b.d.ref?-1:1));
+ list.forEach((v,i)=>v.pos=i+1);return list;
+}
+const configs=Object.values(db.weights);
+const fixed=configs.map(w=>new Map(ranking(w,.4).map(v=>[v.d.ref,v.pos])));
+const getRanks=d=>fixed.map(map=>map.get(d.ref));
+function span(d){
+ const rr=getRanks(d).filter(Boolean);if(!rr.length)return "—";
+ const a=Math.min(...rr),b=Math.max(...rr);return a===b ? String(a) : a+"–"+b;
+}
+const perPage=20,eligible=people.filter(d=>d.eligible);
+let w=configs[0].slice(),form=.4,choice=0,rows=[],lookup=new Map(),page=0;
+let selected=ranking(w,form)[0].d, rival=ranking(w,form)[1].d;
+const comparison=[...eligible].sort((a,b)=>a.name.localeCompare(b.name,"nl"));
+for(const d of comparison)el("other").append(new Option(d.name,d.ref));
+el("other").onchange=()=>{rival=byRef.get(el("other").value);profile();};
+function setPreset(i){choice=i;w=configs[i].slice();form=.4;page=0;update();}
+const presetButtons=presets.map((label,i)=>btn(el("presets"),label,"",()=>setPreset(i)));
+const knobs=[];
+for(let i=0;i<5;i++){
+ const lab=node("label",el("knobs")),cap=node("div",lab,undefined,"flex");
+ node("span",cap,i<4?labels[i]:"Topvorm");
+ const value=node("output",cap), input=node("input",lab);
+ input.type="range";input.min=0;input.max=100;input.step=1;input.id="weight"+i;lab.htmlFor=input.id;
+ input.oninput=()=>{
+   const v=Number(input.value);
+   if(i===4)form=v/100;
+   else {w[i]=v;if(!w.some(Boolean))w[i]=1;}
+   choice=-1;page=0;update();
+ };
+ knobs.push({input,value});
+}
+function update(){
+ const sum=w.reduce((x,y)=>x+y);
+ knobs.forEach(({input,value},i)=>{
+   input.value=i===4?Math.round(form*100):w[i];
+   value.textContent=fmt(i===4?form*100:100*w[i]/sum,i===4||100*w[i]%sum===0?0:1)+"%";
+   input.setAttribute("aria-valuetext",value.textContent);
+ });
+ presetButtons.forEach((b,i)=>b.setAttribute("aria-pressed",i===choice));
+ rows=ranking(w,form);lookup=new Map(rows.map(o=>[o.d.ref,o]));
+ el("intro").textContent=rows.length+" gerangschikte coureurs  ·  77 seizoenen  ·  "+(choice<0?"Eigen weging":presets[choice])+"  ·  Model "+db.version;
+ el("podium").replaceChildren();
+ for(const x of rows.slice(0,3)){
+  const card=btn(el("podium"),"","podium",()=>{clearSearch();select(x.d);});
+  node("span",card,"0"+x.pos,"pos");node("b",card,x.d.name);node("strong",card,fmt(x.score));
+ }
+ board();profile();
+}
+const fold=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replaceAll("_"," ");
+function clearSearch(){el("search").value="";page=0;}
+function select(d){
+ if(rival===d)rival=selected!==d&&selected.eligible?selected:rows.find(x=>x.d!==d).d;
+ selected=d;board();profile();
+ if(innerWidth<=1120||el("person").getBoundingClientRect().top<0)el("person").scrollIntoView({block:"start"});
+}
+function board(){
+ const txt=fold(el("search").value.trim()),matches=d=>fold(d.name+" "+d.ref).includes(txt);
+ const shown=rows.filter(o=>matches(o.d));
+ if(txt)for(const d of people)if(!lookup.has(d.ref)&&matches(d))shown.push(calc(d,w,form));
+ const total=shown.length;
+ page=Math.min(page,Math.max(0,Math.ceil(total/perPage)-1));
+ const tbody=el("rows");tbody.replaceChildren();
+ for(const x of shown.slice(page*perPage,(page+1)*perPage)){
+  const d=x.d, tr=node("tr",tbody);tr.className=d===selected?"chosen":"";
+  node("td",tr,x.pos??"—","place");
+  const td=node("td",tr,undefined,"left");
+  btn(td,d.name,"driver",()=>select(d));
+  tr.onclick=event=>{if(event.target.tagName!=="BUTTON")select(d);};
+  node("strong",node("td",tr),fmt(x.score));
+  for(const a of x.a){
+   const heat=node("span",node("td",tr,undefined,"optional"),fmt(a,0),"heat");
+   if(a!=null)heat.style.background="rgba("+(a>=0?"0,151,117,":"213,94,58,")+Math.min(.24,.02+Math.abs(a)/1000)+")";
+  }
+  node("td",tr,span(d),"dim");
+ }
+ if(!total)node("td",node("tr",tbody),"Geen coureur gevonden.","left").colSpan=8;
+ el("prev").disabled=!page;el("next").disabled=(page+1)*perPage>=total;
+ el("count").textContent="· "+rows.length;
+ el("pageinfo").textContent=total?(page*perPage+1)+"–"+Math.min((page+1)*perPage,total)+" van "+total:"Geen resultaten";
+}
+el("search").oninput=()=>{page=0;board();};
+el("prev").onclick=()=>{page--;board();el("ranking").scrollIntoView();};
+el("next").onclick=()=>{page++;board();el("ranking").scrollIntoView();};
+function profile(){
+ const d=selected,x=lookup.get(d.ref)||calc(d,w,form),y=lookup.get(rival.ref)||calc(rival,w,form);
+ const years=d.seasons;
+ el("who").textContent=d.name;
+ el("period").textContent=(x.pos?"P"+x.pos:"Zonder rang")+"   /   "+(years.length?years[0][0]+"–"+years.at(-1)[0]:"Alleen Indianapolis");
+ el("total").textContent=fmt(x.score);
+ for(const opt of el("other").options)opt.disabled=opt.value===d.ref;
+ el("other").value=rival.ref;
+ const both=x.score!=null&&y.score!=null;
+ el("versus").textContent=both ? d.name+" tegenover "+rival.name+" (P"+y.pos+", "+fmt(y.score)+")   ·   "+fmt(x.score-y.score,1,true)+" punten."
+   : !d.eligible ? "Te weinig vergelijkbare prestaties voor een totaalscore. "+d.valid_years+" seizoenen met een bruikbare finish." : "Minstens één coureur mist gegevens voor deze weging.";
+ const body=el("parts");body.replaceChildren();
+ for(let i=0;i<4;i++){
+   const tr=node("tr",body),label=node("td",tr,labels[i]);
+   node("small",label,d.n[keys[i]]+" GP’s");
+   node("td",tr,fmt(x.a[i]));node("td",tr,x.share[i]==null?"—":fmt(100*x.share[i],1)+"%");
+   node("b",node("td",tr),x.score==null?"—":fmt(x.add[i]));
+   const delta=both?(x.add[i]??0)-(y.add[i]??0):null;
+   node("td",tr,fmt(delta,1,true),delta==null?"dim":delta>=0?"good":"bad");
+ }
+ el("footDiff").textContent="¹ Verschil in gewogen bijdrage met "+rival.name+". Bij ontbrekende onderdelen verandert ook de verdeling van de gewichten. De bijdragen zijn afgerond.";
+ const missing=labels.filter((_,i)=>x.a[i]==null);
+ el("coverage").textContent=missing.length?"Onvoldoende gegevens voor "+missing.join(" en ").toLowerCase()+".":"Alle vier onderdelen zijn beschikbaar.";
+ const grid=el("scenarioGrid");grid.replaceChildren();
+ getRanks(d).forEach((r,i)=>{
+  const b=btn(grid,"","",()=>setPreset(i));node("b",b,r?"P"+r:"—");node("span",b,short[i]);
+ });
+ evidence(d);
+}
+function section(label,desc,open=false){
+ const detail=node("details",el("proof"));detail.open=open;node("summary",detail,label);
+ node("p",detail,desc,"note");return detail;
+}
+function example(parent,title,sub,stat,y,r,name,len){
+ const b=btn(parent,"","example",()=>openArchive(y,r,name,len));
+ const div=node("div",b);node("b",div,title+"  ↗");node("small",div,sub);
+ node("strong",b,stat,stat.includes("-")||stat.includes("−")?"bad":"good");
+}
+function evidence(d){
+ const prev=[...el("proof").querySelectorAll("details[open]")].map(x=>x.querySelector("summary").textContent);
+ const keep=el("proof").dataset.ref===d.ref;el("proof").dataset.ref=d.ref;
+ el("proof").replaceChildren();
+ if(d.highlights.length){
+  const area=section("Piektempo per race","Tot vijf opvallende GP’s ten opzichte van het veld. Kies een regel voor het raceverloop. De tijdwinst vergelijkt iedere ronde met de snelste andere auto.",true);
+  for(const pair of d.highlights){
+   const ten=pair[1],five=pair[0];
+   example(area,ten[0]+" · "+ten[2].replace(" Grand Prix",""),"Ronde "+ten[3]+"–"+ten[4]+" · "+fmt(ten[6]/1000,3,true)+" s   /   5 ronden "+fmt(five[5],3,true)+"%",fmt(ten[5],3,true)+"%",ten[0],ten[1],d.name,10);
+  }
+ }
+ for(const [k,title] of [["underdog","In een mindere auto"],["strongest","Grootste positieve afwijkingen"],["weakest","Laagste afwijkingen"]]){
+   if(!d[k].length)continue;
+   const box=section(title,"Verschil met de geschatte auto in procentpunten. De percentages tonen het verslagen deel van het veld en de verwachting voor de auto.",!d.highlights.length&&k===(d.underdog.length?"underdog":"strongest"));
+   for(const a of d[k])example(box,a[0]+" · "+a[2].replace(" Grand Prix",""),a[3]+(a[4]?" · auto "+a[4]:"")+" · "+fmt(a[5])+"% tegen "+fmt(a[6])+"%",fmt(a[7],1,true)+" pp",a[0],a[1],d.name,5);
+ }
+ const detail=section("Seizoenen en teamgenoten","Scores per seizoen. Onder elke score staat het aantal geldige GP’s. Het kwalificatieverschil is vóór correctie voor de teamgenoot. Positief betekent sneller.");
+ const table=node("table",node("div",detail,undefined,"scroll")),head=node("tr",node("thead",table));
+ for(const label of ["Jaar","Race","Kwali","Piek","Auto","Kwaliverschil"])node("th",head,label);
+ const body=node("tbody",table);
+ for(const row of d.seasons){
+  const tr=node("tr",body);node("td",tr,row[0]);
+  for(let i=2;i<=8;i+=2){const td=node("td",tr,fmt(row[i],0));node("small",td,row[i+1]+" GP’s");}
+  node("td",tr,row[11]!=null?fmt(row[11],3,true)+"%":"—");
+  const other=row[12].map(key=>byRef.get(key)?.name||key);
+  if(other.length){const td=node("td",node("tr",body),undefined,"left");td.colSpan=6;td.style.whiteSpace="normal";node("small",td,"Tegen "+other.join(", "));}
+ }
+ if(keep)for(const det of el("proof").querySelectorAll("details"))det.open=prev.includes(det.querySelector("summary").textContent);
+}
+el("more").onclick=()=>{el("method").open=true;};
+let go,returnY=0;
+function initArchive(){
+ const root=el("raceHost").attachShadow({mode:"open"});
+ root.append(el("raceTemplate").content.cloneNode(true));
+ %%RACE_JS%%
+ return (year,round,name,len)=>{
+   if(year){lengthChoice=len||5;loadYear(year,round);
+     const id=drivers.findIndex(d=>d.name===name);if(id>=0)show(id);
+   }else{drawPace();}
+ };
+}
+function openArchive(y,r,name,len){
+ returnY=scrollY;el("home").hidden=true;el("gp").hidden=false;
+ if(!go)go=initArchive();
+ go(y,r,name,len);scrollTo(0,0);el("back").focus({preventScroll:true});
+}
+el("browse").onclick=()=>openArchive();
+el("back").onclick=()=>{el("gp").hidden=true;el("home").hidden=false;scrollTo(0,returnY);};
+update();
+</script></body></html>

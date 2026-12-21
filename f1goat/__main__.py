@@ -40,6 +40,10 @@ def arguments():
     p.add_argument("year", type=int)
     p = sub.add_parser("report", help="Maak een zelfstandig HTML-rapport")
     p.add_argument("path", type=Path)
+    p = sub.add_parser("index", help="Bereken de GOAT-index en optioneel het interactieve rapport")
+    p.add_argument("--html", type=Path)
+    p.add_argument("--csv", type=Path)
+    p.add_argument("--top", type=int, default=20)
     return parser
 
 
@@ -66,6 +70,24 @@ def execute(args):
     if not args.db.is_file():
         raise FileNotFoundError(f"{args.db} ontbreekt. Gebruik eerst python -m f1goat build.")
     with closing(sqlite3.connect(args.db.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        if args.action == "index":
+            from . import index, index_report
+            for path, ext in [(args.html,".html"),(args.csv,".csv")]:
+                if path and (path.suffix.lower()!=ext or path.exists()):
+                    raise ValueError(f"Kies een nieuw {ext}-bestand.")
+            if args.top < 1:
+                raise ValueError("Kies ten minste één plek.")
+            data = index.compute(db)
+            if args.html:
+                index_report.export(db, data, args.html)
+            if args.csv:
+                args.csv.parent.mkdir(parents=True, exist_ok=True)
+                index_report.csv_export(data, args.csv)
+            ranking = index.rank(data["drivers"], index.WEIGHTS["basis"])
+            names = {r["ref"]:r["name"] for r in data["drivers"]}
+            return dict(version=data["version"], ranked=len(ranking),
+                        top=[(i,names[ref],round(value,2)) for i,(ref,value)
+                             in enumerate(ranking[:args.top],1)])
         if args.action == "summary":
             if args.annual:
                 return coverage(db, annual=True)
