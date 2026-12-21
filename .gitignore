@@ -1,0 +1,32 @@
+# Lokale brongegevens en afgeleide bestanden
+/data/
+/build/
+/.cache/
+*.sqlite*
+*.duckdb*
+*.db
+*.db-*
+*.parquet
+*.csv
+*.json
+*.zip
+*.gz
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+*.egg-info/
+dist/
+
+# Instellingen en sleutels
+.env
+.env.*
+*.pem
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
