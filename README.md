@@ -1,0 +1,64 @@
+# F1 GOAT
+
+Hoeveel van een prestatie kun je aan de coureur toeschrijven? Dit onderzoeksproject onderzoekt die vraag vanuit drie kanten. Kwalificaties laten zien hoe snel teamgenoten over één ronde zijn. Reeksen van vijf en tien ronden laten zien wanneer een coureur afstand nam van het veld. Het uitslagenmodel schat hoe een doorsnee coureur bij die constructeur in dat seizoen zou finishen.
+
+De eerste versie geeft die uitkomsten afzonderlijk. Een algemene ranglijst komt pas in beeld als duidelijk is hoe betrouwbaar de vergelijking tussen tijdperken is.
+
+## Gegevens
+
+De vastgelegde versie loopt van het eerste WK-seizoen in 1950 tot en met Abu Dhabi 2026. De kalender bevat ook de Indianapolis 500 in de jaren waarin die meetelde voor het WK. De sprintuitslagen staan apart.
+
+| Beschikbaarheid | Aantal GP’s | Aantal metingen |
+| --- | ---: | ---: |
+| Uitslagen | 1.172 | 27.744 uitslagregels inclusief gedeelde auto's en uitval |
+| Minstens één kwalificatietijd | 1.172 | 26.688 deelnemers met een tijd |
+| Bruikbare individuele rondetijden | 815 | 890.373 ronden |
+| Pitregistraties | 620 | 23.050 registraties |
+| Bandencompound en berekende leeftijd | 70 | 77.312 ronden in 2023–2025 |
+
+Aanwezigheid van een gegeven bij een GP zegt nog niets over de volledigheid van die race. De tabel `sources` bewaart de herkomst en controlesom van de 25 bronbestanden. De database bewaart de originele rijen naast de gekoppelde en berekende gegevens.
+
+## Aan de slag
+
+Gebruik Python 3.11 of hoger. Alle berekeningen draaien met de standaardbibliotheek. Voer de opdrachten uit vanaf de hoofdmap van de repository.
+
+```bash
+python -m f1goat build
+python -m unittest discover -s tests -v
+python -m f1goat summary
+python -m f1goat report f1-rapport.html
+```
+
+De eerste opdracht haalt de vastgelegde bronnen op en maakt `data/f1.sqlite`. De rapportopdracht maakt een zelfstandig HTML-bestand voor je browser. Met een al gevulde database volstaan de laatste drie opdrachten. Gebruik `python -m f1goat --db pad/naar/f1.sqlite summary` voor een afwijkende locatie.
+
+Na de eerste download kun je lokaal opnieuw rekenen met `python -m f1goat build --offline --replace`. Vervanging gebeurt pas na de controles. Een gewijzigde bronversie vereist een bewuste wijziging van de URL, controlesom en dekkingstests in de code.
+
+## Zelf vergelijken
+
+De parameters voor een race zijn het jaar, het nummer van de Grand Prix in dat seizoen en het startnummer van de coureur. Een interval bevat beide grensronden.
+
+| Onderzoeksvraag | Opdracht |
+| --- | --- |
+| Waar ontbreken gegevens? | `python -m f1goat summary --annual` |
+| Hoe presteerde Senna in 1988? | `python -m f1goat driver senna 1988` |
+| Hoe verhouden kwalificatie, grid en tempo zich bij de twee Red Bulls in Spa 2023? | `python -m f1goat teammates 2023 12 1` |
+| Hoe snel was Schumacher in Spanje 1996 ten opzichte van de snelste andere auto per ronde? | `python -m f1goat compare 1996 7 1 13 22 --details` |
+| Hoeveel won Hamilton in Silverstone 2008 op Heidfeld? | `python -m f1goat compare 2008 9 22 40 44 --rival 3` |
+| Wat deed Verstappen na de herstart in Brazilië 2024 op vergelijkbare banden? | `python -m f1goat compare 2024 21 1 44 69 --max-age-gap 2 --details` |
+
+Een positieve waarde van `gain_pct` geeft tijdwinst aan. Zonder vaste tegenstander kan de referentie elke ronde wisselen. `--max-age-gap` vereist dezelfde compound en een bekende bandenleeftijd. De opties `--include-pits` en `--include-flags` tonen het effect van de filters.
+
+## Verder onderzoeken
+
+Lees [de methode en haar beperkingen](docs/methode.md) en [de bronverantwoording](docs/bronnen.md). Via SQLite zijn onder meer `coverage`, `timing_audit`, `second_car`, `finish_model`, `qualifying_model`, `pace_windows` en `model_info` direct te bevragen. Gebruik `driverRef` als identiteit. Zo staan `verstappen` en `max_verstappen` voor twee verschillende coureurs.
+
+Voor de vraag hoeveel zeges Pérez zou overhouden als je zijn teamgenoot uit de uitslag schrapt, houdt de volgende berekening alle andere finishposities in dezelfde volgorde.
+
+```sql
+SELECT year, sum(won) AS werkelijk, sum(won + inherited_win) AS zonder_winnende_teamgenoot
+FROM second_car
+WHERE driver = 'perez' AND year IN (2023, 2024)
+GROUP BY year;
+```
+
+Dit is alleen een herberekening van de officiële volgorde. Zonder die andere auto hadden bandenkeuze, verkeer, strategie en koersverloop ook anders kunnen zijn.

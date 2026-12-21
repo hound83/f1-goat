@@ -11,6 +11,7 @@
 *.json
 *.zip
 *.gz
+*.html
 
 # Python
 __pycache__/
