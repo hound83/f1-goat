@@ -13,6 +13,19 @@ def driver(ref, race=None, quali=None, peak=None, weak=None, *, eligible=True):
 
 
 class IndexScores(unittest.TestCase):
+    def test_fixed_scale_endpoints_and_reference(self):
+        self.assertEqual([index._points(z) for z in (-4,-3,0,3,4)], [0,0,2500,5000,5000])
+        for former in (-280,-100,-10,0,15,155,292):
+            self.assertAlmostEqual(index._points(former/100), (former+300)*5000/600)
+
+    def test_perfect_driver_gets_5000_for_every_preset(self):
+        perfect = driver("ideal", *([(5000,5000)]*4))
+        for weights in index.WEIGHTS.values():
+            for form in (0,.4,1):
+                self.assertEqual(index.score(perfect, weights, form),5000)
+        limited = driver("limited", (2500,2500), (2500,2500))
+        self.assertEqual(index.score(limited, index.WEIGHTS["basis"]),2500)
+
     def test_missing_is_excluded_but_a_measured_zero_counts(self):
         early = driver("early", (75, 75), (0, 0))
         self.assertAlmostEqual(index.score(early, [40, 25, 20, 15]), 75 * 40 / 65)
@@ -53,7 +66,7 @@ class IndexScores(unittest.TestCase):
         for i in range(10):
             self.assertAlmostEqual(scaled[1960, i][0], scaled[2020, i][0])
             self.assertEqual(scaled[1960, i][1], scaled[2020, i][1])
-        self.assertEqual(scaled[2020, "guest"], (300, 1 / 12, 1))
+        self.assertEqual(scaled[2020, "guest"], (5000, 1 / 12, 1))
 
     def test_constant_or_tiny_reference_group_has_no_fake_z_score(self):
         rows = {(1990, i): (1, 8) for i in range(10)}

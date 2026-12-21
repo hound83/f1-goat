@@ -1,4 +1,4 @@
-"""GOAT 0.2. Relative season performance, with explicit opportunity counts."""
+"""GOAT 0.3. Relative season performance on a fixed 0–5,000 point scale."""
 
 from collections import Counter, defaultdict
 from math import isfinite
@@ -7,6 +7,7 @@ from statistics import mean, median, pstdev
 from .index_quali import qualify
 from . import results
 
+MAX_POINTS = 5000
 KEYS = ("race", "quali", "peak", "weak")
 WEIGHTS = {
     "basis": [40, 25, 20, 15],
@@ -81,6 +82,11 @@ def _pace(db):
     return by_season
 
 
+def _points(z):
+    """Fixed anchors, independent of the highest observed driver score."""
+    return (3 + max(-3., min(3., z))) * MAX_POINTS / 6
+
+
 def _standardize(years, observations):
     """One vote per reference driver-season. No career totals."""
     cohorts = defaultdict(list)
@@ -94,7 +100,7 @@ def _standardize(years, observations):
         center,sd = stats.get(year,(0,0))
         if sd <= 0:
             continue
-        score = 100*max(-3.,min(3.,(value-center)/sd))
+        score = _points((value-center)/sd)
         weight = min(1., n/max(3,years[year]*0.5))
         out[year,ref] = (score,weight,n)
     return out
@@ -198,5 +204,6 @@ def compute(db):
                             seasons=detail,valid_years=seasons_with_results,highlights=highlights,
                             strongest=evidence[:3],weakest=evidence[-3:][::-1],
                             underdog=[v for v in evidence if (v[4] or 0)>3][:3]))
-    return dict(drivers=drivers,keys=KEYS,weights=WEIGHTS,minimum=MINIMUM,version="0.2",
+    return dict(drivers=drivers,keys=KEYS,weights=WEIGHTS,minimum=MINIMUM,version="0.3",
+                max_points=MAX_POINTS,
                 races=sum(years.values()),years=[min(years),max(years)])

@@ -77,6 +77,7 @@ footer{padding:15px 0 28px}.backbar{background:var(--nav);padding:10px 3%;positi
 <header><div class="wrap">
 <div class="flex"><div><div class="label brand">FORMULE 1 &nbsp; / &nbsp; 1950–2026</div>
 <h1>GOAT-index</h1></div><button class="ghost" id="browse">Alle 1.172 races &nbsp; ↗</button></div>
+<p>0 tot <b>5.000 punten</b> · 2.500 is het gemiddelde van tijdgenoten per onderdeel. 5.000 is de theoretische topscore.</p>
 <p id="intro"></p>
 <div id="podium"></div>
 </div></header>
@@ -95,10 +96,10 @@ footer{padding:15px 0 28px}.backbar{background:var(--nav);padding:10px 3%;positi
 <th class="optional">Race</th><th class="optional">Kwali</th><th class="optional">Piek</th><th class="optional">Auto¹</th><th title="Hoogste en laagste plaats in de vijf standaardscenario’s">Bereik²</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div id="pager"><button class="compact" id="prev">← Vorige</button><span id="pageinfo"></span><button class="compact" id="next">Volgende →</button></div>
 <div class="pad line"><p class="note">¹ Prestaties buiten de geschatte top drie van constructeurs. ² Beste en laagste plek in de vijf vaste wegingen met 40% topvorm. Dit bereik laat gevoeligheid voor keuzes zien en is geen betrouwbaarheidsinterval.</p>
-<p class="note">De referentie voor elk onderdeel is het gemiddelde van tijdgenoten. Een verschil van 100 punten komt op seizoensniveau overeen met één standaardafwijking. De rangorde gebruikt onafgeronde scores.</p></div>
+<p class="note">Een verschil van 833,3 punten komt op seizoensniveau overeen met één standaardafwijking. De kleuren tonen hoe ver een score boven of onder 2.500 ligt. De rangorde gebruikt de scores vóór afronding.</p></div>
 </section>
 <section class="card" id="person">
-<div class="pad"><div class="label" id="period"></div><div class="flex"><h2 id="who"></h2><span class="score" id="total"></span></div>
+<div class="pad"><div class="label" id="period"></div><div class="flex"><h2 id="who"></h2><div><span class="score" id="total"></span> <span class="dim">/ 5.000</span></div></div>
 <div class="flex"><label for="other">Vergelijk met</label><select id="other"></select></div><p class="note" id="versus"></p></div>
 <div class="scroll"><table><thead><tr><th>Onderdeel</th><th>Score</th><th>Gewicht</th><th>Bijdrage</th><th>Verschil¹</th></tr></thead><tbody id="parts"></tbody></table></div>
 <div class="pad"><p class="note" id="footDiff"></p><p class="note" id="coverage"></p></div>
@@ -111,10 +112,10 @@ footer{padding:15px 0 28px}.backbar{background:var(--nav);padding:10px 3%;positi
 <p><b>Kwalificatie.</b> We nemen het tijdverschil in de laatste gezamenlijke kwalificatiesessie en schatten de sterkte van de tegenstanders via hun andere teamgenoten. Bij meerdere teamgenoten delen we het gewicht. Een constructeur kan privéteams met ander materiaal omvatten. Waar verschillende motorleveranciers bekend zijn, splitsen we de kwalificatieduels.</p>
 <p><b>Piektempo.</b> We nemen per GP de beste aaneengesloten reeks van vijf en van tien ronden tegenover de snelste andere auto per ronde. Beide reeksen moeten beschikbaar zijn. Per lengte vergelijken we de prestatie met de andere pieken van die GP. Het gemiddelde van die twee relatieve scores bepaalt welke 20% van de races per seizoen meetellen. Tijd vóór uitval kan dus meetellen. Ten minste tien GP’s zijn nodig. Er is geen volledige correctie voor auto, banden, brandstof, verkeer of weer. Vóór 1982 ontbreekt deze meting.</p>
 <p><b>Mindere auto.</b> Voor elke constructeur combineren we het gemiddelde finishresultaat met het voor de coureurs gecorrigeerde gemiddelde, steeds buiten de te beoordelen groep races. Bij een geschatte vierde plek of lager telt de afwijking ten opzichte van de auto ook hier mee. Minimaal zes van zulke finishes zijn vereist. Dit benadrukt een deel van de races bewust dubbel. De schatting zegt weinig over schade of hoe goed een auto bij iemands rijstijl past.</p>
-<p><b>Generaties.</b> Per onderdeel vergelijken we een seizoen met coureur-seizoenen uit hetzelfde jaar en de drie jaren ervoor en erna, voor zover beschikbaar. We beperken elke seizoensscore tot ±300. Een seizoen met weinig waarnemingen telt minder zwaar. De basisweging gebruikt per onderdeel 60% loopbaangemiddelde en 40% topvorm. Topvorm is het beste gewogen derde deel van de seizoenen, met een correctie voor kleine steekproeven. Overwinningen, titels en dienstjaren leveren geen afzonderlijke punten op.</p>
+<p><b>Generaties.</b> Per onderdeel vergelijken we een seizoen met coureur-seizoenen uit hetzelfde jaar en de drie jaren ervoor en erna, voor zover beschikbaar. Op drie standaardafwijkingen onder en boven het gemiddelde liggen de grenzen van 0 en 5.000 punten. Een coureur met het maximum op alle meetellende onderdelen scoort 5.000 punten. Een seizoen met weinig waarnemingen telt minder zwaar. De basisweging gebruikt per onderdeel 60% loopbaangemiddelde en 40% topvorm. Topvorm is het beste gewogen derde deel van de seizoenen, met een correctie voor kleine steekproeven. Overwinningen, titels en dienstjaren leveren geen afzonderlijke punten op.</p>
 <p><b>Vergelijking.</b> De standaardweging is 40% race, 25% kwalificatie, 20% piektempo en 15% mindere auto. Ontbrekende onderdelen krijgen geen gewicht. Kies ‘Gelijke basis’ voor uitsluitend race en kwalificatie bij iedereen. De statistische correcties zijn schattingen. Hoe sterk het veld tussen tijdperken verschilde, is onbekend.</p>
 </details>
-<footer>Model 0.2 · <a href="https://github.com/hound83/f1-goat/blob/main/docs/index.md">Volledige berekening</a> · Afgeleide data van <a href="https://github.com/TracingInsights/RaceData">TracingInsights</a>, <a href="https://github.com/jolpica/jolpica-f1">Jolpica F1</a> en jtrotman onder <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Aanvullende kwalificaties van <a href="https://github.com/f1db/f1db">F1DB</a> onder <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer>
+<footer>Model 0.3 · <a href="https://github.com/hound83/f1-goat/blob/main/docs/index.md">Volledige berekening</a> · Afgeleide data van <a href="https://github.com/TracingInsights/RaceData">TracingInsights</a>, <a href="https://github.com/jolpica/jolpica-f1">Jolpica F1</a> en jtrotman onder <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Aanvullende kwalificaties van <a href="https://github.com/f1db/f1db">F1DB</a> onder <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer>
 </main></div>
 <div id="gp" hidden><div class="backbar"><button class="ghost" id="back">← Terug naar de GOAT-index</button></div><div id="raceHost"></div></div>
 <template id="raceTemplate"><style>%%RACE_STYLE%%</style>%%RACE_BODY%%</template>
@@ -212,7 +213,10 @@ function board(){
   node("strong",node("td",tr),fmt(x.score));
   for(const a of x.a){
    const heat=node("span",node("td",tr,undefined,"optional"),fmt(a,0),"heat");
-   if(a!=null)heat.style.background="rgba("+(a>=0?"0,151,117,":"213,94,58,")+Math.min(.24,.02+Math.abs(a)/1000)+")";
+   if(a!=null){
+    const fromMiddle=a/db.max_points-.5;
+    heat.style.background="rgba("+(fromMiddle>=0?"0,151,117,":"213,94,58,")+Math.min(.24,.02+Math.abs(fromMiddle)*.6)+")";
+   }
   }
   node("td",tr,span(d),"dim");
  }
