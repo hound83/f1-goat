@@ -1,4 +1,4 @@
-"""GOAT 0.3. Relative season performance on a fixed 0–5,000 point scale."""
+"""GOAT 0.4. Relative season performance on a fixed 0–10,000 point scale."""
 
 from collections import Counter, defaultdict
 from math import isfinite
@@ -7,7 +7,7 @@ from statistics import mean, median, pstdev
 from .index_quali import qualify
 from . import results
 
-MAX_POINTS = 5000
+MAX_POINTS = 10000
 KEYS = ("race", "quali", "peak", "weak")
 WEIGHTS = {
     "basis": [40, 25, 20, 15],
@@ -176,6 +176,10 @@ def compute(db):
         "weak": {k:(mean(v),len(v)) for k,v in weak.items()},
     }
     standard = {k:_standardize(years,values) for k,values in inputs.items()}
+    timing_counts = dict(db.execute("""
+        SELECT d.driverRef,count(DISTINCT t.raceId)
+        FROM timing t JOIN drivers d USING(driverId) JOIN races r USING(raceId)
+        WHERE r.name!='Indianapolis 500' GROUP BY d.driverRef"""))
     drivers = []
     for ref, name in sorted(names.items()):
         seasons = sorted(entries[ref])
@@ -202,8 +206,9 @@ def compute(db):
         eligible = seasons_with_results >= 3 and parts["race"] is not None and parts["quali"] is not None
         drivers.append(dict(ref=ref,name=name,eligible=eligible,parts=parts,n=counts,
                             seasons=detail,valid_years=seasons_with_results,highlights=highlights,
+                            timed_gps=timing_counts.get(ref,0),
                             strongest=evidence[:3],weakest=evidence[-3:][::-1],
                             underdog=[v for v in evidence if (v[4] or 0)>3][:3]))
-    return dict(drivers=drivers,keys=KEYS,weights=WEIGHTS,minimum=MINIMUM,version="0.3",
+    return dict(drivers=drivers,keys=KEYS,weights=WEIGHTS,minimum=MINIMUM,version="0.4",
                 max_points=MAX_POINTS,
                 races=sum(years.values()),years=[min(years),max(years)])

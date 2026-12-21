@@ -20,14 +20,14 @@ def csv_export(data, path):
                          "Race","Kwalificatie","Piektempo","Mindere auto",
                          "Finishes","GP's met kwalificatieduel","GP's met tempo","Finishes mindere auto",
                          "Rang gemeenschappelijke basis","Rang nadruk tempo",
-                         "Rang nadruk kwalificatie","Rang nadruk mindere auto","driverRef"])
+                         "Rang nadruk kwalificatie","Rang nadruk mindere auto","driverRef","Cijfer op 10","GP's met rondetijden"])
         for i,(ref,value) in enumerate(rank(data["drivers"],WEIGHTS["basis"]),1):
             d = drivers[ref]
             parts = [d["parts"][k] for k in KEYS]
             writer.writerow([i,d["name"],number(value),d["seasons"][0][0],d["seasons"][-1][0],
                              *(number(.6*p[0]+.4*p[1]) if p else "" for p in parts),
                              *(d["n"][k] for k in KEYS),
-                             *(ranks[k].get(ref) for k in list(WEIGHTS)[1:]),ref])
+                             *(ranks[k].get(ref) for k in list(WEIGHTS)[1:]),ref,number(value/1000),d["timed_gps"]])
 
 
 def _safe(data):

@@ -1,6 +1,6 @@
-# GOAT-index 0.3
+# GOAT-index 0.4
 
-De index loopt van **0 tot 5.000 punten**. Het referentiegemiddelde per onderdeel is 2.500. Een coureur die op alle meetellende onderdelen het maximum behaalt, krijgt 5.000 punten. De grenzen staan vast, ook wanneer de nummer één wisselt. Versie 0.3 verandert alleen de schaal van versie 0.2. De omrekening is (oude score + 300) × 5.000 / 600. De gewichten en rangorde blijven gelijk.
+De index loopt van **0 tot 10.000 punten**. Het referentiegemiddelde per onderdeel is 5.000. Een coureur met het maximum op alle meetellende onderdelen krijgt 10.000 punten. De grenzen staan vast, ook wanneer de nummer één wisselt. Versie 0.4 verdubbelt de punten van versie 0.3 vóór afronding. De gewichten en rangorde blijven gelijk. Deel de score door 1.000 om hem te lezen als een cijfer op 10.
 
 Eén score per coureur, met de mogelijkheid om dezelfde berekening onder andere aannames te bekijken. De uitkomst is een schatting van relatieve prestaties ten opzichte van tijdgenoten. De afstand tussen generaties is niet rechtstreeks te meten.
 
@@ -47,6 +47,8 @@ Voor het rekenmodel delen we elk verschil door de gewogen mediaan van de absolut
 
 ### 3. Piektempo
 
+De 357 WK-races van 1950 tot en met 1981 hebben geen individuele rondetijden in dit archief. [TracingInsights](https://tracinginsights.com/changelog) vermeldt voor deze metingen 1982 als beginjaar. Losse historische tijdverschillen kunnen een inhaalrace beschrijven, maar onthullen zelden de snelste andere auto in elke ronde. Het rapport vermeldt bij een ontbrekende score of de timing ontbreekt of te weinig GP’s aan de voorwaarden voldoen. In de CSV staan de aantallen GP’s met rondetijden en met bruikbare temporeeksen apart.
+
 De [selectie van geldige reeksen](methode.md) sluit onder meer de start, bekende pitstops, hun uitronden, gemelde neutralisaties en plotselinge veldbrede vertragingen uit. De referentie is steeds de snelste andere geldige auto op hetzelfde rondenummer. Die auto kan per ronde wisselen. Voor uitvallers blijven eerder gereden ronden bruikbaar.
 
 Per GP en lengte vergelijken we de beste procentuele tijdwinst van iedere rijder met de mediaan van alle geldige beste reeksen van deze lengte in die GP. We vereisen minstens zes coureurs. We delen de afwijking door het maximum van 0,35 procentpunt en 1,4826 maal de mediane absolute afwijking. Begrens de uitkomst op ±4. De twee lengtes wegen gelijk. Beide moeten aanwezig zijn. Overlappende reeksen leveren zo slechts één waarneming per coureur en GP.
@@ -62,7 +64,7 @@ Bij een geschatte vierde plek of lager herhalen we de raceberekening over alleen
 ## Van seizoenen naar punten
 
 1. Bepaal voor elk onderdeel en seizoen het gemiddelde en de populatiestandaardafwijking van coureur-seizoenen met minstens drie waarnemingen, in een venster van drie jaar vóór tot drie jaar na het betreffende seizoen. Aan het begin en einde van het archief is dit venster korter. Er zijn minstens tien referentiewaarden en een positieve spreiding nodig.
-2. Geef het gemiddelde 2.500 punten. Elke standaardafwijking komt overeen met 833⅓ punten. Drie standaardafwijkingen onder of boven het gemiddelde leveren de minimumscore van 0 of de maximumscore van 5.000 punten op. Meetwaarden buiten die grenzen houden de betreffende grensscore. De index drukt relatieve prestaties uit. Een dubbel puntenaantal betekent dus geen dubbele snelheid.
+2. Geef het gemiddelde 5.000 punten. Elke standaardafwijking komt overeen met 1.666⅔ punten. Drie standaardafwijkingen onder of boven het gemiddelde leveren de minimumscore van 0 of de maximumscore van 10.000 punten op. Meetwaarden buiten die grenzen houden de betreffende grensscore. De index drukt relatieve prestaties uit. Een dubbel puntenaantal betekent dus geen dubbele snelheid.
 3. Het gewicht van een seizoen is het aantal geldige waarnemingen gedeeld door de helft van de kalenderlengte, met minimaal drie in de noemer en maximaal één als gewicht. Zo krijgen korte deelnames minder invloed en leveren extra races boven de drempel geen nieuw seizoensgewicht op.
 4. Neem per onderdeel het gewogen gemiddelde over alle seizoenen. Voor de topvorm verkleinen we het verschil met dit gemiddelde bij onvolledige seizoenen door het te vermenigvuldigen met het seizoensgewicht. Gebruik daarna het beste derde deel van het totale seizoensgewicht. Neem een grensseizoen naar rato mee.
 5. Meng standaard 60% loopbaangemiddelde en 40% topvorm per onderdeel. De beste seizoenen mogen per onderdeel verschillen. De eindscore is het gewogen gemiddelde van de beschikbare onderdelen. De lijst gebruikt de scores vóór afronding voor weergave.

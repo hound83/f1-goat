@@ -39,6 +39,13 @@ class Reports(unittest.TestCase):
             self.assertEqual(len(archive), 1172)
             self.assertEqual(len(scores["drivers"]), 867)
             self.assertEqual(scores["races"], 1161)
+            self.assertEqual(scores["max_points"], 10000)
+            profiles = {d["ref"]: d for d in scores["drivers"]}
+            for d in scores["drivers"]:
+                self.assertGreaterEqual(d["timed_gps"],d["n"]["peak"])
+                if d["seasons"] and d["seasons"][-1][0]<1982:
+                    self.assertEqual(d["timed_gps"],0)
+                    self.assertIsNone(d["parts"]["peak"])
             with table.open(encoding="utf-8-sig", newline="") as src:
                 rows = list(csv.DictReader(src, delimiter=";"))
             ranks = index.rank(scores["drivers"], index.WEIGHTS["basis"])
@@ -46,6 +53,8 @@ class Reports(unittest.TestCase):
             self.assertEqual(len(ranks), 189)
             for row, (ref, score) in zip(rows,ranks,strict=True):
                 self.assertEqual(row["driverRef"],ref)
+                self.assertEqual(int(row["GP's met rondetijden"]),profiles[ref]["timed_gps"])
+                self.assertAlmostEqual(float(row["Cijfer op 10"].replace(",",".")),score/1000,delta=.00051)
                 self.assertAlmostEqual(float(row["Index"].replace(",",".")),score,delta=.00051)
             for weights in index.WEIGHTS.values():
                 self.assertEqual(len(index.rank(scores["drivers"],weights)),len(rows))

@@ -2,7 +2,7 @@
 
 Hoeveel van een prestatie kun je aan de coureur toeschrijven? Dit onderzoeksproject onderzoekt die vraag vanuit drie kanten. Kwalificaties laten zien hoe snel teamgenoten over één ronde zijn. Reeksen van vijf en tien ronden laten zien wanneer een coureur afstand nam van het veld. Het uitslagenmodel schat hoe een doorsnee coureur bij die constructeur in dat seizoen zou finishen.
 
-Versie 0.3 combineert de uitkomsten tot één verkennende **GOAT-index van 0 tot 5.000 punten**. Per onderdeel ligt het gemiddelde van tijdgenoten op 2.500 en is 5.000 de theoretische topscore. Het interactieve rapport biedt een ranglijst, vijf wegingen, een vergelijking tussen coureurs en alle races achter de scores. De schuifregelaars herberekenen de ranglijst direct. Lees [hoe de index tot stand komt](docs/index.md).
+Versie 0.4 combineert de uitkomsten tot één verkennende **GOAT-index van 0 tot 10.000 punten**. Per onderdeel ligt het gemiddelde van tijdgenoten op 5.000 en is 10.000 de theoretische topscore. De index gedeeld door 1.000 geeft het cijfer op 10. Het interactieve rapport biedt een ranglijst, vijf wegingen, een vergelijking tussen coureurs en alle races achter de scores. De schuifregelaars herberekenen de ranglijst direct. Lees [hoe de index tot stand komt](docs/index.md).
 
 ## Gegevens
 
