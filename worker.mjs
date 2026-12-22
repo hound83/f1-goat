@@ -1,4 +1,4 @@
-import {compute} from './model.mjs';
+import {compute} from './model.mjs?v=21';
 let data;
 self.onmessage=({data:message})=>{
   try{
