@@ -94,11 +94,13 @@ function analyse(items,idx,event,w) {
       else if(leads>=laps.length*.7)reasons.push(`De winnaar lag bij ${leads} van de ${laps.length} doorkomsten aan de leiding.`);
       else if(laps.at(-1)===1&&leads===1)reasons.push('Pas bij de laatste doorkomst lag de winnaar op kop.');
     }
+    const sharing=new Set(items.filter(x=>x.entry.shared&&x.entry.pos&&/^(Finished|\+\d+ Laps?)$/.test(x.row[14])).map(x=>x.entry.pos)).size;
+    if(sharing)reasons.push(sharing===1?`Eén van de ${n} gefinishte auto’s had meerdere coureurs. Deze auto telt één keer als tegenstander.`:`Bij ${sharing} van de ${n} gefinishte auto’s wisselden de coureurs elkaar af. Elk van die auto’s telt één keer als tegenstander.`);
     if(peer?.finish && e.duel!=null){
       const team=items.filter(x=>x.entry.team===e.team&&!x.entry.shared);
       if(team.length===2 && e.year>=1982)reasons.push(`Teamgenoot ${member(other)} eindigde op ${pos(peer.pos)}.`);
       else reasons.push(`Bij dezelfde constructeur eindigde ${member(other)} op ${pos(peer.pos)}.`);
-    } else if(e.race!=null)reasons.push('Er was geen bruikbaar teamduel. Het racecijfer berust op de vergelijking met het veld.');
+    } else if(e.race!=null&&!sharing)reasons.push('Er was geen bruikbaar teamduel. Het racecijfer berust op de vergelijking met het veld.');
   }
   if(raced(e,w)&&qualified(e,w)){
     const gap=e.race-e.quali;
@@ -203,7 +205,7 @@ function details(items,idx,times,w) {
 }
 export function renderRace(data,race,entries,ref,modern,custom=null){
   const [year,round,name,date,circuit,rows]=race;
-  const items=rows.map((row,i)=>({row,entry:entries[i] || {}}));
+  const items=rows.map((row,i)=>({row:entries[i]?.ref==='fangio'?['Juan Manuel Fangio',...row.slice(1)]:row,entry:entries[i] || {}}));
   const idx=Math.max(0,items.findIndex(v=>v.entry.ref===ref));
   const {row:r,entry:e}=items[idx];
   const incidents=(data.incidents||[]).filter(a=>a.year===year && a.round===round);

@@ -191,8 +191,8 @@ footer small{width:100%}
 .colbar i{position:absolute;top:1px;left:0;right:0;font-size:13px;color:#162849;font-style:normal}
 .picked .colbar span{background:#3359c4}
 .picked .colbar i{color:#fff}
-.yearcol[aria-pressed=true] .colbar span{background:#e45140}
-.yearcol[aria-pressed=true] i{color:white}
+.yearcol[aria-pressed=true] .colbar span{border-top:5px solid #ef614e;box-shadow:0 0 0 1px #e45140}
+.yearcol[aria-pressed=true]:not(.picked) i{color:#1b3050}
 .yearcol:hover .colbar span{filter:brightness(.85)}
 .yearcol b{display:block;font-size:12px;line-height:30px;font-weight:590;color:var(--muted)}
 .yearcol[aria-pressed=true] b{color:#bd3020;font-weight:780}
@@ -333,3 +333,10 @@ footer small{width:100%}
  .raceitem{font-size:13px;gap:4px}
  .raceitem strong{min-width:42px}
 }
+
+.study{padding:16px;background:#f4f7fc;border-radius:10px;margin-top:16px}
+.studyrow{display:grid;grid-template-columns:1fr 1fr 60px;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #dae2ee;font-size:14px}
+.studyrow strong{text-align:right;color:#244595}
+.study p{font-size:14px;margin:9px 0}
+.legend span:first-child:not(:only-child):before{background:#3359c4}
+@media(max-width:420px){.study{padding:12px}.studyrow{font-size:12px;gap:3px;grid-template-columns:1fr 1.1fr 44px}}
