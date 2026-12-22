@@ -1,5 +1,5 @@
 export const components=['race','quali','pace','control'];
-export const weights=modern=>modern?[55,25,12,8]:[65,35,0,0];
+export const weights=()=>[65,35,0,0];
 const sum=a=>a.reduce((s,v)=>s+v,0);
 export const avg=a=>a.length?sum(a)/a.length:null;
 export function group(a,key){
@@ -38,7 +38,7 @@ function profile(driver,years,modern,n,custom){
   const indyOnly=!modern&&!rows.length;
   const all=(indyOnly?years:rows).map(s=>({...s,value:combine(s,w)})).sort((a,b)=>a.year-b.year);
   const measured=all.filter(s=>s.value!=null&&!s.neutral);
-  const usable=measured.filter(s=>modern?s.validModern:s.valid).sort((a,b)=>b.value-a.value||a.year-b.year);
+  const usable=measured.filter(s=>s.valid).sort((a,b)=>b.value-a.value||a.year-b.year);
   const need=n||5;
   const wins=sum(all.map(s=>s.wins)),starts=sum(all.map(s=>s.starts));
   const ok=!indyOnly&&wins>=5&&usable.length>=need;
@@ -46,7 +46,7 @@ function profile(driver,years,modern,n,custom){
   const selected=n?usable.slice(0,n):measured;
   // A prior is shown as a starting value only. It never grants eligibility.
   const career=measure(measured,true)??5000;
-  const alternative=n&&usable.length>=n?measure(usable.slice(1,n+1)):null;
+  const alternative=n&&usable.length>n?measure(usable.slice(1,n+1)):null;
   let withinSeven=null;
   if(n===5&&usable.length>=5){
     const active=all.filter(s=>s.starts>0);
@@ -70,7 +70,7 @@ export function lists(data,model,{modern=true,n=5,custom=null}={}){
 }
 export function strongest(model,modern,kind,year=0,custom=null){
   const w=custom||weights(modern);
-  if(kind==='seasons')return ranked(model.seasons.filter(s=>(modern?s.validModern:s.valid)&&(!year||s.year===year)).map(s=>({...s,value:combine(s,w)})).filter(s=>s.value!=null));
+  if(kind==='seasons')return ranked(model.seasons.filter(s=>s.valid&&(!modern||s.year>=1982)&&(!year||s.year===year)).map(s=>({...s,value:combine(s,w)})).filter(s=>s.value!=null));
   // A fastest lap or a pole alone is not a complete race performance.
   const a=model.entries.filter(e=>!e.indy&&(!modern||e.year>=1982)&&(!year||year===e.year)&&
     (kind==='quali'?e.quali!=null&&e.hasQ:e.finish&&e.race!=null)&&
@@ -78,4 +78,3 @@ export function strongest(model,modern,kind,year=0,custom=null){
     (kind!=='control'||e.control!=null)&&(kind!=='pace'||e.pace!=null));
   return ranked(a.map(e=>({...e,value:kind==='quali'?e.quali:kind==='control'?e.control:kind==='pace'?e.pace:combine(e,w)})).filter(e=>e.value!=null));
 }
-

@@ -25,7 +25,7 @@ function checkRows(rows, key = 'pos') {
 assert.equal(allTime.byRef.size, 867);
 assert.equal(allTime.all.length, 867);
 assert.ok(data.drivers.every(d => allTime.byRef.has(d.ref)));
-assert.equal(allTime.all.filter(d => d.neutral).length, 25);
+assert.equal(allTime.all.filter(d => d.neutral).length, 21);
 assert.equal(allTime.all.filter(d => d.indyOnly).length, 103);
 assert.ok(allTime.all.filter(d => d.neutral).every(d => d.value === 5000 && !d.goat));
 assert.ok(allTime.all.filter(d => d.indyOnly).every(d => !d.goat));
@@ -75,7 +75,7 @@ for (const [isModern, counts] of [[false,[53,30,9,53]], [true,[32,25,8,32]]]) {
   }
 }
 
-assert.deepEqual(weights(true),[55,25,12,8]);
+assert.deepEqual(weights(true),[65,35,0,0]);
 assert.deepEqual(weights(false),[65,35,0,0]);
 assert.equal(combine({race:8200,quali:6600},[60,40,0,0]),7560);
 assert.equal(combine({race:8200,quali:null},[30,70,0,0]),8200);
@@ -115,5 +115,31 @@ const off = compute(data,false);
 assert.ok(model.entries.some(e => e.incidentApplied));
 assert.ok(off.entries.every(e => !e.incidentApplied && !e.spinApplied));
 assert.equal(lists(data,off,{modern:false}).all.length,867);
-console.log('Ranking OK: 867 drivers, 25 priors, both eras, four horizons, custom weights, incidents and seven boards.');
 
+// A time filter may remove years, never change the rating of a surviving season.
+for(const config of [null,[45,55,0,0]])for(const n of [5,10,15,0]){
+  const filtered=lists(data,model,{modern:true,n,custom:config});
+  const all=lists(data,model,{modern:false,n,custom:config});
+  for(const d of filtered.all){
+    const long=all.byRef.get(d.ref);
+    for(const y of d.all)assert.equal(y.value,long.all.find(o=>o.year===y.year).value,d.name);
+    if(long.first>=1982){
+      assert.deepEqual(d.selected.map(x=>x.year),long.selected.map(x=>x.year),d.name);
+      assert.equal(d.peak,long.peak);assert.equal(d.career,long.career);
+    }
+  }
+  for(const ref of ['michael_schumacher','max_verstappen']){
+    assert.equal(filtered.byRef.get(ref).peak,all.byRef.get(ref).peak);
+  }
+}
+for(const s of model.seasons)if(s.year>=1982){assert.equal(s.score,s.modern);assert.equal(s.valid,s.validModern)}
+const arg=model.entries.filter(e=>e.year===1955&&e.round===1);
+assert.ok(arg.every(e=>e.fieldSize===7));
+assert.equal(arg.filter(e=>e.finish).length,2);
+assert.ok(arg.find(e=>e.ref==='fangio').win<.2);
+assert.ok(arg.filter(e=>e.shared).every(e=>e.race===null&&!e.finish));
+assert.ok(model.entries.find(e=>e.year===1953&&e.round===7&&e.ref==='farina').finish);
+assert.ok(model.entries.every(e=>!e.shared||e.duel==null));
+assert.ok(model.entries.filter(e=>e.finish&&e.pos===1&&!e.indy).every(e=>e.race>5000));
+
+console.log('Ranking OK: 867 drivers, 21 priors, both eras, four horizons, custom weights, incidents and seven boards.');

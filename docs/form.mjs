@@ -81,15 +81,15 @@ function changesTable(changes) {
     }).join('')+'</tbody></table><p>Gemiddeld GP-cijfer in opeenvolgende periodes bij hetzelfde team en in hetzelfde jaar. Elke overgang telt één keer.</p></div>';
 }
 export function renderForm(data, entries, ref, year, modern) {
-  const input=entries.filter(e=>e.ref===ref);
+  const input=entries.filter(e=>e.ref===ref&&(!modern||e.year>=1982));
   const starts=uniqueStarts(input);
   const indy=new Set(input.filter(e=>e.start&&e.indy).map(e=>e.year)).size;
   if(!starts.length)return '<div class="fm-root"><p>'+(indy?'Deze coureur heeft alleen starts in de Indianapolis 500. Dit veld wordt apart gemeten en valt buiten de vormvergelijking.':'Er zijn te weinig afzonderlijke starts voor een vergelijking.')+'</p></div>';
-  const alltime=!modern||starts.some(e=>e.year<1982);
+  const alltime=!modern;
   const years=new Map(),calendar=new Map();
   for(const e of starts) {
     if(!years.has(e.year))years.set(e.year,[]);
-    const mark=alltime?e.score:e.modern;
+    const mark=e.score;
     // Do not mix qualifying-only starts with observed race weekends.
     const rating=num(mark)&&num(e.race)&&!e.neutral ? mark/1000 : null;
     years.get(e.year).push({...e,rating});
@@ -116,13 +116,13 @@ export function renderForm(data, entries, ref, year, modern) {
   const validCount=career.filter(e=>num(e.rating)&&num(e.carRank)&&e.carN>=2).length;
   return '<div class="fm-root"><div class="fm-heading"><h3>Vorm in '+esc(year)+'</h3><span>'+(alltime?'Alle tijden':'Modern')+'</span></div>'+
     (selected.length?observations(selected)+formTable(selected,names):'<p>Geen afzonderlijke GP-starts buiten Indianapolis dit seizoen.</p>')+
-    '<p>De vorm en loopbaanvergelijking gebruiken altijd de standaardweging van '+(alltime?'Alle tijden (65% race en 35% kwalificatie)':'Modern (55% race, 25% kwalificatie, 12% tempo en 8% controle)')+', ook als je de gewichten zelf aanpast.</p>'+
-    '<p>Auto is de gemiddelde geschatte teamrang. 1 staat voor de sterkste auto. Het GP-cijfer is het gemiddelde van de beoordeelde weekenden met een racemeting. Teamduels tonen hoe vaak de coureur vóór een teamgenoot finishte bij een dubbele finish.</p>'+
-    '<div class="fm-heading fm-career"><h3>Hele loopbaan</h3><span>'+validCount+' van '+career.length+' starts met cijfer en autoschatting</span></div>'+
+    '<p>De vorm en loopbaanvergelijking gebruiken altijd de standaardweging van '+'65% race en 35% kwalificatie'+', ook als je de gewichten zelf aanpast.</p>'+
+    '<p>Auto is de gemiddelde geschatte teamrang. 1 staat voor de sterkste auto. Het GP-cijfer is het gemiddelde van de beoordeelde weekenden met een racemeting. Teamduels tonen hoe vaak de coureur als eerste van de constructeur finishte bij minstens twee individuele finishes.</p>'+
+    '<div class="fm-heading fm-career"><h3>Loopbaan binnen dit tijdperk</h3><span>'+validCount+' van '+career.length+' starts met cijfer en autoschatting</span></div>'+
     '<div class="fm-columns">'+carTable(career)+changesTable(changes)+'</div>'+
     '<details><summary>Wat zegt dit over aanpassingsvermogen?</summary>'+
     '<p>De vergelijking laat zien hoe de prestaties meebewogen met de geschatte kracht van de auto. Een verschil van een halve teamplaats geldt als verandering. We vergelijken periodes met minstens drie GP-cijfers en drie autoschattingen. Elke autoschatting vereist minimaal twee andere bruikbare GP’s.</p>'+
-    '<p>De indeling volgt de kalender in periodes van maximaal zes GP’s. Indianapolis en meervoudige starts van dezelfde coureur binnen één race blijven buiten beschouwing. Het model vergelijkt per duel één teamgenoot. Bij oudere races is de constructeur een benadering voor het team.</p>'+
+    '<p>De indeling volgt de kalender in periodes van maximaal zes GP’s. Indianapolis en meervoudige starts van dezelfde coureur binnen één race blijven buiten beschouwing. We nemen per duel de best gefinishte andere coureur. Bij oudere races is de constructeur een benadering voor het team.</p>'+
     '<p>De uitkomsten hangen ook af van circuit, concurrentie, uitval en vorm. Kleine aantallen maken de vergelijking onzeker. Dit overzicht geeft geen extra punten.'+
     (modern&&alltime?' Voor deze loopbaan met starts vóór 1982 gebruiken we overal de weging van Alle tijden.':'')+
     '</p></details></div>';

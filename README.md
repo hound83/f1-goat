@@ -2,7 +2,13 @@
 
 **[Open de interactieve GOAT-index op GitHub Pages](https://hound83.github.io/f1-goat/)**
 
-Versie 2.0 geeft alle 867 coureurs een profiel, ook buiten de GOAT-selectie. Bij 25 rijders is alleen een neutrale startwaarde mogelijk. Vergelijk de beste vijf, tien of vijftien seizoenen of de hele loopbaan, wissel tussen Modern (1982–2026) en Alle tijden, bekijk individuele Grands Prix en reken het kampioenschap zonder één van beide rijders door. De filters, coureur en gekozen GP zijn deelbaar via het adres van de pagina.
+Versie 2.1 geeft alle 867 coureurs een profiel, ook buiten de GOAT-selectie. Bij 21 rijders is alleen een neutrale startwaarde mogelijk. Vergelijk de beste vijf, tien of vijftien seizoenen of de hele loopbaan, wissel tussen Modern (1982–2026) en Alle tijden, bekijk individuele Grands Prix en reken het kampioenschap zonder één van beide rijders door. De filters, coureur en gekozen GP zijn deelbaar via het adres van de pagina.
+
+**Eén weging en twee tijdperken.** Modern filtert uitsluitend op seizoen. De race telt voor 65% en de kwalificatie voor 35%. De ranglijst legt het verschil tussen de koplopers uit. Klik op een naam voor de seizoensgrafiek, een onderlinge vergelijking en de afzonderlijke races.
+
+- [Waarom stond Fangio zo laag?](docs/fangio.md)
+- [Strafte 2.0 dominante seizoenen te hard af?](docs/dominantie.md)
+- [Wat verandert er in versie 2.1?](docs/validatie.md)
 
 Zie [de berekening](docs/model-uitleg.md), [de WK-simulatie](docs/wk-uitleg.md), [controles met historische voorbeelden](docs/validatie.md) en [bronvermelding en licenties](docs/bronnen.md).
 
@@ -15,6 +21,7 @@ Met Node.js 20 of hoger controleer je de beschikbare gegevens en het rekenmodel 
 ```bash
 node tests/site_data.mjs
 node tests/ranking.mjs
+node tools/dominantie.mjs --check
 node tools/validation.mjs --check
 ```
 
@@ -84,4 +91,3 @@ GROUP BY year;
 ```
 
 Dit is alleen een herberekening van de officiële volgorde. Zonder die andere auto hadden bandenkeuze, verkeer, strategie en koersverloop ook anders kunnen zijn.
-

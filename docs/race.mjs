@@ -1,5 +1,5 @@
-// Race detail for the v2 explorer. All driver navigation is delegated by the shell.
-import {combine, components, weights} from './ranking.mjs';
+// Race detail for the v2.1 explorer. All driver navigation is delegated by the shell.
+import {combine, weights} from './ranking.mjs?v=21';
 const h = value => String(value ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
 const ok = Number.isFinite;
@@ -21,8 +21,8 @@ function source(url, label='Bron') {
 function incidentInfo(event, e) {
   if(!event && !e.spinApplied)return '';
   let effect='';
-  if (e.incidentApplied) effect='De uitval telt mee als een mislukte race.';
-  else if (e.spinApplied) effect='De uitslagbron vermeldt een spin. Het model past hiervoor een beperkte correctie toe.';
+  if (e.incidentApplied) effect='De uitval drukt het racecijfer.';
+  else if (e.spinApplied) effect='Het model past een beperkte correctie toe voor de spin. De precieze oorzaak staat niet vast.';
   else if (event?.kind==='fault' && !e.incident) effect='Handmatige correcties staan uit.';
   return '<aside class="rp-note"><b>'+h(names[event?.kind] || 'Spin')+'</b> '+
     h(event?.note)+' '+h(effect)+' '+source(event?.url)+'</aside>';
@@ -33,15 +33,105 @@ function related(items,idx,incidents) {
   return '<div class="rp-other"><span>Ook toegelicht</span>'+people.map(({row:r,entry:e})=>
     '<button type="button" data-select="'+h(e.ref)+'">'+h(r[0])+'</button>').join('')+'</div>';
 }
-function breakdown(e, w) {
-  const labels = ['Race','Kwalificatie','Tempo','Controle'];
-  const values = components.map((key,i)=>[labels[i],e[key],w[i]]).filter(([, ,weight])=>weight>0);
+
+// Same assessment in every calendar view. Additional timing only explains the race.
+const outcome = t => pos(t) !== '–' ? pos(t) : ({
+  R:'Uitgevallen', D:'Gediskwalificeerd', E:'Uitgesloten', W:'Niet gestart',
+  F:'Niet gekwalificeerd', N:'Niet geklasseerd'
+})[t] || 'Geen uitslag';
+const grid = (r,e) => r[3]===0 && e.start ? 'Pitstraat' : pos(r[3]);
+const qualified = (e,w) => ok(e.quali) && w[1]>0;
+const raced = (e,w) => ok(e.race) && w[0]>0;
+const measuredLabel = (e,w) => !ok(combine(e,w)) || (raced(e,w) && qualified(e,w)) ? '' : '<small>'+(raced(e,w)?'Race':'Kwalificatie')+'</small>';
+const marks = (e,w) => !ok(combine(e,w)) ? 'Geen cijfer' :
+  (raced(e,w) && qualified(e,w)) ? 'Weekend' : raced(e,w) ? 'Alleen race' : 'Alleen kwalificatie';
+const member = x => `<button type="button" data-select="${h(x.entry.ref)}">${h(x.row[0])}</button>`;
+function heading(e,r,shared) {
+  if(shared)return e.pos===1?'Gedeelde overwinning':'Gedeelde auto of dubbele deelname';
+  if(!e.finish)return e.pos ? `Geklasseerd op ${pos(e.pos)}` : outcome(e.status);
+  if(e.pos===1)return r[3]===1?'Gewonnen vanaf pole':r[3]>1?`Gewonnen vanaf ${pos(r[3])}`:'De race gewonnen';
+  if(!r[3])return r[3]===0?`Vanuit de pitstraat naar ${pos(e.pos)}`:`Finish op ${pos(e.pos)}`;
+  if(e.pos===r[3])return `Gestart en gefinisht op ${pos(e.pos)}`;
+  return `Van ${pos(r[3])} op de grid naar ${pos(e.pos)} aan de finish`;
+}
+function carView(e,shared,n){
+  if(shared||!e.start||!e.finish||!ok(e.car)||!e.carN||n<2)return '';
+  const position=Math.round(e.car);
+  const rank=e.finishRank??e.pos;
+  const delta=position-rank;
+  const verdict=delta===0?'Rond de verwachting':delta>0?'Boven verwachting':'Onder verwachting';
+  return `<div class="rp-outlook">
+    <div><small>Verwacht</small><strong>~P${position}</strong></div>
+    <div class="rp-gap"><b>${verdict}</b><span aria-hidden="true"></span></div>
+    <div><small>${rank===e.pos?'Uitslag':'Finishers'}</small><strong>${pos(rank)}</strong></div>
+    <p>${e.carN<3?'Voorzichtige schatting':'Schatting'} voor een gemiddelde coureur in deze auto, vergeleken met de finishers.${rank!==e.pos?' De officiële uitslag bevat ook geklasseerde uitvallers.':''}</p>
+  </div>`;
+}
+function analyse(items,idx,event,w) {
+  const {row:r,entry:e}=items[idx];
+  const duplicate=items.filter(x=>x.entry.start&&x.entry.ref===e.ref);
+  const sharedBy=items.filter(({row:t,entry:x})=>x.start&&x.ref!==e.ref&&r[2]!=null&&r[2]===t[2]&&r[1]===t[1]);
+  const shared=e.shared;
+  const n=e.fieldSize??items.filter(x=>x.entry.finish).length;
+  const other=e.teammate && items.find(x=>x.entry.ref===e.teammate);
+  const peer=other?.entry;
+  const reasons=[];
+  if(shared){
+    if(sharedBy.length)reasons.push(`Auto #${h(r[2])} werd gedeeld met ${sharedBy.map(member).join(' en ')}.`);
+    if(duplicate.length>1)reasons.push(`De uitslag vermeldt ${duplicate.map(x=>`auto #${h(x.row[2])} (${h(outcome(x.row[4]))})`).join(' en ')}.`);
+    reasons.push('Het aandeel van elke coureur is onzeker. De race krijgt daarom geen individueel cijfer.');
+  } else if(!e.finish) {
+    if(!e.start)reasons.push(e.status==null?'Er is alleen een kwalificatie geregistreerd.':'Er is geen racestart geregistreerd.');
+    else if(e.incidentApplied||e.spinApplied)reasons.push(e.spinApplied?'De bron vermeldt een spin.':'De uitval volgde op een gedocumenteerde eigen fout.');
+    else if(e.pos)reasons.push('Een plek in de uitslag is hier geen bevestigde finish. De race telt daardoor niet mee in het cijfer.');
+    else reasons.push('Er is geen bruikbare finish. Dit levert geen straf op in de beoordeling.');
+  } else {
+    if(!e.carN || !ok(e.car) || n<2)reasons.push('Er zijn te weinig vergelijkbare resultaten voor een zinvolle verwachting van de auto.');
+    const laps=r[10];
+    if(e.pos===1 && Array.isArray(laps)&&laps.length===r[5]&&laps.length>=5&&laps.every(p=>p>0)){
+      const leads=laps.filter(p=>p===1).length;
+      if(leads===laps.length)reasons.push('Bij elke doorkomst lag de winnaar aan de leiding.');
+      else if(leads>=laps.length*.7)reasons.push(`De winnaar lag bij ${leads} van de ${laps.length} doorkomsten aan de leiding.`);
+      else if(laps.at(-1)===1&&leads===1)reasons.push('Pas bij de laatste doorkomst lag de winnaar op kop.');
+    }
+    if(peer?.finish && e.duel!=null){
+      const team=items.filter(x=>x.entry.team===e.team&&!x.entry.shared);
+      if(team.length===2 && e.year>=1982)reasons.push(`Teamgenoot ${member(other)} eindigde op ${pos(peer.pos)}.`);
+      else reasons.push(`Bij dezelfde constructeur eindigde ${member(other)} op ${pos(peer.pos)}.`);
+    } else if(e.race!=null)reasons.push('Er was geen bruikbaar teamduel. Het racecijfer berust op de vergelijking met het veld.');
+  }
+  if(raced(e,w)&&qualified(e,w)){
+    const gap=e.race-e.quali;
+    if(Math.abs(gap)<400)reasons.push('De race en kwalificatie leverden bijna hetzelfde cijfer op.');
+    else {
+      const high=gap>0?'De race':'De kwalificatie', low=gap>0?'de kwalificatie':'de race';
+      const emphasis=w[0]===w[1]?'':(w[0]>w[1])===(gap>0)?' en woog ook zwaarder':', maar woog minder zwaar';
+      reasons.push(`${high} scoorde hoger dan ${low}${emphasis}.`);
+    }
+  } else if(!raced(e,w)&&!qualified(e,w))reasons.push('Met de gekozen weging is er te weinig informatie voor een cijfer.');
+  else if(!raced(e,w)&&!w[0])reasons.push('Met deze weging telt alleen de kwalificatie.');
+  else if(!qualified(e,w))reasons.push(w[1]?'De kwalificatiescore ontbreekt. Alleen de race telt.':'Met deze weging telt alleen de race.');
+  if(e.qualProxy&&qualified(e,w))reasons.push('Het kwalificatiecijfer is een schatting zonder gemeten rondetijd.');
+  const score=combine(e,w);
+  return `<div class="rp-panel rp-feature">
+    <div class="rp-summary"><div class="rp-byline">
+      <button type="button" class="rp-name" data-driver="${h(e.ref)}">${h(r[0])} ↗</button>
+      <span>${h(r[1])}</span></div>
+      <div class="rp-grade"><small>${marks(e,w)}</small>${ok(score)?`<strong>${grade(score)}</strong>`:''}</div>
+    </div>
+    <div class="rp-verdict"><div><h3>${heading(e,r,shared)}</h3><p>${reasons.join(' ')}</p></div>
+      ${carView(e,shared,n)}</div>
+    ${incidentInfo(event,e)}
+  </div>`;
+}
+function breakdown(e,w) {
+  const values = [['Race',e.race,w[0]],['Kwalificatie',e.quali,w[1]]];
   const total = values.reduce((n,[,v,w])=>n+(ok(v)?w:0),0);
-  if (!total || e.neutral) return '<p class="rp-muted">Bij deze weging zijn er geen bruikbare deelmetingen voor deze deelname.</p>';
+  if(!total)return '<p class="rp-muted">Geen meting met de gekozen weging.</p>';
   return '<div class="rp-bars">'+values.map(([k,v,w])=>'<div><span>'+k+'</span><span class="rp-track">'+
     (ok(v)?'<i style="width:'+Math.min(100,Math.max(0,v/100))+'%"></i>':'')+'</span><b>'+grade(v)+'</b><small>'+
     (ok(v)?fmt(100*w/total,0)+'%':'–')+'</small></div>').join('')+
-    '</div><p class="rp-muted">Cijfer en aandeel per onderdeel. Ontbrekende metingen tellen niet mee.</p>';
+    '</div><p class="rp-muted">Cijfer en aandeel per onderdeel. Alleen gemeten onderdelen tellen mee.</p>';
 }
 function timing(row) {
   const cells=[row[12],row[13]].map((t,i)=>{
@@ -84,51 +174,77 @@ function raceTable(items,idx,w) {
     items.map(({row:r,entry:e},i)=>'<tr'+(idx===i?' class="rp-current"':'')+'><td>'+finish(r[4])+'</td>'+
       '<td><button type="button" data-select="'+h(e.ref)+'"'+(idx===i?' aria-current="true"':'')+'>'+h(r[0])+'</button><small>'+h(r[1])+(r[2]!=null?' · #'+h(r[2]):'')+'</small></td>'+
       '<td class="rp-wide">'+pos(r[6])+'</td><td>'+(r[3]===0&&e.start?'Pit':pos(r[3]))+'</td>'+
-      '<td class="rp-wide">'+h(r[5]??'–')+'</td><td>'+ (e.neutral?'–':grade(combine(e,w)))+'</td></tr>').join('')+
+      '<td class="rp-wide">'+h(r[5]??'–')+'</td><td>'+ grade(combine(e,w))+measuredLabel(e,w)+'</td></tr>').join('')+
     '</tbody></table></div>';
+}
+
+function details(items,idx,times,w) {
+  const {row:r,entry:e}=items[idx];
+  const fields=[['Kwalificatie',pos(r[6])],['Start',grid(r,e)],['Uitslag',finish(r[4])],['Ronden',r[5]??'–']];
+  const estimate=e.carN>0&&ok(e.car)&&!e.shared&&e.start&&(e.fieldSize??items.filter(x=>x.entry.finish).length)>1;
+  const chance=ok(e.win)?(e.win>0&&e.win<.001?'&lt; 0,1':fmt(e.win*100,1))+'%':'';
+  const car=estimate?
+    `<p>Voor een gemiddelde coureur in deze auto komt de schatting uit op P${fmt(e.car,1)}${chance?', met een winstkans van '+chance:''}.</p>
+     <p class="rp-muted">De berekening gebruikt ${h(e.carN)} andere ${e.carN===1?'GP':'GP’s'} van deze constructeur en vergelijkt alleen met de finishers. Het model kent het exacte potentieel van deze auto op dit circuit niet.</p>`:
+    `<p>Voor deze deelname is er geen goed vergelijkbare individuele finishverwachting.</p>`;
+  const context=[['Racetempo',e.pace],['Positiebehoud',e.control]]
+    .filter(([,v])=>ok(v)).map(([key,v])=>`${key} ${grade(v)}`);
+  return `<details class="rp-panel rp-detail">
+    <summary>Hoe ontstaat het cijfer?</summary>
+    <div class="rp-split">
+      <section><h3>Dit telt mee</h3>${breakdown(e,w)}</section>
+      <section><h3>Wat de auto kon opleveren</h3>${car}</section>
+    </div>
+    <dl class="rp-facts">${fields.map(([k,v])=>`<div><dt>${k}</dt><dd>${h(v)}</dd></div>`).join('')}</dl>
+    ${times.length?`<p class="rp-muted">${times.join(' &nbsp; · &nbsp; ')}</p>`:''}
+    ${timing(r)}
+    ${context.length?`<p class="rp-muted"><b>${context.join(' · ')}</b>. Deze metingen geven extra context en tellen niet mee voor het weekendcijfer.</p>`:''}
+  </details>`;
 }
 export function renderRace(data,race,entries,ref,modern,custom=null){
   const [year,round,name,date,circuit,rows]=race;
-  modern=!!modern && year>=1982;
   const items=rows.map((row,i)=>({row,entry:entries[i] || {}}));
   const idx=Math.max(0,items.findIndex(v=>v.entry.ref===ref));
   const {row:r,entry:e}=items[idx];
   const incidents=(data.incidents||[]).filter(a=>a.year===year && a.round===round);
   const event=incidents.find(a=>a.ref===e.ref);
   const vegas=year===2026&&round===21;
-  const w=custom||weights(modern);
-  const score=combine(e,w);
+  const [rw,qw]=custom||weights(false);
+  const w=[rw,qw,0,0];
   const time=new Date(date+'T00:00:00Z');
   const sessionLabels=r[8]||r[9]?['Q1','Q2','Q3']:['Kwalificatietijd'];
   const times=sessionLabels.map((s,i)=>r[7+i]?s+' '+h(r[7+i]):'').filter(Boolean);
-  const fields=[['Kwalificatie',pos(r[6])],['Start',r[3]===0&&e.start?'Pitstraat':pos(r[3])],['Finish',finish(r[4])],['Ronden',r[5]??'–']];
-  const duel=e.teammate&&items.find(x=>x.entry.ref===e.teammate);
-  const duplicate=items.filter(x=>x.entry.ref===e.ref).length>1;
-  return '<article class="rp-root">'+
-    '<div class="rp-head"><div class="rp-meta">'+h(year)+' &nbsp; / &nbsp; GP '+pad2(round)+'</div><h2>'+h(name)+'</h2>'+
-    '<p>'+h(circuit)+' · '+h(ok(time.getTime())?time.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):date)+'</p></div>'+
-    '<div class="rp-panel"><div class="rp-flex"><div><button type="button" class="rp-name" data-driver="'+h(e.ref)+'">'+h(r[0])+' ↗</button>'+
-    '<p class="rp-muted">'+h(r[1])+(r[2]!=null?' · #'+h(r[2]):'')+'</p></div>'+
-    '<div class="rp-grade"><small>'+(modern?'Modern':'Alle tijden')+'</small><strong>'+(e.neutral?'–':grade(score))+'</strong><span> / 10</span></div></div>'+
-    '<dl class="rp-facts">'+fields.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+h(v)+'</dd></div>').join('')+'</dl>'+
-    (times.length?'<p class="rp-muted">'+times.join(' &nbsp; · &nbsp; ')+'</p>':'')+
-    (e.qualProxy?'<p class="rp-muted">Voor de kwalificatiescore is alleen een schatting zonder rondetijd beschikbaar.</p>':'')+
-    (duplicate?'<p class="rp-muted">Deze coureur staat vaker in de uitslag. Hier zie je de eerste vermelding.</p>':'')+
-    incidentInfo(event,e)+related(items,idx,incidents)+
-    '<div class="rp-split"><section><h3>Opbouw van het cijfer</h3>'+breakdown(e,w)+'</section>'+
-    '<section><h3>Verwachting voor deze auto</h3>'+
-    (ok(e.car)?'<p class="rp-expected">P'+fmt(e.car,1)+(ok(e.win)?' <span>·</span> '+(e.win>0&&e.win<.001?'&lt; 0,1':fmt(e.win*100,1))+'% winstkans':'')+'</p>'+
-      '<p class="rp-muted">Geschat voor een gemiddelde coureur tegen de finishers.'+
-      (e.carN>0?' Gebaseerd op '+h(e.carN)+(e.carN===1?' andere GP.':' andere GP’s.'):' Geen andere bruikbare GP’s voor deze auto.')+'</p>':
-      '<p class="rp-muted">Geen betrouwbare autoschatting beschikbaar.</p>')+
-    (duel?'<p class="rp-peer">Zelfde constructeur · <button type="button" data-select="'+h(duel.entry.ref)+'">'+h(duel.row[0])+'</button> '+finish(duel.row[4])+'</p>':'')+
-    '</section></div>'+timing(r)+'</div>'+
-    makePlot(items,idx,vegas)+
-    '<div class="rp-panel rp-last"><h3>Uitslag en beoordeling</h3><p class="rp-muted">Kies een naam voor de analyse van deze GP. Een cijfer kan ook op een deel van het weekend berusten.</p>'+
-    raceTable(items,idx,w)+'<p class="rp-muted">Uit = uitgevallen · DSQ = gediskwalificeerd · DNS = niet gestart · DNQ = niet gekwalificeerd · NC = niet geklasseerd · EX = uitgesloten.</p></div></article>';
+  const drivers=[...new Map(items.map(x=>[x.entry.ref,x.row[0]])).entries()];
+  return `<article class="rp-root">
+    <div class="rp-head rp-flex"><div>
+      <div class="rp-meta">${h(year)} &nbsp; / &nbsp; GP ${pad2(round)}</div><h2>${h(name)}</h2>
+      <p>${h(circuit)} · ${h(ok(time.getTime())?time.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):date)}</p>
+    </div>
+    <select class="rp-switch" aria-label="Kies een coureur uit deze race">
+      <option value="" selected disabled>Wissel coureur</option>
+      ${drivers.map(([id,n])=>`<option value="${h(id)}"${id===e.ref?' disabled':''}>${h(n)}</option>`).join('')}
+    </select></div>
+    ${analyse(items,idx,event,w)}
+    ${details(items,idx,times,w)}
+    ${makePlot(items,idx,vegas)}
+    <details class="rp-panel rp-detail">
+      <summary>Volledige uitslag en beoordelingen</summary>
+      <p class="rp-muted">Kies een coureur om het weekend te bekijken. Bij een onvolledige meting staat onder het cijfer welk deel meetelt.</p>
+      ${related(items,idx,incidents)}${raceTable(items,idx,w)}
+      <p class="rp-muted">Uit = uitgevallen · DSQ = gediskwalificeerd · DNS = niet gestart · DNQ = niet gekwalificeerd · NC = niet geklasseerd · EX = uitgesloten.</p>
+    </details>
+  </article>`;
 }
 
 export function initRace(el){
+  const picker=el.querySelector('.rp-switch');
+  if(picker&&!picker.dataset.ready){
+    picker.dataset.ready='true';
+    picker.addEventListener('change',()=>{
+      const buttons=[...el.querySelectorAll('.rp-results [data-select]')];
+      buttons.find(x=>x.dataset.select===picker.value)?.click();
+    });
+  }
   const root=el.querySelector('.rp-chart');
   if(!root || root.dataset.ready)return;
   root.dataset.ready='true';
