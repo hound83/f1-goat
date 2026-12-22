@@ -1,0 +1,258 @@
+[
+  {
+    "year": 1989,
+    "round": 15,
+    "ref": "senna",
+    "kind": "disputed",
+    "note": "Senna en Prost raakten elkaar bij de chicane. De diskwalificatie ging over de terugkeer op de baan. De schuld aan het contact blijft onbeslist.",
+    "url": "https://www.motorsport.com/f1/news/anger-desperation-f1-most-controversial-clashes/10729296/"
+  },
+  {
+    "year": 1989,
+    "round": 15,
+    "ref": "prost",
+    "kind": "disputed",
+    "note": "Prost viel uit na contact met Senna in de chicane. Er is onvoldoende bewijs om een van de twee de botsing toe te rekenen.",
+    "url": "https://www.motorsport.com/f1/news/anger-desperation-f1-most-controversial-clashes/10729296/"
+  },
+  {
+    "year": 1990,
+    "round": 15,
+    "ref": "senna",
+    "kind": "fault",
+    "note": "Senna zei dat hij bij de eerste bocht koste wat kost vóór Prost wilde blijven en het botsingsrisico accepteerde. Het model rekent hem de uitval toe. Zijn conflict over de startpositie blijft context.",
+    "url": "https://www.autosport.com/f1/news/senna-blows-his-top-at-suzuka-5053036/5053036/"
+  },
+  {
+    "year": 1990,
+    "round": 15,
+    "ref": "prost",
+    "kind": "victim",
+    "note": "Het model rekent Prost de uitval in de eerste bocht niet aan. Senna lichtte zijn beslissing een jaar later toe.",
+    "url": "https://www.autosport.com/f1/news/senna-blows-his-top-at-suzuka-5053036/5053036/"
+  },
+  {
+    "year": 1996,
+    "round": 6,
+    "ref": "michael_schumacher",
+    "kind": "fault",
+    "note": "Schumacher raakte in de natte openingsronde na de haarspeldbocht de binnenrand en gleed tegen de vangrail.",
+    "url": "https://www.autosport.com/f1/news/analysis-schumachers-last-chance-5330166/5330166/"
+  },
+  {
+    "year": 1997,
+    "round": 17,
+    "ref": "michael_schumacher",
+    "kind": "fault",
+    "note": "Schumacher stuurde in toen Villeneuve naast hem kwam en viel na contact uit. De latere uitsluiting van het WK levert geen extra aftrek op.",
+    "url": "https://www.motorsport.com/f1/news/anger-desperation-f1-most-controversial-clashes/10729296/"
+  },
+  {
+    "year": 1997,
+    "round": 17,
+    "ref": "villeneuve",
+    "kind": "context",
+    "note": "Na het contact met Schumacher in ronde 48 reed Villeneuve door en finishte als derde.",
+    "url": "https://www.motorsport.com/f1/news/anger-desperation-f1-most-controversial-clashes/10729296/"
+  },
+  {
+    "year": 2005,
+    "round": 8,
+    "ref": "alonso",
+    "kind": "fault",
+    "note": "Alonso verklaarde dat hij te wijd ging en zijn Renault beschadigde bij het raken van de muur.",
+    "url": "https://www.autosport.com/f1/news/sundays-selected-quotes-canada-5330669/5330669/"
+  },
+  {
+    "year": 2008,
+    "round": 7,
+    "ref": "hamilton",
+    "kind": "fault",
+    "note": "Hamilton zag het rode licht aan het einde van de pitstraat te laat en reed op de stilstaande Ferrari van Räikkönen.",
+    "url": "https://www.formula1.com/en/latest/article/were-streaming-the-2008-british-grand-prix-heres-why-you-should-watch.3xHEYFUqbOjgY9OsCX5IlX"
+  },
+  {
+    "year": 2008,
+    "round": 7,
+    "ref": "raikkonen",
+    "kind": "victim",
+    "note": "Räikkönen stond stil voor rood bij het verlaten van de pitstraat toen Hamilton hem van achteren raakte.",
+    "url": "https://www.formula1.com/en/latest/article/were-streaming-the-2008-british-grand-prix-heres-why-you-should-watch.3xHEYFUqbOjgY9OsCX5IlX"
+  },
+  {
+    "year": 2016,
+    "round": 6,
+    "ref": "max_verstappen",
+    "kind": "fault",
+    "note": "Verstappen ging tijdens de race te wijd in Massenet en belandde in de muur.",
+    "url": "https://nl.motorsport.com/f1/news/verstappen-heel-teleurgesteld-vooral-voor-het-team/3378960/"
+  },
+  {
+    "year": 2018,
+    "round": 11,
+    "ref": "vettel",
+    "kind": "fault",
+    "note": "Vettel verloor in de regen de leiding door een schuiver. Hij erkende dat hij een fout had gemaakt.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-germany.6E3Sben9rUmSYASGosiyeC"
+  },
+  {
+    "year": 2019,
+    "round": 11,
+    "ref": "hamilton",
+    "kind": "context",
+    "note": "Hamilton raakte in bocht 16 de muur en beschadigde zijn vleugel. Het tijdverlies zit al in zijn uitslag.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-germany-2019.6HeoWvqoqsKvmPTD6tv9ss"
+  },
+  {
+    "year": 2019,
+    "round": 11,
+    "ref": "bottas",
+    "kind": "fault",
+    "note": "Bottas ging in de slotfase van de baan en nam zelf verantwoordelijkheid voor zijn uitval.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-germany-2019.6HeoWvqoqsKvmPTD6tv9ss"
+  },
+  {
+    "year": 2019,
+    "round": 11,
+    "ref": "leclerc",
+    "kind": "fault",
+    "note": "Leclerc verklaarde dat hij in bocht 16 de controle verloor en in de muur eindigde.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-germany-2019.6HeoWvqoqsKvmPTD6tv9ss"
+  },
+  {
+    "year": 2019,
+    "round": 20,
+    "ref": "bottas",
+    "kind": "mechanical",
+    "note": "Bottas moest stoppen na een plotselinge stijging van het olieverbruik van zijn motor.",
+    "url": "https://www.formula1.com/en/latest/article/bottas-to-start-abu-dhabi-season-finale-from-back-of-the-grid.59m3dFGVQg39PF8bXR3zpR"
+  },
+  {
+    "year": 2021,
+    "round": 6,
+    "ref": "stroll",
+    "kind": "mechanical",
+    "note": "Pirelli stelde een breuk in de binnenste zijwand van de linkerachterband vast.",
+    "url": "https://www.formula1.com/en/latest/article/pirelli-reveal-results-of-investigation-into-baku-tyre-failures.2pILHApKjmVjoDk8NQIvY5"
+  },
+  {
+    "year": 2021,
+    "round": 6,
+    "ref": "max_verstappen",
+    "kind": "mechanical",
+    "note": "Pirelli stelde een breuk in de binnenste zijwand van de linkerachterband vast.",
+    "url": "https://www.formula1.com/en/latest/article/pirelli-reveal-results-of-investigation-into-baku-tyre-failures.2pILHApKjmVjoDk8NQIvY5"
+  },
+  {
+    "year": 2021,
+    "round": 10,
+    "ref": "hamilton",
+    "kind": "context",
+    "note": "De stewards hielden Hamilton hoofdzakelijk verantwoordelijk voor het contact in Copse. Zijn tiensecondenstraf zit al in de uitslag.",
+    "url": "https://www.fia.com/sites/default/files/decision-document/2021%20British%20Grand%20Prix%20-%20Offence%20-%20Car%2044%20-%20Causing%20a%20collision%20with%20car%2033.pdf#page=1"
+  },
+  {
+    "year": 2021,
+    "round": 10,
+    "ref": "max_verstappen",
+    "kind": "victim",
+    "note": "Verstappen viel uit na contact in Copse. De stewards hielden Hamilton hoofdzakelijk verantwoordelijk.",
+    "url": "https://www.fia.com/sites/default/files/decision-document/2021%20British%20Grand%20Prix%20-%20Offence%20-%20Car%2044%20-%20Causing%20a%20collision%20with%20car%2033.pdf#page=1"
+  },
+  {
+    "year": 2021,
+    "round": 14,
+    "ref": "max_verstappen",
+    "kind": "fault",
+    "note": "Beide auto’s vielen uit. De stewards hielden Verstappen hoofdzakelijk verantwoordelijk voor het contact in bocht 2.",
+    "url": "https://www.fia.com/sites/default/files/decision-document/2021%20Italian%20Grand%20Prix%20-%20Offence%20-%20Car%2033%20-%20Causing%20a%20collision.pdf#page=1"
+  },
+  {
+    "year": 2021,
+    "round": 14,
+    "ref": "hamilton",
+    "kind": "victim",
+    "note": "Hamilton viel uit na contact in bocht 2. De stewards hielden Verstappen hoofdzakelijk verantwoordelijk.",
+    "url": "https://www.fia.com/sites/default/files/decision-document/2021%20Italian%20Grand%20Prix%20-%20Offence%20-%20Car%2033%20-%20Causing%20a%20collision.pdf#page=1"
+  },
+  {
+    "year": 2022,
+    "round": 3,
+    "ref": "sainz",
+    "kind": "fault",
+    "note": "Sainz verloor in de tweede ronde de controle en erkende dat hij de grip verkeerd had ingeschat.",
+    "url": "https://www.formula1.com/en/latest/article/australian-gp-weekend-a-bit-of-a-disaster-says-sainz-after-spinning-out.6rqsqh9E7IFmyolEso53eB"
+  },
+  {
+    "year": 2022,
+    "round": 12,
+    "ref": "leclerc",
+    "kind": "fault",
+    "note": "Leclerc spinde vanuit de leiding en nam zelf de verantwoordelijkheid voor zijn uitval.",
+    "url": "https://www.formula1.com/en/latest/article/im-losing-too-many-points-says-leclerc-as-he-takes-blame-for-unacceptable.2Iy1dUFYG6jkNvHhEQTCAD"
+  },
+  {
+    "year": 2023,
+    "round": 17,
+    "ref": "hamilton",
+    "kind": "fault",
+    "note": "Hamilton aanvaardde de verantwoordelijkheid voor zijn botsing met Russell in de eerste bocht.",
+    "url": "https://www.formula1.com/en/latest/article/hamilton-takes-full-responsibility-for-first-lap-collision-with-russell-in.3HQXIqJgGzIARBaBQ6qtWS"
+  },
+  {
+    "year": 2023,
+    "round": 17,
+    "ref": "russell",
+    "kind": "context",
+    "note": "Russell reed door na de botsing in de eerste bocht. Hamilton nam de verantwoordelijkheid op zich.",
+    "url": "https://www.formula1.com/en/latest/article/hamilton-takes-full-responsibility-for-first-lap-collision-with-russell-in.3HQXIqJgGzIARBaBQ6qtWS"
+  },
+  {
+    "year": 2024,
+    "round": 3,
+    "ref": "max_verstappen",
+    "kind": "mechanical",
+    "note": "Het probleem met de rechterachterrem dwong Verstappen al vroeg naar de pits.",
+    "url": "https://www.formula1.com/en/latest/article/verstappen-explains-really-weird-cause-of-early-retirement-from-australian.1aOLI3Wa4D3fYzPnMTfn6F.1aOLI3Wa4D3fYzPnMTfn6F"
+  },
+  {
+    "year": 2024,
+    "round": 3,
+    "ref": "hamilton",
+    "kind": "mechanical",
+    "note": "Hamilton viel door een technisch probleem uit.",
+    "url": "https://www.formula1.com/en/latest/article/verstappen-explains-really-weird-cause-of-early-retirement-from-australian.1aOLI3Wa4D3fYzPnMTfn6F.1aOLI3Wa4D3fYzPnMTfn6F"
+  },
+  {
+    "year": 2024,
+    "round": 17,
+    "ref": "perez",
+    "kind": "disputed",
+    "note": "De stewards ondernamen geen verdere actie na het contact tussen Pérez en Sainz. Het model kent geen individuele schuld toe.",
+    "url": "https://www.fia.com/sites/default/files/decision-document/2024%20Azerbaijan%20Grand%20Prix%20-%20Decision%20-%20Car%2011%20-%20Alleged%20incident%20with%20Car%2055.pdf#page=1"
+  },
+  {
+    "year": 2024,
+    "round": 17,
+    "ref": "sainz",
+    "kind": "disputed",
+    "note": "De stewards ondernamen geen verdere actie na het contact tussen Pérez en Sainz. Het model kent geen individuele schuld toe.",
+    "url": "https://www.fia.com/sites/default/files/decision-document/2024%20Azerbaijan%20Grand%20Prix%20-%20Decision%20-%20Car%2011%20-%20Alleged%20incident%20with%20Car%2055.pdf#page=1"
+  },
+  {
+    "year": 2026,
+    "round": 21,
+    "ref": "max_verstappen",
+    "kind": "context",
+    "note": "Verstappen koos in de duels met Russell en Antonelli telkens een ander moment om zijn energie in te zetten. De toelichting geeft geen handmatige bonus.",
+    "url": "https://www.planetf1.com/f1-data/max-verstappen-deployment-f1-2026-las-vegas-grand-prix"
+  },
+  {
+    "year": 2026,
+    "round": 21,
+    "ref": "hadjar",
+    "kind": "context",
+    "note": "Een beschadigde voorvleugel en een tijdstraf beïnvloedden de uitslag van Hadjar. Zijn eindpositie alleen onderschat zijn vroegere tempo.",
+    "url": "https://www.formula1.com/en/latest/article/hadjar-clueless-on-reason-for-front-wing-failure-as-post-race-penalty-demotes-him-a-place-in-las-vegas-gp.2tF9g5VLiq5P6MtIpiaZ1J"
+  }
+]

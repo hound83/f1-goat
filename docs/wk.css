@@ -1,0 +1,26 @@
+.wk{background:#fff;color:#151e2f;border:1px solid #dde2ea;border-radius:12px;padding:15px;font:14px/1.45 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;margin:12px 0;container-type:inline-size}
+.wk .wk-t{display:flex;flex-flow:row wrap;align-items:baseline;gap:3px 12px;justify-content:space-between;padding:0 0 11px;border-bottom:1px solid #dde2ea}
+.wk .wk-t h3{margin:0;color:#151e2f;font-size:17px;letter-spacing:-.3px}
+.wk .wk-t span{font-size:13px;font-weight:600}
+.wk p.wk-benchmark{padding:10px 0;margin:0 0 6px;border-bottom:1px solid #dde2ea}
+.wk p.wk-benchmark b{color:#151e2f}
+.wk h4{font-size:15px;margin:12px 0 4px;line-height:1.3;letter-spacing:normal;color:inherit}
+.wk p{color:#4b5970;margin:6px 0 10px;font-size:13px;line-height:1.45}
+.wk button.wk-link{display:inline;cursor:pointer;background:transparent;border:0;padding:0;min-height:0;margin:0;font:inherit;font-weight:600;color:#244ccc;letter-spacing:normal;line-height:inherit;text-align:inherit;text-transform:none;white-space:normal}
+.wk button.wk-link:hover,.wk summary:hover{text-decoration:underline}
+.wk :is(button,summary):focus-visible{outline:2px solid #244ccc;outline-offset:3px}
+.wk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wk-case{padding:10px 12px;border-radius:8px;background:#f4f6fa;font-size:13px;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:flex-start}
+.wk-case:first-child{background:#eff3ff}
+.wk-name{font-weight:700;font-size:14px}
+.wk-sub{font-size:12px;color:#516077}
+.wk-result{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin-top:auto;padding-top:7px}
+.wk-result b{font-size:24px;line-height:1.15;letter-spacing:-.6px}
+.wk-result span{font-size:12px;color:#244ccc;font-weight:600}
+.wk-gap{border-top:1px solid #d6deed;width:100%;margin:9px 0 2px;padding-top:7px}
+.wk details{background:transparent;border:0;padding:0;margin:10px 0 0}
+.wk details summary{color:#244ccc;cursor:pointer;font-size:12px;font-weight:600;padding:0;line-height:1.5}
+.wk details p{font-size:12.5px;margin:6px 0 0}
+@container(max-width:350px){.wk .wk-case{padding:9px}.wk .wk-gap{display:flex;flex-direction:column}.wk .wk-name{font-size:13px}}
+@container(max-width:235px){.wk .wk-grid{grid-template-columns:1fr}}
+

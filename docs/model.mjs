@@ -1,0 +1,364 @@
+// F1 GOAT | no network or DOM dependencies. See model-uitleg.md for units and assumptions.
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const cap = (x, a) => clamp(x, -a, a);
+const sum = xs => xs.reduce((a,b) => a+b, 0);
+const avg = xs => xs.length ? sum(xs) / xs.length : null;
+const median = xs => {
+  const b = [...xs].sort((a,b)=>a-b), n = b.length;
+  return n ? (b[(n-1)>>1] + b[n>>1]) / 2 : null;
+};
+function group(xs, key) {
+  const result = new Map();
+  for(const x of xs) {
+    const k = key(x);
+    if(!result.has(k)) result.set(k, []);
+    result.get(k).push(x);
+  }
+  return result;
+}
+function indexScore(z, reliability=1) {
+  if(z==null)return null;
+  // A hard clip would make exceptional performances indistinguishable.
+  const value=Math.abs(z)<=2 ? z : Math.sign(z)*(2+Math.tanh(Math.abs(z)-2));
+  return Math.round(5000+value*reliability*5000/3);
+}
+const logRank = (rank,n) => Math.log((n+.5-clamp(rank,1,n)) / (clamp(rank,1,n)-.5));
+function seconds(s) {
+  if(!s) return null;
+  const t = String(s).split(':').reduce((n,x)=>60*n+Number(x), 0);
+  return t>0 && Number.isFinite(t) ? t : null;
+}
+function gap(a,b) {
+  for (let k=2;k>=0;k--) {
+    const x=a.times[k], y=b.times[k];
+    if(x && y && Math.max(x,y)/Math.min(x,y) < 1.3) return 200*(y-x)/(x+y);
+  }
+  return null;
+}
+function entrant(y,team,name) {
+  // Motor Sport, March 1971, “March movements”: entrant-specific March 701s.
+  if(y===1970 && team==='March') {
+    if(['Jackie Stewart','Johnny Servoz-Gavin','François Cevert'].includes(name)) return 'March / Tyrrell';
+    if(['Chris Amon','Jo Siffert'].includes(name)) return 'March / works';
+    return team+' / '+name;
+  }
+  return team;
+}
+function blend(o,modern) {
+  const ws = modern ? [55,25,12,8] : [65,35,0,0];
+  let total=0, n=0;
+  [o.race,o.quali,o.pace,o.control].forEach((v,i)=>{
+    if(v!=null){total+=v*ws[i]; n+=ws[i];}
+  });
+  return n ? Math.round(total/n) : 5000;
+}
+
+// Gauss-Legendre on (0,1). Conditional on the reference driver's exponential
+// arrival time the probabilities of beating each rival are independent.
+const quad = [
+  [.009219683,.023587668],[.047941372,.053469663],[.115048663,.080039164],
+  [.206341023,.101583713],[.316084251,.116746268],[.437383296,.124573523]
+].flatMap(([u,w])=>[[Math.log(u),w],[Math.log(1-u),w]]);
+const scale = y => y<1961?[]:y<=1990?[9,6,4,3,2,1]:y<=2002?[10,6,4,3,2,1]:
+  y<=2009?[10,8,6,5,4,3,2,1]:[25,18,15,12,10,8,6,4,2,1];
+function distribution(strength, rivals, rank, year) {
+  let total=strength, expected=1;
+  for(const v of rivals){total+=v;expected+=v/(strength+v);}
+  const win=strength/total;
+  if(!rank) return {win,expected,z:null,points:null};
+  // Midpoint of P(rank < observed) and P(rank <= observed).
+  const points=scale(year);
+  let cdf=0, expectedPoints=0,mu=0,m2=0;
+  const utility=Array.from({length:rivals.length+1},(_,i)=>1/(i+1));
+  {
+    const depth=Math.max(utility.length,points.length);
+    const a=new Float64Array(depth);
+    for(const [logu,w] of quad) {
+      a.fill(0); a[0]=1;
+      let j=0;
+      for(const v of rivals) {
+        const p=Math.exp(logu*v/strength);
+        for(let i=Math.min(++j,depth-1);i>0;i--) a[i]=a[i]*p+a[i-1]*(1-p);
+        a[0]*=p;
+      }
+      let mid=a[rank-1]/2;
+      for(let i=0;i<rank-1;i++) mid+=a[i];
+      cdf+=w*mid;
+      for(let i=0;i<utility.length;i++){
+        mu+=w*a[i]*utility[i];
+        m2+=w*a[i]*utility[i]*utility[i];
+      }
+      for(let i=0;i<points.length;i++) expectedPoints+=a[i]*w*points[i];
+    }
+  }
+  if(rank===1) cdf=win/2;
+  const p=clamp(cdf,.002,.998);
+  // Same rank evidence on two scales, not a second award for a victory.
+  const surprise=cap(.56*Math.log((1-p)/p),2.2);
+  const reward=cap((utility[rank-1]-mu)/Math.sqrt(Math.max(0,m2-mu*mu)+.12**2),2.8);
+  return {win,expected,points:points.length?expectedPoints:null,z:(surprise+reward)/2};
+}
+
+// Ridge-regularised least squares on teammate differences. One long-term
+// driver parameter plus one offset per year. No minimum number of starts.
+function fitNetwork(rows,edges) {
+  const ids=new Map(), id=k=>{if(!ids.has(k))ids.set(k,ids.size);return ids.get(k);};
+  for(const e of rows) {
+    const key=e.ref+(e.indy?'#Indy':'');
+    e.id=id(key); e.seat=id(key+'/'+e.year);
+  }
+  const b=new Float64Array(ids.size), diag=new Float64Array(ids.size);
+  for(const e of rows){diag[e.id]=4;diag[e.seat]=11;}
+  const values=new Float64Array(ids.size), links=Array.from(values,()=>[]);
+  for(const [a,d,y,w] of edges) {
+    const ix=[a.id,a.seat,d.id,d.seat],sign=[1,1,-1,-1];
+    for(let i=0;i<4;i++) {
+      const k=ix[i];
+      diag[k]+=w; b[k]+=sign[i]*w*y;
+      for(let j=0;j<4;j++) if(i!==j) links[k].push(ix[j],w*sign[i]*sign[j]);
+    }
+  }
+  for(let turn=0;turn<45;turn++) {
+    let move=0;
+    for(let i=0;i<values.length;i++) {
+      let x=b[i], terms=links[i];
+      for(let j=0;j<terms.length;j+=2) x-=terms[j+1]*values[terms[j]];
+      x/=diag[i]; move=Math.max(move,Math.abs(x-values[i])); values[i]=x;
+    }
+    if(move<1e-5) break;
+  }
+  for(const e of rows) e.level=cap(values[e.id]+values[e.seat],1.9);
+}
+function prepare(data,incidents) {
+  const names=new Map(data.drivers.map(d=>[d.name,d.ref]));
+  const notes=new Map((data.incidents||[]).map(d=>[[d.year,d.round,d.ref].join('/'),d.kind]));
+  const events=[], all=[], diffs=new Map();
+  for(const [year,round,name,,,raw] of data.races) {
+    const indy=name==='Indianapolis 500', era=indy?'Indy':year;
+    const rows=raw.map((r,idx)=>{
+      const [driver,team,number,,status]=r;
+      const ref=names.get(driver);
+      if(!ref) throw new Error('Onbekende coureur '+driver);
+      const start=status!=null && !['W','E','F'].includes(status);
+      const pos=+status>0 ? +status : null;
+      const finish=!!(pos && r[11]?.[0]>=2);
+      const incident=incidents ? notes.get([year,round,ref].join('/'))??null : null;
+      const incidentApplied=incident==='fault'&&start&&!finish;
+      const spinApplied=!!(incidents&&!incident&&start&&!finish&&/^spun off$/i.test(r[14]));
+      return {ref,year,round,idx,name:driver,team,number,status,start,finish,pos,indy,
+        incident,incidentApplied,spinApplied,entrant:entrant(year,team,driver),
+        r,times:r.slice(7,10).map(seconds),qopp:[],era};
+    });
+    const cars=group(rows,e=>e.number), repeats=group(rows,e=>e.ref);
+    const nq=Math.max(2,...rows.map(e=>Number(e.r[6])||0));
+    const starters=rows.filter(e=>e.start).length;
+    for(const e of rows) {
+      const r=e.r;
+      e.shared=(e.number!=null&&cars.get(e.number).length>1)||repeats.get(e.ref).length>1;
+      e.qField=r[6]>0&&e.times.some(Boolean) ? logRank(+r[6],nq) : null;
+      // Sparse archive only. Never count proxies as proper qualifying duels.
+      e.proxy=null;
+      if(e.qField==null&&!e.shared){
+        if(r[6]>0) e.proxy=.26*logRank(r[6],nq);
+        else if(year<1982&&e.start&&r[3]>0) e.proxy=.14*logRank(r[3],starters);
+        else if(e.status==='F') e.proxy=-.4;
+      }
+      e.rField=e.finish?logRank(1+(1-r[11][1]/100)*(r[11][0]-1),r[11][0]):null;
+    }
+    if(!diffs.has(era))diffs.set(era,[]);
+    const teams=group(rows,e=>e.entrant),pairs=[];
+    for(const mates of teams.values()){
+      for(let i=0;i<mates.length;i++) for(let j=i+1;j<mates.length;j++) {
+        const a=mates[i],b=mates[j];
+        if(a.shared||b.shared||a.ref===b.ref)continue;
+        const q=gap(a,b);
+        if(q!=null) {
+          diffs.get(era).push(Math.abs(q));
+          a.qopp.push([b,q]); b.qopp.push([a,-q]);
+        }
+        pairs.push([a,b,q,1/(mates.length-1)]);
+      }
+    }
+    // Robust comparison of the two published, filtered stint lengths.
+    for(const key of [12,13]) {
+      const valid=rows.filter(e=>Number.isFinite(e.r[key]?.[3]));
+      if(valid.length<6)continue;
+      const gains=valid.map(e=>e.r[key][3]),center=median(gains);
+      const sd=Math.max(.35,1.4826*median(gains.map(g=>Math.abs(g-center))));
+      for(const e of valid)e['p'+key]=cap((e.r[key][3]-center)/sd,3);
+    }
+    for(const e of rows) e.pField=e.p12!=null&&e.p13!=null?(e.p12+e.p13)/2:null;
+    events.push({year,round,era,rows,teams,pairs});
+    all.push(...rows);
+  }
+  const scales=new Map();
+  for(const [era,xs] of diffs) scales.set(era,Math.max(.15,median(xs)||.6));
+  const edges=[];
+  for(const g of events){
+    const scale=scales.get(g.era);
+    for(const [a,b,q,w] of g.pairs) {
+      if(q!=null) edges.push([a,b,cap(.78*q/scale,2.4),w]);
+      if(a.finish&&b.finish)edges.push([a,b,cap(a.rField-b.rField,2.7),w]);
+    }
+    for(const e of g.rows) {
+      const mates=g.teams.get(e.entrant).filter(t=>t!==e&&!t.shared&&!e.shared);
+      e.peers=mates;
+      const rivals=mates.filter(t=>e.finish&&t.finish);
+      e.teammate=(rivals[0]||e.qopp[0]?.[0]||mates[0])?.ref??null;
+      e.duel=rivals.length ? +(e.pos<rivals[0].pos) : null;
+      e.hasQ=e.qopp.length>0;
+    }
+  }
+  fitNetwork(all,edges);
+  return {events,all,scales};
+}
+
+function setCars(events) {
+  const history=new Map();
+  for(const g of events) for(const [team,rows] of g.teams) {
+    const key=g.era+'/'+team, seq=g.era==='Indy'?g.year:g.round;
+    if(!history.has(key)) history.set(key,[]);
+    let value=0,n=0;
+    for(const e of rows) {
+      // Evaluate context only from other GPs. Minimise bias from missing
+      // teammates or a driver who regularly beats a weaker partner.
+      for(const [x,w] of [[e.rField,.47],[e.qField,.41],[e.pField,.12]]) {
+        if(x==null||e.shared)continue;
+        value+=w*(cap(x,3.0)-e.level); n+=w;
+      }
+    }
+    history.get(key).push({rows,seq,metric:n ? value/n:null,confidence:Math.min(1,n/1.5)});
+  }
+  for(const pool of history.values()) for(const a of pool) {
+    let v=0, w=0,carN=0;
+    for(const b of pool) {
+      if(b===a||b.metric==null) continue;
+      const weight=b.confidence*Math.exp(-Math.abs(b.seq-a.seq)/4);
+      v+=b.metric*weight; w+=weight; carN++;
+    }
+    const power=cap(v/(w+.68),2.65);
+    for(const e of a.rows) {
+      e.power=power; e.carN=carN;
+      e.speed=Math.exp((e.year<1982?1.2:1.55)*power);
+      e.oppSpeed=e.speed*Math.exp(1.55*e.level);
+    }
+  }
+  for(const g of events) {
+    const cars=[...g.teams.values()].filter(xs=>xs.some(e=>e.start||e.qField!=null));
+    for(const e of g.rows) {
+      e.carRank=1+cars.filter(a=>a[0].power>e.power).length;
+      e.weak=e.carRank>3;
+    }
+  }
+}
+
+function controlMetric(e, laps, field) {
+  const loop=e.r[10];
+  if(!loop || loop.length<Math.max(14,laps*.45) || field<6 || !e.start)return null;
+  let net=0, n=0;
+  // Disjoint four-lap windows; the start and the classification are left out.
+  for(let i=3;i+4<Math.min(loop.length-1,laps-1);i+=4) {
+    if(!(loop[i]>0 && loop[i+4]>0))continue;
+    const gain=cap(loop[i]-loop[i+4],2);
+    // Holding position well above the car's expectation scores better than
+    // doing so behind it. This proxy cannot identify close fights or pit stops.
+    net+=gain+.55*cap((e.car-loop[i])/Math.max(4,field/3),1.5);
+    n++;
+  }
+  return n>=3?net/(n+3):null;
+}
+function evaluate({events,scales}) {
+  for(const g of events) {
+    const finishers=g.rows.filter(e=>e.finish);
+    const field=g.rows.filter(e=>e.start).length;
+    const laps=Math.max(...g.rows.map(e=>e.r[5]||0));
+    const scale=scales.get(g.era);
+    for(const e of g.rows) {
+      const rest=finishers.filter(x=>x.ref!==e.ref);
+      const rank=e.finish?1+rest.filter(x=>x.pos<e.pos).length:null;
+      const est=distribution(e.speed,rest.map(x=>x.oppSpeed),rank,e.year);
+      e.expectedPoints=est.points;
+      e.car=est.expected; e.win=est.win;
+      const dr=avg(e.peers.filter(x=>x.finish&&e.finish).map(x=>cap(e.rField-x.rField,2.7)+x.level));
+      const dq=avg(e.qopp.map(([o,q])=>cap(.78*q/scale,2.4)+o.level));
+      const dp=avg(e.peers.filter(x=>x.pField!=null&&e.pField!=null).map(x=>cap(e.pField-x.pField,2.6)+.6*x.level));
+      e.r0=est.z==null?null:dr==null?est.z:0.75*est.z+0.25*dr;
+      e.baseRace=e.r0;
+      if(e.incidentApplied) e.r0=-1.85;
+      if(e.spinApplied) e.r0=-1.15;
+      e.q0=dq==null ? (e.qField==null?e.proxy:.45*(e.qField-e.power)) :
+        .76*dq+.24*(e.qField==null?dq:e.qField-e.power);
+      e.p0=e.pField==null?null:dp==null ? e.pField-.6*e.power :
+        .6*(e.pField-.6*e.power)+.4*dp;
+      e.c0=controlMetric(e,laps,field);
+      e.neutral=[e.r0,e.q0,e.p0,e.c0].every(x=>x==null);
+    }
+  }
+}
+const channels=[['r0','race'],['q0','quali'],['p0','pace'],['c0','control']];
+function calibrate(groups, forYear) {
+  // A separate reference distribution for a race score and a season score.
+  for(const [k,part] of channels) {
+    const stats=new Map(), baseline=k==='r0'?'baseRace':k;
+    for(const [yr,rows] of groups) {
+      const xs=rows.filter(o=>o[baseline]!=null&&(!forYear || yr==='Indy'||o.counts[baseline]>=3));
+      stats.set(yr,[xs.length,sum(xs.map(o=>o[baseline])),sum(xs.map(o=>o[baseline]*o[baseline]))]);
+    }
+    for(const [yr,rows] of groups) {
+      let n=0,s=0,ss=0;
+      for(const [y,vals] of stats) {
+        if(y!==yr && !(Math.abs(y-yr)<=3))continue;
+        n+=vals[0]; s+=vals[1]; ss+=vals[2];
+      }
+      const center=n>5?s/n:0, sd=n>5?Math.max(.09,Math.sqrt(Math.max(0,ss/n-center*center))):1;
+      for(const o of rows) {
+        const sample=forYear ? o.counts[k] : 1;
+        const reliability=forYear ? Math.min(1,Math.sqrt(sample/Math.max(3,o.calendar*.45))) : 1;
+        o[part]=indexScore(o[k]==null?null:(o[k]-center)/sd,reliability);
+      }
+    }
+  }
+}
+function seasonRows(all,events){
+  const calendar=group(events,g=>g.era);
+  const years=[];
+  for(const rows of group(all,e=>e.ref+'/'+e.year+'/'+e.indy).values()) {
+    const {ref,year,era,indy}=rows[0],calendarN=indy?1:calendar.get(era).length;
+    const unique=test=>new Set(rows.filter(test).map(e=>e.round)).size;
+    const starts=unique(e=>e.start),wins=unique(e=>e.pos===1);
+    const nRace=unique(e=>e.finish),nQuali=unique(e=>e.hasQ),nPace=unique(e=>e.p0!=null);
+    const nControl=unique(e=>e.c0!=null),duels=unique(e=>e.duel!=null),duelWins=unique(e=>e.duel===1);
+    const valid=!indy&&3*starts>=2*calendarN&&nRace>=3&&nQuali>=3;
+    const o={ref,year,era,indy,starts,wins,nRace,nQuali,nPace,nControl,duels,duelWins,valid,
+      validModern:valid&&year>=1982&&nPace>=3,calendar:calendarN,
+      car:avg(rows.filter(e=>e.start).map(e=>e.car)),
+      carRank:avg(rows.filter(e=>e.start).map(e=>e.carRank)),counts:{},
+      neutral:rows.every(e=>e.neutral)};
+    const rounds=[...group(rows,e=>e.round).values()];
+    for(const [k] of [...channels,['baseRace']]) {
+      const samples=rounds.map(g=>avg(g.map(e=>e[k]).filter(x=>x!=null))).filter(x=>x!=null);
+      o[k]=avg(samples);o.counts[k]=samples.length;
+    }
+    years.push(o);
+  }
+  return years;
+}
+const expose = e => {
+  const {ref,year,round,idx,name,team,number,status,start,finish,pos,indy,incident,incidentApplied,
+    spinApplied,teammate,duel,hasQ,car,win,carRank,carN,weak,neutral,race,quali,pace,control,score,modern}=e;
+  return {ref,year,round,idx,name,team,number,status,start,finish,pos,indy,incident,incidentApplied,
+    spinApplied,teammate,duel,hasQ,expectedPoints:e.expectedPoints,qualProxy:e.proxy!=null,car,win,carRank,carN,weak,neutral,race,quali,pace,control,score,modern};
+};
+export function compute(data, incidents=true) {
+  const ctx=prepare(data,incidents);
+  setCars(ctx.events);
+  evaluate(ctx);
+  const years=seasonRows(ctx.all,ctx.events);
+  calibrate(group(ctx.all,o=>o.era),false);
+  calibrate(group(years,o=>o.era),true);
+  for(const e of [...ctx.all,...years]) {
+    e.score=blend(e,false);
+    e.modern=e.year>=1982 ? blend(e,true) : null;
+  }
+  return {entries:ctx.all.map(expose),seasons:years.map(({r0,q0,p0,c0,baseRace,counts,era,...rest})=>rest)};
+}

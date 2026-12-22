@@ -1,5 +1,27 @@
 # F1 GOAT
 
+**[Open de interactieve GOAT-index op GitHub Pages](https://hound83.github.io/f1-goat/)**
+
+Versie 2.0 geeft alle 867 coureurs een profiel, ook buiten de GOAT-selectie. Bij 25 rijders is alleen een neutrale startwaarde mogelijk. Vergelijk de beste vijf, tien of vijftien seizoenen of de hele loopbaan, wissel tussen Modern (1982–2026) en Alle tijden, bekijk individuele Grands Prix en reken het kampioenschap zonder één van beide rijders door. De filters, coureur en gekozen GP zijn deelbaar via het adres van de pagina.
+
+Zie [de berekening](docs/model-uitleg.md), [de WK-simulatie](docs/wk-uitleg.md), [controles met historische voorbeelden](docs/validatie.md) en [bronvermelding en licenties](docs/bronnen.md).
+
+## Website lokaal draaien
+
+De site draait vanuit `docs/` op de branch `main`. Alle gegevens zijn inbegrepen. Start in de hoofdmap met `python -m http.server 8000 --directory docs` en open [localhost:8000](http://localhost:8000/). De browser berekent de index in een webworker. Het archief wordt in het geheugen uitgepakt.
+
+Met Node.js 20 of hoger controleer je de beschikbare gegevens en het rekenmodel zonder extra pakketten.
+
+```bash
+node tests/site_data.mjs
+node tests/ranking.mjs
+node tools/validation.mjs --check
+```
+
+Na de databaseopbouw hieronder maakt `python tools/site_data.py` het compacte racearchief opnieuw. Het WK-overzicht heeft een eigen bron en wordt apart opgebouwd via `python tools/wk.py`. Zie de [toelichting op de herberekening](docs/wk-uitleg.md). Gebruik `node tools/validation.mjs` om het validatierapport opnieuw te genereren.
+
+## Historische basis en Python-rapport v0.4
+
 Hoeveel van een prestatie kun je aan de coureur toeschrijven? Dit onderzoeksproject onderzoekt die vraag vanuit drie kanten. Kwalificaties laten zien hoe snel teamgenoten over één ronde zijn. Reeksen van vijf en tien ronden laten zien wanneer een coureur afstand nam van het veld. Het uitslagenmodel schat hoe een doorsnee coureur bij die constructeur in dat seizoen zou finishen.
 
 Versie 0.4 combineert de uitkomsten tot één verkennende **GOAT-index van 0 tot 10.000 punten**. Per onderdeel ligt het gemiddelde van tijdgenoten op 5.000 en is 10.000 de theoretische topscore. De index gedeeld door 1.000 geeft het cijfer op 10. Het interactieve rapport biedt een ranglijst, vijf wegingen, een vergelijking tussen coureurs en alle races achter de scores. De schuifregelaars herberekenen de ranglijst direct. Lees [hoe de index tot stand komt](docs/index.md).
@@ -18,7 +40,7 @@ De vastgelegde versie loopt van het eerste WK-seizoen in 1950 tot en met Abu Dha
 
 Aanwezigheid van een gegeven bij een GP zegt nog niets over de volledigheid van die race. De tabel `sources` bewaart de herkomst en controlesom van de 25 bronbestanden. De database bewaart de originele rijen naast de gekoppelde en berekende gegevens.
 
-## Aan de slag
+## Database en eerdere index opbouwen
 
 Gebruik Python 3.11 of hoger. Alle berekeningen draaien met de standaardbibliotheek. Voer de opdrachten uit vanaf de hoofdmap van de repository.
 
@@ -62,3 +84,4 @@ GROUP BY year;
 ```
 
 Dit is alleen een herberekening van de officiële volgorde. Zonder die andere auto hadden bandenkeuze, verkeer, strategie en koersverloop ook anders kunnen zijn.
+
