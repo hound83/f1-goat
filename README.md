@@ -8,7 +8,7 @@ Zie [de berekening](docs/model-uitleg.md), [de WK-simulatie](docs/wk-uitleg.md),
 
 ## Website lokaal draaien
 
-De site draait vanuit `docs/` op de branch `main`. Alle gegevens zijn inbegrepen. Start in de hoofdmap met `python -m http.server 8000 --directory docs` en open [localhost:8000](http://localhost:8000/). De browser berekent de index in een webworker. Het archief wordt in het geheugen uitgepakt.
+De bronbestanden staan in `docs/` op `main`. GitHub Pages publiceert de hoofdmap van `gh-pages`. Bij een nieuwe release neem je de geteste inhoud van `main:docs` over in de hoofdmap van `gh-pages`. Een wijziging op `main` alleen verandert de live site niet. Alle gegevens zijn inbegrepen. Start in de hoofdmap met `python -m http.server 8000 --directory docs` en open [localhost:8000](http://localhost:8000/). De browser berekent de index in een webworker. Het archief wordt in het geheugen uitgepakt.
 
 Met Node.js 20 of hoger controleer je de beschikbare gegevens en het rekenmodel zonder extra pakketten.
 
