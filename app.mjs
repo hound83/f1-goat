@@ -1,7 +1,7 @@
 import {components,weights,avg,group,combine,lists,strongest} from './ranking.mjs?v=21';
 import {renderWK,standing} from './wk.mjs?v=21';
 import {renderForm} from './form.mjs?v=21';
-import {renderRace,initRace} from './race.mjs?v=21';
+import {renderRace,initRace} from './race.mjs?v=211';
 
 const $=q=>document.querySelector(q), root=$('#content'),search=$('#quick'), matches=$('#matches');
 const fmt=(n,d=0)=>n==null?'—':Number(n).toLocaleString('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -15,7 +15,10 @@ const period=d=>d.first===d.last?d.first:`${d.first}–${d.last}`;
 const yearOptions=(ys,current)=>ys.map(y=>opt(y,y,current)).join('');
 const key=r=>r.year+'-'+r.round;
 const rkey=r=>r[0]+'-'+r[1];
-const raceLabel=r=>r[2].replace(' Grand Prix','');
+
+const places={British:'Groot-Brittannië',Swiss:'Zwitserland',Belgian:'België',French:'Frankrijk',Italian:'Italië',German:'Duitsland',Spanish:'Spanje',Dutch:'Nederland',Argentine:'Argentinië',Portuguese:'Portugal',Moroccan:'Marokko','United States':'Verenigde Staten','South African':'Zuid-Afrika',Mexican:'Mexico',Austrian:'Oostenrijk',Canadian:'Canada',Brazilian:'Brazilië',Swedish:'Zweden','United States West':'Verenigde Staten West',Japanese:'Japan',European:'Europa',Australian:'Australië',Hungarian:'Hongarije',Luxembourg:'Luxemburg',Malaysian:'Maleisië',Bahrain:'Bahrein',Chinese:'China',Turkish:'Turkije',Korean:'Zuid-Korea',Indian:'India',Russian:'Rusland',Azerbaijan:'Azerbeidzjan',Styrian:'Stiermarken','70th Anniversary':'70-jarig jubileum',Tuscan:'Toscane','Mexico City':'Mexico-Stad','Saudi Arabian':'Saoedi-Arabië'};
+const raceLabel=r=>{const name=r[2].replace(' Grand Prix','');return places[name]||name};
+
 const names=['Race','Kwalificatie','Tempo','Controle'];
 const modernLabel=m=>m?'Modern':'Alle tijden';
 const paths=['goat','alle','seizoenen','prestaties','archief','coureur','methode'];
@@ -25,7 +28,7 @@ let modern=false, length=5, incidents=true, tab='goat', rowRef='', season=0, gp=
 let kind='drive',includeShort=false,against='',order='score',custom=null,pending=false;
 let worker,cache={},lastIndex='',pageSize=25;
 const fullName=d=>drivers.get(d.ref)?.name||d.name;
-const shortName=d=>fullName(d).split(' ').slice(1).join(' ')||fullName(d);
+const shortName=d=>d.ref==='fangio'?'Fangio':fullName(d).split(' ').slice(1).join(' ')||fullName(d);
 const calendar=Array.from({length:77},(_,i)=>2026-i);
 const activeWeights=()=>custom||weights(modern);
 function url(route,opts={}){
@@ -216,7 +219,7 @@ function controls(){
 function ranking(){
   const goat=tab==='goat',all=tab==='alle';
   const title={goat:'GOAT-lijst',alle:'Alle coureurs',prestaties:'GP-scores',seizoenen:'Beste seizoenen'}[tab];
-  const intro=goat?`${modern?'Alleen seizoenen vanaf 1982.':'Alle seizoenen vanaf 1950.'} Dezelfde beoordeling in beide tijdperken.`:
+  const intro=goat?`${modern?'Alleen seizoenen vanaf 1982.':'Alle seizoenen vanaf 1950.'} Eén weging voor beide tijdperken.`:
     all?'Zoek in alle 867 loopbanen, ook als een coureur de GOAT-lijst niet haalt.':
     tab==='seizoenen'?'Kies een seizoen om te zien wat de coureur uit zijn auto haalde.':'Kies een prestatie om de verwachting, de uitslag en het raceverloop te bekijken.';
   return `<div class="intro"><div><div class="tag">${all?'Rijdersarchief':'Formule 1'} &nbsp; / &nbsp; ${all||!modern?1950:1982}–2026</div><h1>${title}</h1><p>${intro}</p></div>
@@ -232,7 +235,7 @@ function table(){
   let rows=goat?board.goat:all?[...allBase.all]:strongest(model,modern,years?'seasons':kind,yearFilter,custom);
   if(all&&order!=='score')rows.sort((a,b)=>order==='name'?a.name.split(' ').pop().localeCompare(b.name.split(' ').pop(),'nl'):b[order]-a[order]);
   const query=normalize(filter);
-  const hit=d=>normalize(fullName(d)+' '+d.ref+(d.round?' '+races.get(key(d))[2]+' '+d.year:'')).includes(query);
+  const hit=d=>normalize(fullName(d)+' '+d.ref+(d.round?' '+races.get(key(d))[2]+' '+raceLabel(races.get(key(d)))+' '+d.year:'')).includes(query);
   if(query)rows=rows.filter(hit);
   const pages=Math.ceil(rows.length/pageSize);page=Math.max(1,Math.min(pages,page));
   const start=(page-1)*pageSize,visible=rows.slice(goat&&!query&&!start?3:start,start+pageSize);
@@ -304,18 +307,25 @@ function seasonStory(yr,events,d){
   const above=countBy(sample,e=>e.finishRank<e.car);
   const shared=new Set(events.filter(e=>e.shared&&e.pos).map(e=>e.round)).size;
   const same=new Set(rows.filter(r=>r.duel!=null&&r.teammate).map(r=>r.teammate));
-  const other=same.size===1?h(drivers.get([...same][0])?.name):'de andere auto’s van dezelfde constructeur';
+
+  const surname=h(shortName(d)), other=same.size===1?h(drivers.get([...same][0])?.name):'de andere rijders van dezelfde constructeur';
   const sentences=[];
   if(yr.neutral)return 'Voor dit jaar ontbreekt een individuele meting.';
-  if(yr.starts&&(yr.wins<2||sample.length<3||yr.wins!==sample.filter(e=>e.pos===1).length))sentences.push(`${victories(yr.wins)} in ${plural(yr.starts,'start','starts')}.`);
+  const soloWins=sample.filter(e=>e.pos===1).length;
+  if(yr.starts&&yr.wins>0)sentences.push(yr.starts===1?`${surname} won bij de enige start.`:`${surname} won ${yr.wins} van de ${yr.starts} races.`);
   if(sample.length>=3){
-    const wins=sample.filter(e=>e.pos===1).length;
-    if(wins>=2){
+    if(soloWins>=2){
       const ex=sample.reduce((s,e)=>s+e.win,0);
-      sentences.push(`Van de ${sample.length} vergelijkbare races won ${h(shortName(d))} er ${wins}. Het model verwacht voor een gemiddelde coureur in dezelfde auto ongeveer ${fmt(ex,1)} zeges.`);
-    }else sentences.push(`Bij ${above} van de ${sample.length} vergelijkbare finishes eindigde ${h(shortName(d))} hoger dan verwacht voor de auto.`);
+      const expected=ex<1?'minder dan één zege':`ongeveer ${fmt(ex,1)} zeges`;
+      if(soloWins===yr.wins){
+        sentences.push(`Voor een gemiddelde coureur met hetzelfde materiaal verwacht het model ${expected}${sample.length===yr.starts?'':` in de ${sample.length} individueel beoordeelde finishes`}.`);
+      }else sentences.push(`Van de ${sample.length} individueel beoordeelde finishes waren er ${soloWins} overwinningen. Met dezelfde auto verwacht het model ${expected}.`);
+    }else sentences.push(`Bij ${above} van de ${sample.length} vergelijkbare finishes eindigde ${surname} hoger dan verwacht voor de auto.`);
   }
-  if(yr.duels)sentences.push(`In ${yr.duelWins} van de ${yr.duels} vergelijkbare races eindigde ${h(shortName(d))} vóór ${other}.`);
+  if(yr.duels){
+    if(yr.duelWins===yr.duels&&yr.duels>=2)sentences.push(`${surname} won alle ${yr.duels} duels met ${other}.`);
+    else sentences.push(`${surname} won ${yr.duelWins} van de ${yr.duels} duels met ${other}.`);
+  }
   if(shared)sentences.push(`Bij ${plural(shared,'GP','GP’s')} met een gedeelde of gewisselde auto is de finish niet individueel beoordeeld.`);
   if(!yr.nRace)sentences.push('Er is geen afzonderlijke finish gemeten. Daardoor is de beoordeling minder zeker.');
   if(yr.race!=null&&yr.quali!=null&&Math.abs(yr.race-yr.quali)>750)sentences.push(yr.race>yr.quali?'De races trokken het cijfer omhoog.':'De kwalificaties trokken het cijfer omhoog.');
@@ -375,7 +385,7 @@ function archive(){
   return `${back()}<div class="intro"><div><div class="tag">1.172 races &nbsp; / &nbsp; 1950–2026</div><h1>Racearchief</h1></div></div>
     <div class="racebar"><select id="raceYear" aria-label="Racejaar">${yearOptions(calendar,y)}</select><select id="raceGP" aria-label="Grand Prix">${rs.map(a=>opt(rkey(a),a[1]+' · '+raceLabel(a),gp)).join('')}</select>
     ${step(-1,'← Vorige')}${step(1,'Volgende →')}${gear()}</div>
-    ${renderRace(data,r,entries.get(gp),rowRef,modern,custom)}`;
+    ${renderRace(data,[y,r[1],r[2].endsWith(' Grand Prix')?'Grand Prix van '+raceLabel(r):r[2],r[3],r[4],r[5]],entries.get(gp),rowRef,modern,custom)}`;
 }
 
 function method(){
@@ -391,7 +401,11 @@ function method(){
     <div class="doclinks">${doc('fangio.md','Fangio per seizoen')}${doc('validatie.md','Oude en nieuwe uitkomsten')}</div>
     <h2>Kost een dominante auto punten?</h2>
     <p>Een winnaar krijgt meer waardering als de auto doorgaans minder kans op winst heeft. In versie 2.0 scoorde bij alle 321 vergelijkbare dubbelzeges de winnaar al hoger dan de teamgenoot. Toch kon de verwachting van een sterke auto veel van het resultaat wegnemen. Daarom telt nu binnen de vergelijking met het veld ook de finishplaats zelf voor een vijfde mee.</p>
-    <p>Met een bruikbaar teamduel bepaalt de vergelijking met het veld 75% van de racebeoordeling en het duel 25%. Anders gebruiken we alleen het veld. Van de 33 onderzochte seizoenen met minstens de helft van de starts gewonnen, gingen vooral de jaren vijftig erop vooruit. Titels leveren geen extra punten of gegarandeerd minimum op.</p>
+    <p>Met een bruikbaar teamduel bepaalt de vergelijking met het veld 75% van de racebeoordeling en het duel 25%. Anders gebruiken we alleen het veld. Titels leveren geen extra punten of gegarandeerd minimum op.</p>
+    <div class="study"><h3>Wat veranderde er voor dominante seizoenen?</h3>
+    <p>We vergeleken dezelfde 33 seizoenen waarin een coureur minstens de helft van zijn starts won. Vooral de jaren vijftig kregen een hogere beoordeling.</p>
+    ${[['1950–1959',7.57,8.20],['1960–1981',8.79,8.88],['1982–2026',8.32,8.21]].map(([era,old,now])=>`<div class="studyrow"><b>${era}</b><span>${fmt(old,2)} → ${fmt(now,2)}</span><strong>${now>old?'+':''}${fmt(now-old,2)}</strong></div>`).join('')}
+    <p><b>De sterkste auto blijft een discussiepunt.</b> Wie het hele jaar in de sterkst geschatte auto reed, scoort gemiddeld 0,80 punt lager dan de overige dominante rijders. Dat verschil bleef gelijk. Die eerste groep won ook minder vaak van de teamgenoot. Met deze gegevens kunnen we niet precies bepalen welk deel van het verschil terecht is.</p></div>
     <div class="doclinks">${doc('dominantie.md','Analyse van dominante seizoenen')}${doc('model-uitleg.md','Volledige berekening')}</div>
     <h2>Wie komt op de lijst?</h2>
     <p>De <a href="${url('alle')}">867 coureurs</a> hebben allemaal een profiel. De ${allBase.all.filter(d=>d.neutral).length} profielen zonder meting tonen een gemarkeerde startwaarde van 5,00. Voor de GOAT-lijst vragen we vijf zeges en vijf bruikbare seizoenen. Een seizoen vraagt starts in minstens twee derde van de GP’s, drie individuele finishes en drie gemeten kwalificatieduels. De Indianapolis 500 heeft een eigen referentiegroep en telt buiten de selectie.</p>
