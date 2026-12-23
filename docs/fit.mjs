@@ -52,7 +52,7 @@ function index(events){
       const name='d/'+e.ref+(e.indy?'/Indy':'');
       e.slot=n++;
       e.di=id(name,1.3);
-      e.yi=id(name+'/'+e.year,4.0,name+'/'+(e.year-1),1.25);
+      e.yi=id(name+'/'+e.year,5.0,name+'/'+(e.year-1),1.6);
       e.ci=id(car,.35);
       e.fi=id(car+'/p'+phase,2.4,car+'/p'+(phase-1),2.0);
     }
@@ -73,9 +73,9 @@ function fit(events,{prec,smooth,n},fold,scales,options){
     if(g.fold===fold)continue;
     const rows=g.rows.filter(e=>!e.shared);
     train.push(...rows);
-    const byRace=rows.filter(e=>e.finish).sort((a,b)=>a.pos-b.pos);
+    const byRace=rows.filter(e=>e.finish&&!e.excluded23).sort((a,b)=>a.pos-b.pos);
     const byQuali=rows.filter(e=>e.qField!=null).sort((a,b)=>+a.r[6]-b.r[6]);
-    const byPace=rows.filter(e=>e.pField!=null&&e.start).sort((a,b)=>b.pField-a.pField);
+    const byPace=rows.filter(e=>e.pField!=null&&e.start&&!e.excluded23&&!e.duelBlocked).sort((a,b)=>b.pField-a.pField);
     order(byRace,1);order(byQuali,.42);order(byPace,options.paceWeight??.12);
     for(const car of new Set([...byRace,...byQuali,...byPace].map(e=>e.ci)))counts.set(car,(counts.get(car)||0)+1);
     for(const [a,b,q,w] of g.pairs)if(q!=null){
@@ -200,7 +200,7 @@ function localForm(events,fold,scales,all) {
   const edges=[];
   for(const g of events)if(g.fold!==fold)for(const [a,b,q,w] of g.pairs){
     if(q!=null)edges.push([a,b,cap(.78*q/scales.get(g.era),2.4),w]);
-    if(a.finish&&b.finish&&!a.ignoreQRank&&!b.ignoreQRank)edges.push([a,b,cap(a.rField-b.rField,2.7),w]);
+    if(a.finish&&b.finish&&!a.duelBlocked&&!b.duelBlocked&&!a.ignoreQRank&&!b.ignoreQRank)edges.push([a,b,cap(a.rField-b.rField,2.7),w]);
   }
   fitNetwork(all,edges);
   const history=new Map();
@@ -211,7 +211,7 @@ function localForm(events,fold,scales,all) {
     for(const e of rows) {
       // Evaluate context only from other GPs. Minimise bias from missing
       // teammates or a driver who regularly beats a weaker partner.
-      for(const [x,w] of [[e.rField,.47],[e.qField,.41],[e.pField,.12]]) {
+      for(const [x,w] of [[e.excluded23?null:e.rField,.47],[e.qField,.41],[e.duelBlocked?null:e.pField,.12]]) {
         if(x==null||e.shared)continue;
         value+=w*(cap(x,3.0)-e.anchor); n+=w;
       }

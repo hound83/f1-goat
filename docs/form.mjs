@@ -116,8 +116,8 @@ export function renderForm(data, entries, ref, year, modern) {
   const validCount=career.filter(e=>num(e.rating)&&num(e.carRank)&&e.carN>=2).length;
   return '<div class="fm-root"><div class="fm-heading"><h3>Vorm in '+esc(year)+'</h3><span>'+(alltime?'Alle tijden':'Modern')+'</span></div>'+
     (selected.length?observations(selected)+formTable(selected,names):'<p>Geen afzonderlijke GP-starts buiten Indianapolis dit seizoen.</p>')+
-    '<p>De vorm en loopbaanvergelijking gebruiken altijd de standaardweging van '+'65% race en 35% kwalificatie'+', ook als je de gewichten zelf aanpast.</p>'+
-    '<p>Auto is de gemiddelde geschatte teamrang. 1 staat voor de sterkste auto. Het GP-cijfer is het gemiddelde van de beoordeelde weekenden met een racemeting. Teamduels tonen hoe vaak de coureur als eerste van de constructeur finishte bij minstens twee individuele finishes.</p>'+
+    '<p>De vorm en loopbaanvergelijking gebruiken altijd de standaardweging van '+'75% race en 25% kwalificatie'+', ook als je de gewichten zelf aanpast.</p>'+
+    '<p>Auto is de gemiddelde geschatte teamrang. 1 staat voor de sterkste auto. Het GP-cijfer is het gemiddelde van de beoordeelde weekenden met een racemeting. Teamduels tonen alle gezamenlijke individuele finishes vóór correcties voor schade en teamorders. Bij de seizoensscore tellen alleen vergelijkbare duels mee.</p>'+
     '<div class="fm-heading fm-career"><h3>Loopbaan binnen dit tijdperk</h3><span>'+validCount+' van '+career.length+' starts met cijfer en autoschatting</span></div>'+
     '<div class="fm-columns">'+carTable(career)+changesTable(changes)+'</div>'+
     '<details><summary>Wat zegt dit over aanpassingsvermogen?</summary>'+

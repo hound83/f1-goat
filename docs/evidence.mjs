@@ -1,5 +1,6 @@
-import {lists,weights} from './ranking.mjs?v=22';
-import {indexScore} from './model.mjs?v=22';
+import {redrawRace} from './performance23.mjs?v=23';
+import {lists,weights} from './ranking.mjs?v=23';
+import {indexScore} from './model.mjs?v=23';
 
 const cache=new WeakMap();
 const fmt=(x,k=2)=>x.toLocaleString('nl-NL',{minimumFractionDigits:k,maximumFractionDigits:k});
@@ -9,14 +10,15 @@ const runs=600;
 // Circular moving-block resampling of weekends. Within the same year all
 // drivers see the same draws. Preserve eligibility and the fitted parameters.
 function seasonDraw(y,w,draw){
-  let a=0,b=0,na=0,nb=0;
+  let b=0,nb=0;
   for(const [round,r,q] of y.weekends||[]){
     const k=draw[round]||0;
-    if(r!=null){a+=k*r;na+=k;}
+
     if(q!=null){b+=k*q;nb+=k;}
   }
   const score=(n,s,scale,fallback)=>n?indexScore((s/n-scale[0])/scale[1],scale[2]):fallback;
-  const r=score(na,a,y.raceScale,y.race),q=score(nb,b,y.qualiScale,y.quali);
+  const sampled=redrawRace(y.weekends||[],draw);
+  const r=sampled==null?y.race:score(1,sampled,y.raceScale,y.race),q=score(nb,b,y.qualiScale,y.quali);
   if(r==null||!w[0])return q;
   if(q==null||!w[1])return r;
   return (r*w[0]+q*w[1])/(w[0]+w[1]);

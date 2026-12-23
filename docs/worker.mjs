@@ -1,7 +1,7 @@
-import {compute} from './model.mjs?v=22';
+import {compute} from './model.mjs?v=23';
 let data,fitPromise;
 async function parameters(){
-  const response=await fetch(new URL('./fit-22.json.gz',import.meta.url));
+  const response=await fetch(new URL('./fit-23.json.gz',import.meta.url));
   if(!response.ok)throw Error('Geen vooraf berekende coëfficiënten');
   const buf=await response.arrayBuffer();
   if(new Uint8Array(buf)[0]!==31)return JSON.parse(new TextDecoder().decode(buf));

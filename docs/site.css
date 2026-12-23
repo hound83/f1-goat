@@ -298,3 +298,18 @@ footer small{width:100%}
   .vrow .meter{display:none}
   .racebar .btn,.racebar .settings>summary{padding-inline:5px}
 }
+
+/* Season context */
+.gain23{border-top:1px solid #b3d6d1;padding:13px 0 16px;font-size:16px;line-height:1.45}
+.gain23 strong{font-size:21px;color:var(--blue)}
+.track23{background:#bbddd5;height:7px;border-radius:4px;overflow:hidden;margin-top:8px}
+.track23 i{display:block;background:var(--blue);height:100%;border-radius:4px}
+.fold>summary{overflow-wrap:anywhere;min-height:48px}
+.fold .fold{margin-top:8px}
+.fold p{line-height:1.55}
+.spotlight>.fold>summary{min-height:46px;padding:10px 0}
+@media(min-width:640px){.gain23{display:grid;align-items:center;grid-template-columns:1fr minmax(100px,28%);gap:20px}.track23{margin-top:0}}
+@media(max-width:600px){.fold>p{font-size:17px}.yearpanel .story{font-size:17px}.yearpicks .yearcol{min-height:44px}.seasonrow{min-height:48px}.top .brand span{display:inline;font-size:14px}}
+
+.solo-link{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;width:100%;min-height:48px;gap:4px 16px;border-top:1px solid #c6dedb;padding:10px 0;font-size:17px}
+.solo-link span+span{font-size:16px;font-weight:450}

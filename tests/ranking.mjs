@@ -75,8 +75,8 @@ for (const [isModern, counts] of [[false,[53,30,9,53]], [true,[32,25,8,32]]]) {
   }
 }
 
-assert.deepEqual(weights(true),[65,35,0,0]);
-assert.deepEqual(weights(false),[65,35,0,0]);
+assert.deepEqual(weights(true),[75,25,0,0]);
+assert.deepEqual(weights(false),[75,25,0,0]);
 assert.equal(combine({race:8200,quali:6600},[60,40,0,0]),7560);
 assert.equal(combine({race:8200,quali:null},[30,70,0,0]),8200);
 assert.equal(combine({race:8200},[0,0,0,0]),null);
@@ -140,6 +140,8 @@ assert.ok(arg.find(e=>e.ref==='fangio').win<.2);
 assert.ok(arg.filter(e=>e.shared).every(e=>e.race===null&&!e.finish));
 assert.ok(model.entries.find(e=>e.year===1953&&e.round===7&&e.ref==='farina').finish);
 assert.ok(model.entries.every(e=>!e.shared||e.duel==null));
-assert.ok(model.entries.filter(e=>e.finish&&e.pos===1&&!e.indy).every(e=>e.race>5000));
+assert.ok(model.entries.filter(e=>e.finish&&e.pos===1&&!e.indy&&!e.excluded23).every(e=>e.race>5000));
 
 console.log('Ranking OK: 867 drivers, 21 priors, both eras, four horizons, custom weights, incidents and seven boards.');
+
+assert.ok(model.entries.filter(e=>e.excluded23&&e.finish).every(e=>e.race===null));

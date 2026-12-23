@@ -1,5 +1,5 @@
 export const components=['race','quali','pace','control'];
-export const weights=()=>[65,35,0,0];
+export const weights=()=>[75,25,0,0];
 const sum=a=>a.reduce((s,v)=>s+v,0);
 export const avg=a=>a.length?sum(a)/a.length:null;
 export function group(a,key){

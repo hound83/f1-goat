@@ -2,16 +2,19 @@
 
 **[Open de interactieve GOAT-index op GitHub Pages](https://hound83.github.io/f1-goat/)**
 
-Versie 2.2 geeft alle 867 coureurs een profiel, ook buiten de GOAT-selectie. Bij 21 rijders is alleen een neutrale startwaarde mogelijk. Vergelijk de beste vijf, tien of vijftien seizoenen of de hele loopbaan, wissel tussen Modern (1982–2026) en Alle tijden, bekijk individuele Grands Prix en reken het kampioenschap zonder één van beide rijders door. De filters, coureur en gekozen GP zijn deelbaar via het adres van de pagina.
+Versie 2.3 vergelijkt alle 867 coureurs van 1950 tot en met 2026. De GOAT-lijst gebruikt standaard de beste vijf bruikbare seizoenen en vraagt vijf zeges. Je kunt ook tien of vijftien jaar of de hele loopbaan selecteren. Modern filtert de jaren vóór 1982 weg. Dezelfde seizoenen houden hetzelfde cijfer.
 
-**Eén weging en twee tijdperken.** Modern filtert uitsluitend op seizoen. De race telt voor 65% en de kwalificatie voor 35%. De ranglijst legt het verschil tussen de koplopers uit. Klik op een naam voor de seizoensgrafiek, een onderlinge vergelijking en de afzonderlijke races.
+De race weegt voor 75% mee en de kwalificatie voor 25%. Het racecijfer combineert de plaats tussen andere teams, de benutting van de beschikbare GP-punten, het teamduel en de uitvoering. Het profiel toont aparte vergelijkingen voor de tweede auto, andere teamgenoten en de vraag wat er zou gebeuren als alleen die ene coureur voor het team reed.
 
-- [Van twee auto’s naar één referentie per coureur, inclusief aannames en beperkingen](docs/methode-22.md)
-- [Toets op 1.161 GP’s en alle verschuivingen van 2.1 naar 2.2](docs/validatie-22.md)
-- [Kwalificatieproblemen en uitzonderlijke tijden](docs/kwalificatie.md)
+- [Berekening en beperkingen](docs/methode-23.md)
+- [Veranderingen sinds 2.2 en invloed van de afzonderlijke onderdelen](docs/validatie-23.md)
+- [Winkansen over 1.161 GP’s](docs/terugtest-23.md)
+- [Puntenaandeel in 1.539 teamduels](docs/dueltest-23.md)
+- [Schade en teamorders](docs/incidenten-23.md) en [problemen in de kwalificatie](docs/kwalificatie.md)
 
 ### Historische analyses
 
+- [Methode 2.2](docs/methode-22.md) en [resultaten 2.2](docs/validatie-22.md)
 - [Waarom stond Fangio zo laag?](docs/fangio.md)
 - [Strafte 2.0 dominante seizoenen te hard af?](docs/dominantie.md)
 - [Wat verandert er in versie 2.1?](docs/validatie.md)
@@ -29,14 +32,17 @@ node tests/site_data.mjs
 node tests/ranking.mjs
 node tests/qualifying.mjs
 node tests/context.mjs
-node tests/model-22.mjs
+node tests/model-23.mjs
+node tests/peers23.mjs
+node tests/events23.mjs
+node tests/solo.mjs
 node tools/fit.mjs --check
-node tools/validation-22.mjs --check
-node tools/dominantie.mjs --check
-node tools/validation.mjs --check
+node tools/report23.mjs --check
+node tools/backtest23.mjs --check
+node tools/dueltest23.mjs --check
 ```
 
-Bij een wijziging in archief, kwalificatiecorrecties of parameters schat je de modelcoëfficiënten opnieuw met `node tools/fit.mjs`. Maak daarna het nieuwe rapport met `node tools/validation-22.mjs`. Beide commando’s draaien vanuit de hoofdmap. In de browser laadt de worker de parameters uit `fit-22.json.gz`. Zonder deze versnelling kan de worker zelf de schatting uitvoeren.
+Na een wijziging in archief, selectie of parameters voer je de vier opdrachten onder `tools/` in die volgorde uit zonder `--check`. De worker laadt `fit-23.json.gz`. Bij een ontbrekend bestand kan de worker zelf de parameters schatten. Het rapport maakt ook `start-23.json.gz` voor de eerste weergave van de ranglijst. Voor de oorspronkelijke tests en rapporten van 2.2 gebruik je de [bijbehorende versie van de code](https://github.com/hound83/f1-goat/tree/f18ecd6e871b4c2c89a75512a07f664135466b9f).
 
 Na de databaseopbouw hieronder maakt `python tools/site_data.py` het compacte racearchief opnieuw. Het WK-overzicht heeft een eigen bron en wordt apart opgebouwd via `python tools/wk.py`. Zie de [toelichting op de herberekening](docs/wk-uitleg.md). Gebruik `node tools/validation.mjs` om het historische rapport over 2.1 opnieuw te genereren.
 

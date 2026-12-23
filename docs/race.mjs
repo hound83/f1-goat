@@ -1,5 +1,6 @@
-// Race detail for the v2.2 explorer. All driver navigation is delegated by the shell.
-import {combine, weights} from './ranking.mjs?v=22';
+import {event23} from './events23.mjs?v=23';
+// Race detail for the v2.3 explorer. All driver navigation is delegated by the shell.
+import {combine, weights} from './ranking.mjs?v=23';
 const h = value => String(value ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
 const ok = Number.isFinite;
@@ -76,6 +77,8 @@ function analyse(items,idx,event,w) {
   const other=e.teammate && items.find(x=>x.entry.ref===e.teammate);
   const peer=other?.entry;
   const reasons=[];
+  const ev=event23(e.year,e.round,e.ref);
+  if(ev)reasons.push(h(ev.reason)+(ev.exclude?' De finish telt niet mee in het racecijfer.':ev.duelOnly?' Het onderlinge raceduel vervalt.':'')+' <a target="_blank" rel="noopener noreferrer" href="'+h(ev.url)+'">Bron ↗</a>');
   if(shared){
     if(sharedBy.length)reasons.push(`Auto #${h(r[2])} werd gedeeld met ${sharedBy.map(member).join(' en ')}.`);
     if(duplicate.length>1)reasons.push(`De uitslag vermeldt ${duplicate.map(x=>`auto #${h(x.row[2])} (${h(outcome(x.row[4]))})`).join(' en ')}.`);
@@ -97,7 +100,7 @@ function analyse(items,idx,event,w) {
     const sharing=new Set(items.filter(x=>x.entry.shared&&x.entry.pos&&/^(Finished|\+\d+ Laps?)$/.test(x.row[14])).map(x=>x.entry.pos)).size;
     if(sharing)reasons.push(sharing===1?`Eén van de ${n} gefinishte auto’s had meerdere coureurs. Deze auto telt één keer als tegenstander.`:`Bij ${sharing} van de ${n} gefinishte auto’s wisselden de coureurs elkaar af. Elk van die auto’s telt één keer als tegenstander.`);
     if(peer?.finish && e.duel!=null){
-      if(e.duelFiltered)reasons.push('Een aantoonbare onderbreking in de kwalificatie maakte de uitgangspositie minder vergelijkbaar. Het rechtstreekse duel telt mee in de statistiek. Voor het racecijfer gebruiken we alleen de vergelijking met het hele veld.');
+      if(e.duelFiltered&&!e.duelBlocked&&!peer.duelBlocked)reasons.push('Een aantoonbare onderbreking in de kwalificatie maakte de uitgangspositie minder vergelijkbaar. Het rechtstreekse duel telt mee in de statistiek. In het racecijfer neemt de vergelijking met het veld het gewicht van dit duel over.');
       const team=items.filter(x=>x.entry.team===e.team&&!x.entry.shared);
       if(team.length===2 && e.year>=1982)reasons.push(`Teamgenoot ${member(other)} eindigde op ${pos(peer.pos)}.`);
       else reasons.push(`Bij dezelfde constructeur eindigde ${member(other)} op ${pos(peer.pos)}.`);
@@ -202,7 +205,7 @@ function details(items,idx,times,w) {
     <dl class="rp-facts">${fields.map(([k,v])=>`<div><dt>${k}</dt><dd>${h(v)}</dd></div>`).join('')}</dl>
     ${times.length?`<p class="rp-muted">${times.join(' &nbsp; · &nbsp; ')}</p>`:''}
     ${timing(r)}
-    ${context.length?`<p class="rp-muted"><b>${context.join(' · ')}</b>. Deze metingen geven extra context en tellen niet mee voor het weekendcijfer.</p>`:''}
+    ${context.length?`<p class="rp-muted"><b>${context.join(' · ')}</b>. Bij een bruikbare finish kan het tempo meewegen. Positiebehoud is ter toelichting.</p>`:''}
   </details>`;
 }
 export function renderRace(data,race,entries,ref,modern,custom=null){
