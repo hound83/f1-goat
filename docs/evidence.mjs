@@ -1,6 +1,7 @@
-import {redrawRace} from './performance23.mjs?v=23';
-import {lists,weights} from './ranking.mjs?v=23';
-import {indexScore} from './model.mjs?v=23';
+import {redrawRace} from './performance23.mjs?v=24';
+import {redraw24} from './performance24.mjs?v=24';
+import {lists,weights} from './ranking.mjs?v=24';
+import {indexScore} from './model.mjs?v=24';
 
 const cache=new WeakMap();
 const fmt=(x,k=2)=>x.toLocaleString('nl-NL',{minimumFractionDigits:k,maximumFractionDigits:k});
@@ -9,31 +10,50 @@ const runs=600;
 
 // Circular moving-block resampling of weekends. Within the same year all
 // drivers see the same draws. Preserve eligibility and the fitted parameters.
-function seasonDraw(y,w,draw){
-  let b=0,nb=0;
-  for(const [round,r,q] of y.weekends||[]){
-    const k=draw[round]||0;
-
-    if(q!=null){b+=k*q;nb+=k;}
+// Each row is a single weekend. Version 2.4 adds P90 points and variance.
+// Rebuild the annual terms from the sampled totals, before scaling the result.
+export function seasonDraw(y,w,draw){
+  const weekends=y.weekends||[];
+  let race=y.race,quali=y.quali;
+  if(w[0]&&race!=null){
+    const redraw=weekends[0]?.length>=9?redraw24:redrawRace;
+    const sampled=redraw(weekends,draw);
+    if(sampled!=null){
+      const [center,sd,reliability]=y.raceScale;
+      race=indexScore((sampled-center)/sd,reliability);
+    }
   }
-  const score=(n,s,scale,fallback)=>n?indexScore((s/n-scale[0])/scale[1],scale[2]):fallback;
-  const sampled=redrawRace(y.weekends||[],draw);
-  const r=sampled==null?y.race:score(1,sampled,y.raceScale,y.race),q=score(nb,b,y.qualiScale,y.quali);
-  if(r==null||!w[0])return q;
-  if(q==null||!w[1])return r;
-  return (r*w[0]+q*w[1])/(w[0]+w[1]);
+  if(w[1]&&quali!=null){
+    let total=0,n=0;
+    for(const [round,,q] of weekends){
+      if(q==null)continue;
+      const k=draw[round]||0;
+      total+=k*q;n+=k;
+    }
+    if(n){
+      const [center,sd,reliability]=y.qualiScale;
+      quali=indexScore((total/n-center)/sd,reliability);
+    }
+  }
+  // With no usable observation in a draw, retain that component's original
+  // score. A component missing in the original season never enters the mix.
+  const wr=race==null?0:w[0],wq=quali==null?0:w[1];
+  return wr+wq?((race??0)*wr+(quali??0)*wq)/(wr+wq):null;
 }
-export function stability(model,modern,n,custom){
+// Both callers use the same generator. The browser yields between batches.
+function* batches(model,modern,n,custom){
   let known=cache.get(model);
   if(!known){known=new Map();cache.set(model,known);}
-  const w=custom||weights(),key=[modern,n,...w].join('/');
+  const w=custom||weights(modern),key=[modern,n,...w].join('/');
   if(known.has(key))return known.get(key);
   const {goat}=lists({drivers:model.drivers},model,{modern,n,custom});
-  const years=new Map();
+  // A sorted ratings table must not change the calendar or the shared draws.
+  const rounds=new Map();
   for(const e of model.entries)if(!e.indy){
-    if(!years.has(e.year))years.set(e.year,[]);
-    const rows=years.get(e.year);if(rows.at(-1)!==e.round)rows.push(e.round);
+    if(!rounds.has(e.year))rounds.set(e.year,new Set());
+    rounds.get(e.year).add(e.round);
   }
+  const years=[...rounds].sort(([a],[b])=>a-b).map(([y,rs])=>[y,[...rs].sort((a,b)=>a-b)]);
   const pool=goat.map(d=>({d,rank:[],seasons:n?d.usable:d.selected}));
   let state=2207;
   const rng=()=>{state=(1664525*state+1013904223)>>>0;return state/4294967296};
@@ -60,6 +80,7 @@ export function stability(model,modern,n,custom){
     }
     pool.sort((a,b)=>b.value-a.value||a.d.ref.localeCompare(b.d.ref,'en'));
     pool.forEach((v,i)=>v.rank.push(i+1));
+    if((turn+1)%5===0)yield turn+1;
   }
   const result=new Map(pool.map(({d,rank})=>{
     rank.sort((a,b)=>a-b);
@@ -68,6 +89,13 @@ export function stability(model,modern,n,custom){
   }));
   known.set(key,result);
   return result;
+}
+
+export function stability(...args){
+  const iter=batches(...args);
+  let step;
+  do{step=iter.next()}while(!step.done);
+  return step.value;
 }
 
 // Independent robustness check on direct race and qualifying differences.
@@ -111,16 +139,17 @@ export function pairCheck(model,ref,modern){
     a:full.x[id]-full.x[mate],b:other.x[id]-other.x[mate],
     peers:[other.graph[id].size,other.graph[mate].size]};
 }
-export function evidenceHTML(model,ref,modern,n,custom){
-  const result=stability(model,modern,n,custom),row=result.get(ref);
-  const test=pairCheck(model,ref,modern);
+function content(model,ref,modern,n,custom,result){
+  const row=result?.get(ref),test=pairCheck(model,ref,modern);
   if(!row&&!test)return '';
   let html='';
   if(row){
     const {lo,hi,one,three,d}=row;
     const percent=x=>x>0&&x<1?'minder dan 1%':x>99&&x<100?'meer dan 99%':fmt(x,0)+'%';
-    html+=`<p>In de middelste 90% van de herhalingen ligt de GOAT-positie ${lo===hi?'op <b>plek '+lo+'</b>':'tussen <b>plek '+lo+' en '+hi+'</b>'}. De coureur eindigt in ${percent(one)} van de herhalingen als eerste en in ${percent(three)} in de top drie.</p>
-      <p>We trekken ${runs} keer blokken van drie GP’s uit elk seizoen. ${n?'Elke keer kiezen we de beste '+n+' jaren opnieuw.':'We nemen de hele loopbaan mee.'} Deelnemers, autoschattingen en weging blijven gelijk. Deze percentages laten zien hoe vaak de volgorde verandert als we andere races uit dezelfde jaren trekken. Ze zeggen niet wie de beste ooit is.</p>`;
+    const update=(custom||weights(modern))[0]&&d.selected.some(y=>y.weekends?.[0]?.length>=9);
+    html+=`<p>In de middelste 90% van de herhalingen staat ${h(d.name)} ${lo===hi?'op <b>plek '+lo+'</b>':'tussen <b>plek '+lo+' en '+hi+'</b>'}. In ${percent(one)} van de herhalingen eindigt de coureur als eerste en in ${percent(three)} in de top drie.</p>
+      <p>We stellen elk seizoen ${runs} keer opnieuw samen uit blokken van drie opeenvolgende GP’s. Alle coureurs krijgen per trekking dezelfde weekenden. ${update?'We vergelijken de punten telkens opnieuw met die van een gemiddelde en een sterke vervanger. ':''}${n?'Elke keer kiezen we de beste '+n+' jaren opnieuw.':'We nemen de hele loopbaan mee.'}</p>
+      <p>Dit laat zien hoe gevoelig de rangorde is voor de gekozen weekenden. Deelnemers, geschatte sterktes en weging blijven gelijk. ${update?'Ook de seizoenscorrectie voor duels met teamgenoten blijft gelijk. ':''}Ontbreken in een trekking alle metingen voor een onderdeel, dan blijft het oorspronkelijke deelcijfer staan.</p>`;
     if(n===5&&d.withinSeven!=null){
       const rank=1+[...result.values()].filter(z=>z.d.withinSeven>d.withinSeven).length;
       html+=`<p>Moeten de beste vijf binnen zeven actieve jaren vallen, dan wordt het ${fmt(d.withinSeven/1000)} en plek ${rank}.</p>`;
@@ -134,6 +163,47 @@ export function evidenceHTML(model,ref,modern,n,custom){
       <p>${connected?`Met alle duels is de uitkomst <b>${fav(a)}</b>. Via alleen andere teamgenoten is de uitkomst <b>${fav(b)}</b>. Het geschatte verschil ${Math.abs(b-a)<.05?'blijft vrijwel gelijk':Math.sign(b)!==Math.sign(a)?'verandert van richting':Math.abs(b)<Math.abs(a)?'wordt kleiner':'wordt groter'}.`:'Zonder hun onderlinge duels ontbreekt een indirecte verbinding. Het verschil is zo niet betrouwbaar te schatten.'}</p>
       <p>Voor ${h(name)} blijven <b>${peers[0]}</b> andere teamgenoten over en voor ${h(mate)} <b>${peers[1]}</b>. Deze aparte controle gebruikt kwalificatie en finishverschillen door de jaren heen en wijzigt de ranglijst niet.</p>`;
   }
-  return `<details class="fold"><summary>Hoe zeker is deze vergelijking?</summary>${html}</details>`;
+  return html;
+}
+const fold=html=>html?`<details class="fold"><summary>Hoe stabiel is deze vergelijking?</summary>${html}</details>`:'';
+export function evidenceHTML(model,ref,modern,n,custom){
+  const args=[model,ref,modern,n,custom];
+  return fold(content(...args,stability(model,modern,n,custom)));
 }
 
+let serial=0;
+// The profile is inserted synchronously with innerHTML. Bind to its own node
+// after insertion. An old calculation stops on navigation or panel closure.
+export function evidencePanel(model,ref,modern,n,custom,eligible){
+  const args=[model,ref,modern,n,custom];
+  if(eligible===false)return fold(content(...args,null));
+  if(typeof document==='undefined')return evidenceHTML(...args);
+  const id='goat-stability-'+(++serial);
+  queueMicrotask(()=>{
+    const slot=document.getElementById(id);
+    if(!slot)return;
+    const panel=slot.parentElement,progress=slot.querySelector('progress');
+    const iter=batches(model,modern,n,custom);
+    let running=false;
+    function advance(){
+      if(!slot.isConnected||!panel.open){running=false;return}
+      const start=performance.now();
+      do{
+        const step=iter.next();
+        if(step.done){
+          panel.removeEventListener('toggle',show);
+          slot.innerHTML=content(...args,step.value);
+          return;
+        }
+        progress.value=step.value;
+      }while(performance.now()-start<12);
+      setTimeout(advance,0);
+    }
+    function show(){
+      if(panel.open&&!running){running=true;setTimeout(advance,0)}
+    }
+    panel.addEventListener('toggle',show);
+    show();
+  });
+  return fold(`<div id="${id}"><p role="status">We berekenen de rangorde ${runs} keer.</p><progress aria-label="Herhalingen" max="${runs}" value="0"></progress></div>`);
+}

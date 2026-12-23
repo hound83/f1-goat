@@ -1,6 +1,7 @@
-import {event23} from './events23.mjs?v=23';
-// Race detail for the v2.3 explorer. All driver navigation is delegated by the shell.
-import {combine, weights} from './ranking.mjs?v=23';
+import {pitLane, raceReport, simulation} from './report24.mjs?v=24';
+import {event23} from './events23.mjs?v=24';
+// Race detail for the v2.4 explorer. All driver navigation is delegated by the shell.
+import {combine, weights} from './ranking.mjs?v=24';
 const h = value => String(value ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
 const ok = Number.isFinite;
@@ -47,28 +48,16 @@ const measuredLabel = (e,w) => !ok(combine(e,w)) || (raced(e,w) && qualified(e,w
 const marks = (e,w) => !ok(combine(e,w)) ? 'Geen cijfer' :
   (raced(e,w) && qualified(e,w)) ? 'Weekend' : raced(e,w) ? 'Alleen race' : 'Alleen kwalificatie';
 const member = x => `<button type="button" data-select="${h(x.entry.ref)}">${h(x.row[0])}</button>`;
-function heading(e,r,shared) {
+function heading(e,r,shared,report) {
   if(shared)return e.pos===1?'Gedeelde overwinning':'Gedeelde auto of dubbele deelname';
   if(!e.finish)return e.pos ? `Geklasseerd op ${pos(e.pos)}` : outcome(e.status);
+  if(pitLane(report,e.ref))return `Vanuit de pitstraat naar ${pos(e.pos)}`;
   if(e.pos===1)return r[3]===1?'Gewonnen vanaf pole':r[3]>1?`Gewonnen vanaf ${pos(r[3])}`:'De race gewonnen';
   if(!r[3])return r[3]===0?`Vanuit de pitstraat naar ${pos(e.pos)}`:`Finish op ${pos(e.pos)}`;
   if(e.pos===r[3])return `Gestart en gefinisht op ${pos(e.pos)}`;
   return `Van ${pos(r[3])} op de grid naar ${pos(e.pos)} aan de finish`;
 }
-function carView(e,shared,n){
-  if(shared||!e.start||!e.finish||!ok(e.car)||!e.carN||n<2)return '';
-  const position=Math.round(e.car);
-  const rank=e.finishRank??e.pos;
-  const delta=position-rank;
-  const verdict=delta===0?'Rond de verwachting':delta>0?'Boven verwachting':'Onder verwachting';
-  return `<div class="rp-outlook">
-    <div><small>Verwacht</small><strong>~P${position}</strong></div>
-    <div class="rp-gap"><b>${verdict}</b><span aria-hidden="true"></span></div>
-    <div><small>${rank===e.pos?'Uitslag':'Finishers'}</small><strong>${pos(rank)}</strong></div>
-    <p>${e.carN<3?'Voorzichtige schatting':'Schatting'} voor een gemiddelde coureur uit dit seizoen in deze auto, vergeleken met de finishers.${rank!==e.pos?' De officiële uitslag bevat ook geklasseerde uitvallers.':''}</p>
-  </div>`;
-}
-function analyse(items,idx,event,w) {
+function analyse(items,idx,event,w,report) {
   const {row:r,entry:e}=items[idx];
   const duplicate=items.filter(x=>x.entry.start&&x.entry.ref===e.ref);
   const sharedBy=items.filter(({row:t,entry:x})=>x.start&&x.ref!==e.ref&&r[2]!=null&&r[2]===t[2]&&r[1]===t[1]);
@@ -79,6 +68,7 @@ function analyse(items,idx,event,w) {
   const reasons=[];
   const ev=event23(e.year,e.round,e.ref);
   if(ev)reasons.push(h(ev.reason)+(ev.exclude?' De finish telt niet mee in het racecijfer.':ev.duelOnly?' Het onderlinge raceduel vervalt.':'')+' <a target="_blank" rel="noopener noreferrer" href="'+h(ev.url)+'">Bron ↗</a>');
+  if(e.duelBlocked&&!ev&&report?.notes?.some(n=>n.phase==='race'&&n.kind==='team_order'))reasons.push('Een teamorder maakt het onderlinge raceduel onbruikbaar.');
   if(shared){
     if(sharedBy.length)reasons.push(`Auto #${h(r[2])} werd gedeeld met ${sharedBy.map(member).join(' en ')}.`);
     if(duplicate.length>1)reasons.push(`De uitslag vermeldt ${duplicate.map(x=>`auto #${h(x.row[2])} (${h(outcome(x.row[4]))})`).join(' en ')}.`);
@@ -89,7 +79,8 @@ function analyse(items,idx,event,w) {
     else if(e.pos)reasons.push('Een plek in de uitslag is hier geen bevestigde finish. De race telt daardoor niet mee in het cijfer.');
     else reasons.push('Er is geen bruikbare finish. Dit levert geen straf op in de beoordeling.');
   } else {
-    if(!e.carN || !ok(e.car) || n<2)reasons.push('Er zijn te weinig vergelijkbare resultaten voor een zinvolle verwachting van de auto.');
+    if(!report?.cars?.[e.ref] && (!e.carN || !ok(e.car) || n<2))reasons.push('Er zijn te weinig vergelijkbare resultaten voor een zinvolle verwachting van de auto.');
+    if(e.recovery24>=5)reasons.push('Onder de finishers won deze rijder na de eerste ronde ongeveer '+Number(e.recovery24)+' plaatsen terug. Pitstops kunnen hierin meespelen.');
     const laps=r[10];
     if(e.pos===1 && Array.isArray(laps)&&laps.length===r[5]&&laps.length>=5&&laps.every(p=>p>0)){
       const leads=laps.filter(p=>p===1).length;
@@ -100,11 +91,11 @@ function analyse(items,idx,event,w) {
     const sharing=new Set(items.filter(x=>x.entry.shared&&x.entry.pos&&/^(Finished|\+\d+ Laps?)$/.test(x.row[14])).map(x=>x.entry.pos)).size;
     if(sharing)reasons.push(sharing===1?`Eén van de ${n} gefinishte auto’s had meerdere coureurs. Deze auto telt één keer als tegenstander.`:`Bij ${sharing} van de ${n} gefinishte auto’s wisselden de coureurs elkaar af. Elk van die auto’s telt één keer als tegenstander.`);
     if(peer?.finish && e.duel!=null){
-      if(e.duelFiltered&&!e.duelBlocked&&!peer.duelBlocked)reasons.push('Een aantoonbare onderbreking in de kwalificatie maakte de uitgangspositie minder vergelijkbaar. Het rechtstreekse duel telt mee in de statistiek. In het racecijfer neemt de vergelijking met het veld het gewicht van dit duel over.');
+      if(e.duelFiltered&&!e.duelBlocked&&!peer.duelBlocked)reasons.push('Een aantoonbare onderbreking in de kwalificatie maakte de uitgangspositie minder vergelijkbaar. Het duel telt alleen in de uitslagen. De andere onderdelen bepalen de racescore.');
       const team=items.filter(x=>x.entry.team===e.team&&!x.entry.shared);
       if(team.length===2 && e.year>=1982)reasons.push(`Teamgenoot ${member(other)} eindigde op ${pos(peer.pos)}.`);
       else reasons.push(`Bij dezelfde constructeur eindigde ${member(other)} op ${pos(peer.pos)}.`);
-    } else if(e.race!=null&&!sharing)reasons.push('Er was geen bruikbaar teamduel. Het racecijfer berust op de vergelijking met het veld.');
+    } else if(e.race!=null&&!sharing)reasons.push('Er was geen bruikbaar teamduel. Het racecijfer gebruikt de andere beschikbare onderdelen.');
   }
   if(raced(e,w)&&qualified(e,w)){
     const gap=e.race-e.quali;
@@ -123,10 +114,13 @@ function analyse(items,idx,event,w) {
     <div class="rp-summary"><div class="rp-byline">
       <button type="button" class="rp-name" data-driver="${h(e.ref)}">${h(r[0])} ↗</button>
       <span>${h(r[1])}</span></div>
-      <div class="rp-grade"><small>${marks(e,w)}</small>${ok(score)?`<strong>${grade(score)}</strong>`:''}</div>
+      <div class="rp-scores">
+        ${raced(e,w)&&qualified(e,w)?'<div class="rp-grade rp-race-grade"><small>Race</small><strong>'+grade(e.race)+'</strong></div>':''}
+        <div class="rp-grade"><small>${marks(e,w)}</small>${ok(score)?`<strong>${grade(score)}</strong>`:''}</div>
+      </div>
     </div>
-    <div class="rp-verdict"><div><h3>${heading(e,r,shared)}</h3><p>${reasons.join(' ')}</p></div>
-      ${carView(e,shared,n)}</div>
+    <div class="rp-verdict"><div><h3>${heading(e,r,shared,report)}</h3><p>${reasons.join(' ')}</p></div>
+      ${simulation(report,e)}</div>
     ${e.qualNote?`<aside class="rp-note"><b>Kwalificatie</b>${h(e.qualNote)} ${source(e.qualSource)}</aside>`:''}
     ${incidentInfo(event,e)}
   </div>`;
@@ -176,31 +170,31 @@ function vegasInfo(){
     source('https://www.formula1.com/en/results/2026/races/1300/las-vegas/race-result','Uitslag')+
     '<div class="rp-jump">'+[10,28,31,37,43].map(n=>'<button type="button" data-lap="'+n+'">R'+n+'</button>').join('')+'</div></aside>';
 }
-function raceTable(items,idx,w) {
+function raceTable(items,idx,w,report) {
   return '<div class="rp-scroll"><table class="rp-results"><thead><tr><th>Finish</th><th>Coureur</th><th class="rp-wide">Kwali</th><th>Start</th><th class="rp-wide">Ronden</th><th>Cijfer</th></tr></thead><tbody>'+
     items.map(({row:r,entry:e},i)=>'<tr'+(idx===i?' class="rp-current"':'')+'><td>'+finish(r[4])+'</td>'+
       '<td><button type="button" data-select="'+h(e.ref)+'"'+(idx===i?' aria-current="true"':'')+'>'+h(r[0])+'</button><small>'+h(r[1])+(r[2]!=null?' · #'+h(r[2]):'')+'</small></td>'+
-      '<td class="rp-wide">'+pos(r[6])+'</td><td>'+(r[3]===0&&e.start?'Pit':pos(r[3]))+'</td>'+
+      '<td class="rp-wide">'+pos(r[6])+'</td><td>'+(pitLane(report,e.ref)||r[3]===0&&e.start?'Pit':pos(r[3]))+'</td>'+
       '<td class="rp-wide">'+h(r[5]??'–')+'</td><td>'+ grade(combine(e,w))+measuredLabel(e,w)+'</td></tr>').join('')+
     '</tbody></table></div>';
 }
 
-function details(items,idx,times,w) {
+function details(items,idx,times,w,report) {
   const {row:r,entry:e}=items[idx];
-  const fields=[['Kwalificatie',pos(r[6])],['Start',grid(r,e)],['Uitslag',finish(r[4])],['Ronden',r[5]??'–']];
+  const fields=[['Kwalificatie',pos(r[6])],['Start',pitLane(report,e.ref)?'Pitstraat':grid(r,e)],['Uitslag',finish(r[4])],['Ronden',r[5]??'–']];
   const estimate=e.carN>0&&ok(e.car)&&!e.shared&&e.start&&(e.fieldSize??items.filter(x=>x.entry.finish).length)>1;
   const chance=ok(e.win)?(e.win>0&&e.win<.001?'&lt; 0,1':fmt(e.win*100,1))+'%':'';
   const car=estimate?
-    `<p>Voor een gemiddelde coureur in deze auto komt de schatting uit op P${fmt(e.car,1)}${chance?', met een winstkans van '+chance:''}.</p>
-     <p class="rp-muted">De berekening gebruikt ${h(e.carN)} andere ${e.carN===1?'GP':'GP’s'} van deze constructeur en vergelijkt alleen met de finishers. Het model kent het exacte potentieel van deze auto op dit circuit niet.</p>`:
-    `<p>Voor deze deelname is er geen goed vergelijkbare individuele finishverwachting.</p>`;
+    `<p>Zonder rekening te houden met de startplek verwachten we voor een gemiddelde coureur in deze auto P${fmt(e.car,1)}${chance?', met een winstkans van '+chance:''}.</p>
+     <p class="rp-muted">Deze aparte schatting gebruikt ${h(e.carN)} andere ${e.carN===1?'GP':'GP’s'} van deze constructeur en vergelijkt alleen met de finishers. Het model kent het exacte potentieel van deze auto op dit circuit niet.</p>`:
+    `<p>De aparte schatting zonder startpositie ontbreekt voor deze deelname.</p>`;
   const context=[['Racetempo',e.pace],['Positiebehoud',e.control]]
     .filter(([,v])=>ok(v)).map(([key,v])=>`${key} ${grade(v)}`);
   return `<details class="rp-panel rp-detail">
     <summary>Hoe ontstaat het cijfer?</summary>
     <div class="rp-split">
       <section><h3>Dit telt mee</h3>${breakdown(e,w)}</section>
-      <section><h3>Wat de auto kon opleveren</h3>${car}</section>
+      <section><h3>Zonder startpositie</h3>${car}</section>
     </div>
     <dl class="rp-facts">${fields.map(([k,v])=>`<div><dt>${k}</dt><dd>${h(v)}</dd></div>`).join('')}</dl>
     ${times.length?`<p class="rp-muted">${times.join(' &nbsp; · &nbsp; ')}</p>`:''}
@@ -213,6 +207,7 @@ export function renderRace(data,race,entries,ref,modern,custom=null){
   const items=rows.map((row,i)=>({row:entries[i]?.ref==='fangio'?['Juan Manuel Fangio',...row.slice(1)]:row,entry:entries[i] || {}}));
   const idx=Math.max(0,items.findIndex(v=>v.entry.ref===ref));
   const {row:r,entry:e}=items[idx];
+  const report=data.context24?.[year+'-'+round];
   const incidents=(data.incidents||[]).filter(a=>a.year===year && a.round===round);
   const event=incidents.find(a=>a.ref===e.ref);
   const vegas=year===2026&&round===21;
@@ -231,13 +226,14 @@ export function renderRace(data,race,entries,ref,modern,custom=null){
       <option value="" selected disabled>Wissel coureur</option>
       ${drivers.map(([id,n])=>`<option value="${h(id)}"${id===e.ref?' disabled':''}>${h(n)}</option>`).join('')}
     </select></div>
-    ${analyse(items,idx,event,w)}
-    ${details(items,idx,times,w)}
+    ${analyse(items,idx,event,w,report)}
+    ${details(items,idx,times,w,report)}
+    ${raceReport(report,e.ref)}
     ${makePlot(items,idx,vegas)}
     <details class="rp-panel rp-detail">
       <summary>Volledige uitslag en beoordelingen</summary>
       <p class="rp-muted">Kies een coureur om het weekend te bekijken. Bij een onvolledige meting staat onder het cijfer welk deel meetelt.</p>
-      ${related(items,idx,incidents)}${raceTable(items,idx,w)}
+      ${related(items,idx,incidents)}${raceTable(items,idx,w,report)}
       <p class="rp-muted">Uit = uitgevallen · DSQ = gediskwalificeerd · DNS = niet gestart · DNQ = niet gekwalificeerd · NC = niet geklasseerd · EX = uitgesloten.</p>
     </details>
   </article>`;

@@ -1,0 +1,785 @@
+[
+  {
+    "year": 1957,
+    "round": 6,
+    "driver": "fangio",
+    "phase": "race",
+    "kind": "pit_stop",
+    "note": "Een mislukte pitstop zette Fangio bijna een minuut achter de Ferrari’s. Hij verbeterde het ronderecord en haalde Collins en Hawthorn alsnog in.",
+    "url": "https://www.formula1.com/nl-NL/information/drivers-hall-of-fame-juan-manuel-fangio.6SSng3B5E6j6pxPNbyqQIv"
+  },
+  {
+    "year": 1984,
+    "round": 6,
+    "driver": "senna",
+    "phase": "race",
+    "kind": "weather",
+    "note": "Senna finishte in de stromende regen als tweede voor Toleman.",
+    "url": "https://www.formula1.com/en/latest/article/underdog-tales-when-senna-took-the-f1-paddock-by-storm-with-toleman-and-made.7AS8DQwR5FpGa2ZUu2kiUk?trk=article-ssr-frontend-pulse_little-text-block"
+  },
+  {
+    "year": 1993,
+    "round": 3,
+    "driver": "senna",
+    "phase": "race",
+    "kind": "overtake",
+    "note": "Senna lag na de eerste bocht vijfde. Op de natte baan passeerde hij in diezelfde ronde Schumacher, Wendlinger, Hill en Prost.",
+    "url": "https://www.formula1.com/nl-NL/latest/article/moments-in-time-ayrton-senna.5hUILgBi61MBdBR0btxAPe"
+  },
+  {
+    "year": 1995,
+    "round": 11,
+    "driver": "michael_schumacher",
+    "phase": "grid",
+    "kind": "starting_position",
+    "note": "Schumacher stond in Spa met startnummer 1 op de zestiende startplaats.",
+    "url": "https://www.formula1.com/en/results/1995/races/631/belgium/starting-grid"
+  },
+  {
+    "year": 1995,
+    "round": 11,
+    "driver": "michael_schumacher",
+    "phase": "race",
+    "kind": "weather",
+    "note": "Vanaf P16 kwam Schumacher in ronde zestien op kop. Op slicks verdedigde hij zich tegen Hill op regenbanden. Zijn verdediging leverde hem een voorwaardelijke schorsing op.",
+    "url": "https://www.formula1.com/nl-NL/latest/article/wet-weather-mastery-and-monaco-magic-the-most-iconic-of-hamilton-and.8HioX3CklHB4oTTih14gI.8HioX3CklHB4oTTih14gI"
+  },
+  {
+    "year": 1996,
+    "round": 7,
+    "driver": "michael_schumacher",
+    "phase": "race",
+    "kind": "weather",
+    "note": "Schumacher maakte een slechte start goed en pakte in de regen in ronde elf de leiding van Villeneuve. Alleen Alesi en Villeneuve bleven in dezelfde ronde.",
+    "url": "https://www.formula1.com/en/latest/article/f1-tv-archive-the-best-ever-wet-weather-drive-watch-extended-highlights-of.3eojJrWovTYlmH6YL5q75P"
+  },
+  {
+    "year": 1998,
+    "round": 12,
+    "driver": "michael_schumacher",
+    "phase": "race",
+    "kind": "strategy",
+    "note": "Ross Brawn koos voor drie stops in plaats van de gebruikelijke twee. Schumacher reed in vrije lucht ongeveer zes tienden per ronde sneller dan de McLarens.",
+    "url": "https://www.formula1.com/en/latest/article/hungary-1998-how-a-classic-schumacher-brawn-gamble-snatched-victory-from.6RIv63NqY0wBnDYlrdJCiC"
+  },
+  {
+    "year": 2003,
+    "round": 16,
+    "driver": "michael_schumacher",
+    "phase": "qualifying",
+    "kind": "weather",
+    "note": "Volgens Ferrari reed Barrichello zijn snelle ronde voordat de regen toenam. Schumacher trof een nattere baan tijdens zijn poging.",
+    "url": "https://www.autosport.com/f1/news/saturdays-selected-quotes-japanese-gp-5064527/5064527/"
+  },
+  {
+    "year": 2003,
+    "round": 16,
+    "driver": "barrichello",
+    "phase": "grid",
+    "kind": "starting_position",
+    "note": "Barrichello startte op pole met startnummer 2. Montoya stond naast hem en Schumacher vertrok vanaf P14.",
+    "url": "https://www.formula1.com/en/results/2003/races/752/japan/starting-grid"
+  },
+  {
+    "year": 2003,
+    "round": 16,
+    "driver": "barrichello",
+    "phase": "race",
+    "kind": "tyres",
+    "note": "Barrichello meldde problemen om de banden op temperatuur te krijgen en had in de eerste stint last van een beslagen vizier.",
+    "url": "https://www.grandprix.com/races/japanese-gp-2003-race-notes-schumacher-takes-historic-sixth-drivers-title-updated.html"
+  },
+  {
+    "year": 2003,
+    "round": 16,
+    "driver": "montoya",
+    "phase": "race",
+    "kind": "technical",
+    "note": "Montoya passeerde Barrichello bij Spoon en viel aan de leiding uit door een hydraulisch defect.",
+    "url": "https://www.autosport.com/f1/news/montoya-shrugs-off-suzuka-retirement-5021489/5021489/"
+  },
+  {
+    "year": 2003,
+    "round": 16,
+    "driver": "alonso",
+    "phase": "race",
+    "kind": "technical",
+    "note": "Alonso viel uit met motorproblemen. Hij dacht met een stop minder dan Barrichello voor de zege te kunnen strijden.",
+    "url": "https://www.grandprix.com/races/japanese-gp-2003-race-notes-schumacher-takes-historic-sixth-drivers-title-updated.html"
+  },
+  {
+    "year": 2003,
+    "round": 16,
+    "driver": "michael_schumacher",
+    "phase": "race",
+    "kind": "damage",
+    "note": "Na contact met de achterkant van Sato’s auto moest Schumacher in ronde zeven zijn voorvleugel laten vervangen. Hij viel terug naar de laatste plaats.",
+    "url": "https://www.grandprix.com/races/japanese-gp-2003-race-notes-schumacher-takes-historic-sixth-drivers-title-updated.html"
+  },
+  {
+    "year": 2003,
+    "round": 16,
+    "driver": "michael_schumacher",
+    "phase": "race",
+    "kind": "championship",
+    "note": "Volgens teambaas Jean Todt reed Schumacher defensief om het ene punt veilig te stellen dat hij voor de titel nodig had.",
+    "url": "https://www.grandprix.com/races/japanese-gp-2003-race-notes-schumacher-takes-historic-sixth-drivers-title-updated.html"
+  },
+  {
+    "year": 2005,
+    "round": 18,
+    "driver": "raikkonen",
+    "phase": "qualifying",
+    "kind": "weather",
+    "note": "In de kwalificatie met één vliegende ronde per coureur trof Räikkönen als een van de laatsten regen. Hij moest vanaf P17 vertrekken.",
+    "url": "https://www.formula1.com/en/latest/article/moments-in-time-the-japanese-grand-prix.5M4HpgAHNmMjn15iW7nAXO"
+  },
+  {
+    "year": 2005,
+    "round": 18,
+    "driver": "raikkonen",
+    "phase": "race",
+    "kind": "overtake",
+    "note": "Bij het ingaan van de laatste ronde passeerde Räikkönen leider Fisichella buitenom in de eerste bocht.",
+    "url": "https://www.formula1.com/en/latest/article/moments-in-time-the-japanese-grand-prix.5M4HpgAHNmMjn15iW7nAXO"
+  },
+  {
+    "year": 2008,
+    "round": 9,
+    "driver": "hamilton",
+    "phase": "race",
+    "kind": "weather",
+    "note": "Hamilton won in de eerste ronde twee plekken vanaf P4, passeerde daarna teamgenoot Kovalainen en won in de regen met ruim 68 seconden voorsprong.",
+    "url": "https://www.formula1.com/en/latest/article/from-mighty-comebacks-to-stunning-debut-victories-nine-of-the-greatest-wet.76xmQPYD8I3wtkM8g860rT"
+  },
+  {
+    "year": 2011,
+    "round": 7,
+    "driver": "button",
+    "phase": "race",
+    "kind": "recovery",
+    "note": "Button bezocht zes keer de pitstraat. Hij won in de tweede racehelft twintig plaatsen, onder meer dankzij zijn tempo op slicks op de nog vochtige baan.",
+    "url": "https://www.formula1.com/es-ES/latest/article/ten-of-the-best-buttons-finest-grand-prix-drives.5mmH7wOPRLiDSREK8YJNRV"
+  },
+  {
+    "year": 2012,
+    "round": 2,
+    "driver": "alonso",
+    "phase": "race",
+    "kind": "weather",
+    "note": "Na een uur onderbreking door het weer klom Alonso naar de leiding. Op de opdrogende baan liep Pérez snel in, maar Alonso hield stand.",
+    "url": "https://www.formula1.com/it-IT/latest/article/forza-fernando-alonsos-best-drives-for-ferrari.3FVRKlaCo8EHbqYjsEiGrN"
+  },
+  {
+    "year": 2012,
+    "round": 8,
+    "driver": "alonso",
+    "phase": "race",
+    "kind": "restart",
+    "note": "Bij de herstart passeerde Alonso Grosjean voor P2. Pas daarna viel leider Vettel uit.",
+    "url": "https://www.fia.com/news/f1-european-gp-conference-4"
+  },
+  {
+    "year": 2012,
+    "round": 8,
+    "driver": "vettel",
+    "phase": "race",
+    "kind": "technical",
+    "note": "De dynamo van Vettel begaf het terwijl hij aan de leiding reed. Hij viel in ronde 34 uit.",
+    "url": "https://www.autosport.com/f1/news/renault-to-look-into-alternator-issues-after-vettel-and-grosjean-retirements-in-valencia-4457105/4457105/"
+  },
+  {
+    "year": 2012,
+    "round": 8,
+    "driver": "grosjean",
+    "phase": "race",
+    "kind": "technical",
+    "note": "Ook Grosjean viel uit met een defecte dynamo. Hij reed toen tweede achter Alonso.",
+    "url": "https://www.autosport.com/f1/news/renault-to-look-into-alternator-issues-after-vettel-and-grosjean-retirements-in-valencia-4457105/4457105/"
+  },
+  {
+    "year": 2012,
+    "round": 12,
+    "driver": "alonso",
+    "phase": "race",
+    "kind": "collision",
+    "note": "Alonso viel bij de start uit in de kettingbotsing die begon met het contact tussen Grosjean en Hamilton.",
+    "url": "https://www.fia.com/news/belgian-gp-button-wins-grosjean-banned"
+  },
+  {
+    "year": 2012,
+    "round": 13,
+    "driver": "alonso",
+    "phase": "qualifying",
+    "kind": "technical",
+    "note": "In Q3 had Alonso vermoedelijk een defect aan de achterste stabilisatorstang.",
+    "url": "https://www.autosport.com/f1/news/italian-gp-fernando-alonso-says-monza-pole-would-have-been-easy-for-ferrari-4457495/4457495/"
+  },
+  {
+    "year": 2012,
+    "round": 13,
+    "driver": "alonso",
+    "phase": "qualifying",
+    "kind": "session_gap",
+    "note": "Alonso was in Q2 0,263 seconde sneller dan Massa en in Q3 1,431 seconde langzamer.",
+    "url": "https://www.formula1.com/en/results/2012/races/20/italy/qualifying"
+  },
+  {
+    "year": 2012,
+    "round": 19,
+    "driver": "massa",
+    "phase": "grid",
+    "kind": "team_order",
+    "note": "Ferrari verbrak het zegel van Massa’s versnellingsbak. Zijn straf van vijf startplaatsen bracht Alonso aan de schone kant van de baan.",
+    "url": "https://www.autosport.com/f1/news/us-gp-felipe-massa-believes-he-had-pace-to-beat-alonso-4462633/4462633/"
+  },
+  {
+    "year": 2012,
+    "round": 20,
+    "driver": "massa",
+    "phase": "race",
+    "kind": "team_order",
+    "note": "Massa liet Alonso voorbij voor de tweede plaats terwijl Alonso nog om de titel streed.",
+    "url": "https://www.fia.com/news/button-wins-vettel-world-champion"
+  },
+  {
+    "year": 2012,
+    "round": 20,
+    "driver": "vettel",
+    "phase": "race",
+    "kind": "collision",
+    "note": "Na contact met Bruno Senna in de openingsronde spinde Vettel. Hij herstelde zich tot de zesde plaats en won de titel.",
+    "url": "https://www.fia.com/news/button-wins-vettel-world-champion"
+  },
+  {
+    "year": 2016,
+    "round": 5,
+    "driver": "*",
+    "phase": "race",
+    "kind": "collision",
+    "note": "Rosberg en Hamilton reden vooraan toen hun race al in de eerste ronde eindigde in de grindbak bij bocht vier.",
+    "url": "https://www.formula1.com/en/latest/article/f1-spain-winners-and-losers.2kGL2bb4CuWcILUJCXqBwB.2kGL2bb4CuWcILUJCXqBwB"
+  },
+  {
+    "year": 2016,
+    "round": 5,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "overtake",
+    "note": "Verstappen passeerde Vettel bij de start buitenom in bocht drie en hield later Räikkönen achter zich.",
+    "url": "https://www.formula1.com/en/latest/article/f1-spain-winners-and-losers.2kGL2bb4CuWcILUJCXqBwB.2kGL2bb4CuWcILUJCXqBwB"
+  },
+  {
+    "year": 2016,
+    "round": 20,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "recovery",
+    "note": "Na een late vijfde stop voor regenbanden viel Verstappen terug naar P14. In de laatste zestien ronden won hij elf plaatsen.",
+    "url": "https://www.formula1.com/en/latest/article/verstappen-third-felt-like-victory-after-late-charge.1GhCTtgIgPIE3xcaEsDnkb.1GhCTtgIgPIE3xcaEsDnkb"
+  },
+  {
+    "year": 2016,
+    "round": 20,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "overtake",
+    "note": "Verstappen passeerde Rosberg in de regen.",
+    "url": "https://www.formula1.com/en/video/classic-overtake-verstappen-charges-past-rosberg-at-brazil-2016.1687525438318805729"
+  },
+  {
+    "year": 2018,
+    "round": 16,
+    "driver": "bottas",
+    "phase": "race",
+    "kind": "team_order",
+    "note": "Mercedes droeg Bottas via de radio op om Hamilton voorbij te laten. Hamilton won voor Bottas.",
+    "url": "https://www.formula1.com/en/latest/article/winners-and-losers-russian-grand-prix-edition.JkAm5gvGc8Wai6aQ2Em2w"
+  },
+  {
+    "year": 2018,
+    "round": 20,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "collision",
+    "note": "Verstappen lag aan de leiding toen Ocon in ronde 44 zijn ronde achterstand wilde goedmaken. Na hun botsing kwam Hamilton op kop.",
+    "url": "https://www.formula1.com/en/latest/article/hamilton-wins-in-brazil-as-verstappen-punted-out-of-lead.5gJL1QE1TGUeOqceoYY4G2"
+  },
+  {
+    "year": 2019,
+    "round": 2,
+    "driver": "leclerc",
+    "phase": "race",
+    "kind": "technical",
+    "note": "Leclerc verloor de leiding aan Hamilton door motorproblemen. Een late safetycar hielp Leclerc de derde plaats te behouden.",
+    "url": "https://www.formula1.com/en/latest/article/report-bahrain-grand-prix-2019-hamilton-leclerc.XaZcYj1U3innMvc5zJZqK"
+  },
+  {
+    "year": 2019,
+    "round": 6,
+    "driver": "hamilton",
+    "phase": "race",
+    "kind": "tyres",
+    "note": "Hamilton verdedigde de leiding op mediums tegen Verstappen op harde banden. Hij moest de banden vanaf de vroege safetycar sparen.",
+    "url": "https://www.formula1.com/nl-NL/latest/article/monaco-grand-prix-2019-race-report.xY5QAiQmXHzmJqC6fkvb8"
+  },
+  {
+    "year": 2019,
+    "round": 6,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "penalty",
+    "note": "Verstappen kreeg vijf strafseconden omdat Red Bull hem onveilig liet wegrijden bij zijn pitstop. Na het contact moest Bottas opnieuw stoppen.",
+    "url": "https://www.formula1.com/nl-NL/latest/article/monaco-grand-prix-2019-race-report.xY5QAiQmXHzmJqC6fkvb8"
+  },
+  {
+    "year": 2019,
+    "round": 11,
+    "driver": "hamilton",
+    "phase": "race",
+    "kind": "damage",
+    "note": "Na een uitstapje met schade aan de voorvleugel verloor Hamilton extra tijd doordat de vervanging bij de pitstop nog niet klaarstond.",
+    "url": "https://www.formula1.com/nl-NL/latest/article/what-the-teams-said-race-day-in-germany-2019.6HeoWvqoqsKvmPTD6tv9ss"
+  },
+  {
+    "year": 2019,
+    "round": 11,
+    "driver": "hamilton",
+    "phase": "race",
+    "kind": "penalty",
+    "note": "Hamilton kreeg vijf strafseconden voor onjuist binnenrijden van de pitstraat. Hij spinde later en schoof na straffen voor beide Alfa Romeo’s van P11 naar P9.",
+    "url": "https://www.formula1.com/nl-NL/latest/article/what-the-teams-said-race-day-in-germany-2019.6HeoWvqoqsKvmPTD6tv9ss"
+  },
+  {
+    "year": 2019,
+    "round": 11,
+    "driver": "bottas",
+    "phase": "race",
+    "kind": "crash",
+    "note": "Bottas verloor terrein door de timing van zijn pitstops en crashte in de slotfase op jacht naar een podiumplek.",
+    "url": "https://www.formula1.com/nl-NL/latest/article/what-the-teams-said-race-day-in-germany-2019.6HeoWvqoqsKvmPTD6tv9ss"
+  },
+  {
+    "year": 2019,
+    "round": 12,
+    "driver": "hamilton",
+    "phase": "race",
+    "kind": "strategy",
+    "note": "Mercedes koos onverwacht voor een tweede stop. Op verse mediums haalde Hamilton Verstappen drie ronden voor het einde in.",
+    "url": "https://www.formula1.com/en/latest/article/hamilton-brilliantly-hunts-down-verstappen-to-snatch-hungary-victory.4QPgPYGdCXqeEirMjUEhZU.4QPgPYGdCXqeEirMjUEhZU"
+  },
+  {
+    "year": 2019,
+    "round": 20,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "overtake",
+    "note": "Verstappen heroverde na de pitstops de virtuele leiding door Hamilton in de eerste bocht te passeren.",
+    "url": "https://www.formula1.com/en/latest/article/brazilian-grand-prix-2019-race-report-highlights.4VPqubaA8LitJHtDBtLgQr"
+  },
+  {
+    "year": 2019,
+    "round": 20,
+    "driver": "albon",
+    "phase": "race",
+    "kind": "collision",
+    "note": "Albon reed tweede toen Hamilton hem kort voor de finish raakte. Hij eindigde als veertiende.",
+    "url": "https://www.formula1.com/en/latest/article/brazilian-grand-prix-2019-race-report-highlights.4VPqubaA8LitJHtDBtLgQr"
+  },
+  {
+    "year": 2019,
+    "round": 20,
+    "driver": "hamilton",
+    "phase": "race",
+    "kind": "penalty",
+    "note": "Voor het contact met Albon kreeg Hamilton vijf strafseconden. Hij zakte daardoor naar de zevende plaats.",
+    "url": "https://www.formula1.com/en/latest/article/brazilian-grand-prix-2019-race-report-highlights.4VPqubaA8LitJHtDBtLgQr"
+  },
+  {
+    "year": 2021,
+    "round": 10,
+    "driver": "hamilton",
+    "phase": "race",
+    "kind": "penalty",
+    "note": "Hamilton kreeg tien strafseconden voor de botsing met Verstappen in Copse. Hij haalde Leclerc laat in de race in voor de winst.",
+    "url": "https://www.formula1.com/en/latest/article/hamilton-overcomes-first-lap-collision-with-verstappen-to-hunt-down-leclerc.AgFOAxlzlpWSTiHS0Hsbe"
+  },
+  {
+    "year": 2021,
+    "round": 10,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "collision",
+    "note": "Door het contact met Hamilton in de eerste ronde belandde Verstappen in de bandenstapels en viel uit.",
+    "url": "https://www.formula1.com/en/latest/article/hamilton-overcomes-first-lap-collision-with-verstappen-to-hunt-down-leclerc.AgFOAxlzlpWSTiHS0Hsbe"
+  },
+  {
+    "year": 2021,
+    "round": 12,
+    "driver": "*",
+    "phase": "race",
+    "kind": "red_flag",
+    "note": "Door hevige regen reden de coureurs alleen achter de safetycar. Er was geen enkele raceronde onder groen.",
+    "url": "https://www.fia.com/news/f1-verstappen-takes-half-points-victory-spa-francorchamps-washout"
+  },
+  {
+    "year": 2021,
+    "round": 19,
+    "driver": "hamilton",
+    "phase": "qualifying",
+    "kind": "disqualification",
+    "note": "Hamilton werd uit de kwalificatie geschrapt nadat de DRS-opening van zijn achtervleugel bij de controle te groot bleek.",
+    "url": "https://www.fia.com/news/f1-hamilton-excluded-interlagos-qualifying-wing-irregularity-verstappen-fined-alonso-tops"
+  },
+  {
+    "year": 2021,
+    "round": 19,
+    "driver": "hamilton",
+    "phase": "grid",
+    "kind": "grid_penalty",
+    "note": "Na P5 in de sprint startte Hamilton als tiende door een straf voor een nieuwe verbrandingsmotor.",
+    "url": "https://www.fia.com/news/f1-hamilton-delivers-superb-comeback-drive-claim-victory-brazil-ahead-verstappen-bottas"
+  },
+  {
+    "year": 2021,
+    "round": 19,
+    "driver": "hamilton",
+    "phase": "race",
+    "kind": "overtake",
+    "note": "Hamilton passeerde Verstappen met DRS na de Senna S in ronde 59 en liep vervolgens uit.",
+    "url": "https://www.fia.com/news/f1-hamilton-delivers-superb-comeback-drive-claim-victory-brazil-ahead-verstappen-bottas"
+  },
+  {
+    "year": 2022,
+    "round": 13,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "spin",
+    "note": "Verstappen passeerde Leclerc, spinde en moest hem opnieuw voorbij. Hij won vanaf de tiende startplaats.",
+    "url": "https://www.fia.com/news/f1-verstappen-wins-hungary-10th-ferrari-miss-out-podium"
+  },
+  {
+    "year": 2022,
+    "round": 14,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "recovery",
+    "note": "Verstappen ging van P14 naar P8 voor de tweede ronde. De safetycar verkleinde zijn achterstand, waarna hij vijf coureurs op de baan passeerde.",
+    "url": "https://api.fia.com/news/f1-verstappen-takes-dominant-belgian-grand-prix-win-red-bull-claim-1-2-finish"
+  },
+  {
+    "year": 2022,
+    "round": 14,
+    "driver": "perez",
+    "phase": "race",
+    "kind": "position_swap",
+    "note": "Nadat Sainz was gestopt, liet Pérez Verstappen op het rechte stuk van Kemmel voorbij voor de leiding.",
+    "url": "https://api.fia.com/news/f1-verstappen-takes-dominant-belgian-grand-prix-win-red-bull-claim-1-2-finish"
+  },
+  {
+    "year": 2023,
+    "round": 2,
+    "driver": "max_verstappen",
+    "phase": "qualifying",
+    "kind": "technical",
+    "note": "Een defecte aandrijfas maakte in Q2 een einde aan de kwalificatie van Verstappen. Daardoor bleef hij op P15 steken.",
+    "url": "https://www.formula1.com/en/latest/article/highlights-relive-the-action-from-a-dramatic-qualifying-session-in-jeddah-as.3mNa7w7Kb56uUbWfN8rrck.3mNa7w7Kb56uUbWfN8rrck"
+  },
+  {
+    "year": 2023,
+    "round": 4,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "safety_car",
+    "note": "Verstappen stopte onder geel na het incident van De Vries. Pérez stopte onder de daaropvolgende safetycar en kwam voor Verstappen terecht.",
+    "url": "https://www.formula1.com/en/latest/article/perez-leads-red-bull-one-two-in-dramatic-azerbaijan-gp-to-cut-verstappens.3UgBHOtrbFlmDdYEixNuDR.3UgBHOtrbFlmDdYEixNuDR"
+  },
+  {
+    "year": 2023,
+    "round": 4,
+    "driver": "perez",
+    "phase": "race",
+    "kind": "restart",
+    "note": "Verstappen passeerde Leclerc na de herstart opnieuw, maar kon de voorsprong van Pérez daarna niet goedmaken.",
+    "url": "https://www.formula1.com/en/latest/article/perez-leads-red-bull-one-two-in-dramatic-azerbaijan-gp-to-cut-verstappens.3UgBHOtrbFlmDdYEixNuDR.3UgBHOtrbFlmDdYEixNuDR"
+  },
+  {
+    "year": 2023,
+    "round": 15,
+    "driver": "sainz",
+    "phase": "race",
+    "kind": "strategy",
+    "note": "Sainz hield Norris bewust binnen DRS-afstand zodat Norris zich kon verdedigen tegen de Mercedessen achter hen.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-singapore-2023.6QPwamlLI1vKWEsvQ4k19l"
+  },
+  {
+    "year": 2023,
+    "round": 19,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "overtake",
+    "note": "Vanaf P3 reed Verstappen bij de start tussen de twee Ferrari’s door. Hij leidde al bij bocht één.",
+    "url": "https://www.fia.com/news/f1-verstappen-sets-new-record-16th-win-season-mexico-ahead-hamilton-and-leclerc"
+  },
+  {
+    "year": 2023,
+    "round": 19,
+    "driver": "perez",
+    "phase": "race",
+    "kind": "collision",
+    "note": "Pérez probeerde Leclerc buitenom te passeren in de eerste bocht en viel uit na contact met de Ferrari.",
+    "url": "https://www.fia.com/news/f1-verstappen-sets-new-record-16th-win-season-mexico-ahead-hamilton-and-leclerc"
+  },
+  {
+    "year": 2023,
+    "round": 20,
+    "driver": "perez",
+    "phase": "qualifying",
+    "kind": "yellow_flag",
+    "note": "Pérez kwam in Q3 laat de baan op en trof geel na het incident van Piastri. Ondertussen verslechterde het weer.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-sao-paulo-2023.3EFXMPPCwAnQYB0vfbeeyS"
+  },
+  {
+    "year": 2023,
+    "round": 20,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "defence",
+    "note": "Verstappen behield de leiding bij beide starts en sloeg in ronde acht twee aanvallen van Norris af.",
+    "url": "https://www.fia.com/news/f1-verstappen-takes-controlled-sao-paulo-win-ahead-norris-alonso-provides-final-lap-fireworks"
+  },
+  {
+    "year": 2023,
+    "round": 20,
+    "driver": "perez",
+    "phase": "race",
+    "kind": "overtake",
+    "note": "Pérez passeerde beide Mercedessen op de baan. In de slotfase ging hij Alonso voorbij, maar Alonso heroverde P3 en hield minder dan een tiende over.",
+    "url": "https://www.fia.com/news/f1-verstappen-takes-controlled-sao-paulo-win-ahead-norris-alonso-provides-final-lap-fireworks"
+  },
+  {
+    "year": 2023,
+    "round": 21,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "penalty",
+    "note": "Verstappen kreeg vijf strafseconden omdat hij Leclerc bij de start van de baan had gedwongen.",
+    "url": "https://www.fia.com/news/f1-verstappen-overcomes-penalty-and-damage-win-las-vegas-grand-prix-ahead-leclerc-perez"
+  },
+  {
+    "year": 2023,
+    "round": 21,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "damage",
+    "note": "Bij contact met Russell beschadigde Verstappen zijn voorvleugel. Na de safetycar haalde hij onder meer Pérez en Leclerc in.",
+    "url": "https://www.fia.com/news/f1-verstappen-overcomes-penalty-and-damage-win-las-vegas-grand-prix-ahead-leclerc-perez"
+  },
+  {
+    "year": 2023,
+    "round": 22,
+    "driver": "perez",
+    "phase": "race",
+    "kind": "penalty",
+    "note": "Pérez kreeg vijf strafseconden voor contact met Norris. Leclerc liet hem om tactische redenen passeren, maar na de straf zakte Pérez van P2 naar P4.",
+    "url": "https://www.fia.com/news/f1-verstappen-takes-19th-win-2023-abu-dhabi-mercedes-beat-ferrari-p2-constructors-championship"
+  },
+  {
+    "year": 2024,
+    "round": 3,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "technical",
+    "note": "Volgens Verstappen gaf de rechterachterrem al vanaf het begin van de race problemen. Hij viel vroeg uit.",
+    "url": "https://www.formula1.com/en/latest/article/verstappen-explains-really-weird-cause-of-early-retirement-from-australian.1aOLI3Wa4D3fYzPnMTfn6F"
+  },
+  {
+    "year": 2024,
+    "round": 6,
+    "driver": "norris",
+    "phase": "race",
+    "kind": "safety_car",
+    "note": "De safetycar rond de pitstop van Norris hielp hem aan de leiding. Na de herstart liep hij uit tot zeven seconden voor Verstappen.",
+    "url": "https://www.fia.com/news/f1-norris-takes-maiden-f1-win-miami-ahead-verstappen-and-leclerc"
+  },
+  {
+    "year": 2024,
+    "round": 7,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "tyres",
+    "note": "Verstappen leidde na de pitstops met 6,3 seconden. In de slotfase verloor hij grip op de harde banden en finishte hij minder dan een seconde voor Norris.",
+    "url": "https://www.fia.com/news/f1-verstappen-holds-late-race-charge-norris-take-imola-win"
+  },
+  {
+    "year": 2024,
+    "round": 8,
+    "driver": "perez",
+    "phase": "race",
+    "kind": "collision",
+    "note": "Magnussen raakte de achterkant van de Red Bull van Pérez tijdens een inhaalpoging in de eerste ronde. Ook Hülkenberg raakte bij de crash betrokken.",
+    "url": "https://www.formula1.com/en/latest/article/race-start-red-flag-drama-in-monaco-as-sainz-and-piastri-bang-wheels-perez.eernaoWezKnhH9DwMaxK2.eernaoWezKnhH9DwMaxK2"
+  },
+  {
+    "year": 2024,
+    "round": 8,
+    "driver": "*",
+    "phase": "race",
+    "kind": "red_flag",
+    "note": "Door de rode vlag na de incidenten in de openingsronde konden de coureurs in de pitstraat banden wisselen.",
+    "url": "https://www.formula1.com/en/latest/article/race-start-red-flag-drama-in-monaco-as-sainz-and-piastri-bang-wheels-perez.eernaoWezKnhH9DwMaxK2.eernaoWezKnhH9DwMaxK2"
+  },
+  {
+    "year": 2024,
+    "round": 9,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "safety_car",
+    "note": "Onder de safetycar stopte Verstappen direct voor nieuwe intermediates. Norris stopte een ronde later en zakte van P1 naar P3.",
+    "url": "https://api.fia.com/news/f1-verstappen-makes-right-calls-win-rain-affected-canadian-gp-ahead-norris-and-russell"
+  },
+  {
+    "year": 2024,
+    "round": 11,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "pit_stop",
+    "note": "Bij de pitstop in ronde 52 verloor Verstappen tijd door een probleem met het linkerachterwiel. Norris zat daarna binnen twee seconden.",
+    "url": "https://www.formula1.com/nl-NL/latest/article/russell-claims-surprise-win-in-austria-after-verstappen-and-norris.2Kmxvn4a42JYDFhvklagYk"
+  },
+  {
+    "year": 2024,
+    "round": 11,
+    "driver": "norris",
+    "phase": "race",
+    "kind": "collision",
+    "note": "Verstappen en Norris raakten elkaar in ronde 64 in de strijd om de leiding. Beiden kregen een lekke band en Norris viel uit.",
+    "url": "https://www.formula1.com/nl-NL/latest/article/russell-claims-surprise-win-in-austria-after-verstappen-and-norris.2Kmxvn4a42JYDFhvklagYk"
+  },
+  {
+    "year": 2024,
+    "round": 11,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "penalty",
+    "note": "Verstappen kreeg tien strafseconden voor het veroorzaken van de botsing met Norris. Hij eindigde als vijfde.",
+    "url": "https://www.fia.com/news/f1-george-russell-takes-surprise-austria-win-verstappen-and-norris-collide"
+  },
+  {
+    "year": 2024,
+    "round": 12,
+    "driver": "hamilton",
+    "phase": "race",
+    "kind": "strategy",
+    "note": "Hamilton wisselde een ronde eerder naar slicks dan Norris. Die had ook een langzame pitstop en verloor de leiding.",
+    "url": "https://www.formula1.com/en/latest/article/hamilton-beats-verstappen-to-first-win-since-2021-with-record-breaking-9th.3teU9bznaWJlC2TGAYh0Vl.3teU9bznaWJlC2TGAYh0Vl"
+  },
+  {
+    "year": 2024,
+    "round": 12,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "tyres",
+    "note": "Op harde banden liep Verstappen in de slotfase in, maar hij kwam tijd tekort om Hamilton aan te vallen.",
+    "url": "https://www.formula1.com/en/latest/article/hamilton-beats-verstappen-to-first-win-since-2021-with-record-breaking-9th.3teU9bznaWJlC2TGAYh0Vl.3teU9bznaWJlC2TGAYh0Vl"
+  },
+  {
+    "year": 2024,
+    "round": 16,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "technical",
+    "note": "Verstappen meldde dat een motorprobleem hem het grootste deel van de race verhinderde op vol vermogen te rijden.",
+    "url": "https://www.formula1.com/en/latest/article/verstappen-insists-red-bull-have-to-change-the-whole-car-to-bounce-back.1wQWnkKDF6HSnvpzAgvgQI"
+  },
+  {
+    "year": 2024,
+    "round": 17,
+    "driver": "perez",
+    "phase": "race",
+    "kind": "collision",
+    "note": "In de slotfase van het gevecht om het podium botsten Pérez en Sainz. Russell schoof door naar de derde plaats.",
+    "url": "https://www.fia.com/news/f1-piastri-beats-leclerc-win-thrilling-azerbaijan-gp-perez-and-sainz-collide"
+  },
+  {
+    "year": 2024,
+    "round": 21,
+    "driver": "max_verstappen",
+    "phase": "qualifying",
+    "kind": "red_flag",
+    "note": "Aan het begin van Q2 reed Verstappen 0,387 seconde sneller dan Pérez. Door de rode vlag na de crash van Stroll kon geen van beide Red Bulls zijn tijd nog verbeteren.",
+    "url": "https://www.fia.com/news/f1-norris-claims-pole-dramatic-wet-qualifying-sao-paulo-verstappen-qualifies-12th"
+  },
+  {
+    "year": 2024,
+    "round": 21,
+    "driver": "max_verstappen",
+    "phase": "grid",
+    "kind": "grid_penalty",
+    "note": "Na P12 in de kwalificatie viel Verstappen door een motorwissel nog vijf startplaatsen terug naar P17.",
+    "url": "https://www.formula1.com/en/latest/article/it-was-a-masterclass-horner-enthused-by-verstappens-sensational-victory-in.bY2AA5pnFTMpplTaL0iaQ.bY2AA5pnFTMpplTaL0iaQ"
+  },
+  {
+    "year": 2024,
+    "round": 21,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "recovery",
+    "note": "Vanaf P17 klom Verstappen al bij de eerste bochten naar P11. Aan het einde van ronde elf lag hij zesde.",
+    "url": "https://www.fia.com/news/f1-vestappen-takes-stunning-sao-paulo-win-p17-grid-alpine-score-double-podium"
+  },
+  {
+    "year": 2024,
+    "round": 21,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "red_flag",
+    "note": "Verstappen kon tijdens de onderbreking in de race van banden wisselen zonder tijd te verliezen aan een reguliere pitstop.",
+    "url": "https://www.formula1.com/en/latest/article/it-was-a-masterclass-horner-enthused-by-verstappens-sensational-victory-in.bY2AA5pnFTMpplTaL0iaQ.bY2AA5pnFTMpplTaL0iaQ"
+  },
+  {
+    "year": 2024,
+    "round": 21,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "restart",
+    "note": "Bij de herstart na ronde 42 passeerde Verstappen Ocon in de eerste bocht voor de leiding.",
+    "url": "https://www.fia.com/news/f1-vestappen-takes-stunning-sao-paulo-win-p17-grid-alpine-score-double-podium"
+  },
+  {
+    "year": 2024,
+    "round": 21,
+    "driver": "perez",
+    "phase": "race",
+    "kind": "spin",
+    "note": "Pérez spinde vroeg in de race en verloor bij zijn gevecht met Lawson later nog een plek aan Hamilton.",
+    "url": "https://www.formula1.com/pt-BR/latest/article/what-the-teams-said-race-day-in-sao-paulo-2024.5OGA8E62BcZGfiH9LKdAqk"
+  },
+  {
+    "year": 2024,
+    "round": 21,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "pace",
+    "note": "Twintig ronden voor de finish had Verstappen vijf seconden voorsprong op Ocon. Bij de finish was dat bijna twintig seconden.",
+    "url": "https://www.fia.com/news/f1-vestappen-takes-stunning-sao-paulo-win-p17-grid-alpine-score-double-podium"
+  },
+  {
+    "year": 2025,
+    "round": 21,
+    "driver": "max_verstappen",
+    "phase": "grid",
+    "kind": "pit_lane_start",
+    "note": "Verstappen vertrok uit de pitstraat.",
+    "url": "https://www.formula1.com/en/latest/article/i-didnt-expect-that-verstappen-hails-incredible-p3-in-sao-paulo-after.1jQMP8Ao1kkuMs1UfoXQJJ"
+  },
+  {
+    "year": 2025,
+    "round": 21,
+    "driver": "max_verstappen",
+    "phase": "race",
+    "kind": "puncture",
+    "note": "Een lekke band dwong Verstappen tot een vroege extra stop. Hij bereikte alsnog het podium en vocht in de slotfase met Antonelli om P2.",
+    "url": "https://www.formula1.com/en/latest/article/i-didnt-expect-that-verstappen-hails-incredible-p3-in-sao-paulo-after.1jQMP8Ao1kkuMs1UfoXQJJ"
+  }
+]

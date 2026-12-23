@@ -74,7 +74,7 @@ export function strongest(model,modern,kind,year=0,custom=null){
   // A fastest lap or a pole alone is not a complete race performance.
   const a=model.entries.filter(e=>!e.indy&&(!modern||e.year>=1982)&&(!year||year===e.year)&&
     (kind==='quali'?e.quali!=null&&e.hasQ:e.finish&&e.race!=null)&&
-    (kind!=='wins'||e.pos===1)&&(kind!=='weak'||e.weak&&e.carN>0)&&
+    (kind!=='weekend'||e.hasQ&&e.quali!=null)&&(kind!=='wins'||e.pos===1)&&(kind!=='weak'||e.weak&&e.carN>0)&&
     (kind!=='control'||e.control!=null)&&(kind!=='pace'||e.pace!=null));
-  return ranked(a.map(e=>({...e,value:kind==='quali'?e.quali:kind==='control'?e.control:kind==='pace'?e.pace:combine(e,w)})).filter(e=>e.value!=null));
+  return ranked(a.map(e=>({...e,value:kind==='quali'?e.quali:kind==='control'?e.control:kind==='pace'?e.pace:kind==='weekend'?combine(e,w):e.race})).filter(e=>e.value!=null));
 }

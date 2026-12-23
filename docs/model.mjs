@@ -1,9 +1,10 @@
-// F1 GOAT 2.3 | one retrospective fit across all eras.
-import {predict,unpackFit} from './fit.mjs?v=23';
-import {cleanQualifying} from './qualifying.mjs?v=23';
-import {event23} from './events23.mjs?v=23';
-import {independentPeers,otherThan} from './peers23.mjs?v=23';
-import {prepareExecution,scoreExecution,combineSeason,qualifyingBaseline} from './performance23.mjs?v=23';
+// F1 GOAT 2.4 | one retrospective fit across all eras.
+import {predict,unpackFit} from './fit.mjs?v=24';
+import {cleanQualifying} from './qualifying.mjs?v=24';
+import {event23} from './events23.mjs?v=24';
+import {independentPeers,otherThan} from './peers23.mjs?v=24';
+import {prepareExecution,scoreExecution,combineSeason,qualifyingBaseline} from './performance23.mjs?v=24';
+import {attach24,season24,reviewedSessions24} from './performance24.mjs?v=24';
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const cap = (x, a) => clamp(x, -a, a);
 const sum = xs => xs.reduce((a,b) => a+b, 0);
@@ -374,13 +375,13 @@ function seasonRows(all,events,options){
       car:avg(rows.filter(e=>e.start).map(e=>e.car)),
       carRank:avg(rows.filter(e=>e.start).map(e=>e.carRank)),counts:{},
       neutral:rows.every(e=>e.neutral)};
-    o.util=combineSeason(rows,options);
+    o.util=options.mc24?season24(rows):combineSeason(rows,options);
     const rounds=[...group(rows,e=>e.round).values()];
     for(const [k] of [...channels,['baseRace']]) {
       const samples=rounds.map(g=>avg(g.map(e=>(k==="r0"||k==="baseRace")?e.annual23??e[k]:e[k]).filter(x=>x!=null))).filter(x=>x!=null);
       o[k]=avg(samples);o.counts[k]=samples.length;
     }
-    if(!indy&&o.starts)o.weekends=rounds.map(g=>[g[0].round,...['r0','q0','without23','field23','points23','expected23'].map(k=>avg(g.filter(e=>e[k]!=null).map(e=>e[k])))]);
+    if(!indy&&o.starts)o.weekends=rounds.map(g=>[g[0].round,...(options.mc24?['r0','q0','without23','field24','points23','average24','strong24','var24']:['r0','q0','without23','field23','points23','expected23']).map(k=>avg(g.filter(e=>e[k]!=null).map(e=>e[k])))]);
     years.push(o);
   }
   return years;
@@ -390,7 +391,7 @@ const expose = e => {
     spinApplied,teammate,duel,hasQ,car,win,carRank,carN,weak,neutral,race,quali,pace,control,score,modern}=e;
   return {ref,year,round,idx,name,team,number,status,start,finish,pos,indy,shared,fieldSize,finishRank,incident,incidentApplied,
     spinApplied,teammate,duel,duelFiltered:e.duelFiltered,otherLevel:e.otherLevel,otherQ:e.otherQ,otherN:e.otherN,peerGap:e.peerGap,excluded23:e.excluded23,duelBlocked:e.duelBlocked,expected23:e.expected23,mateExpected23:e.mateExpected23,points23:e.points23,hasQ,entrant:e.entrant,qualNote:e.qualNote,qualSource:e.qualSource,levelDelta:e.levelDelta,
-    win75:e.win75,win90:e.win90,winPair:e.winPair,teamWin:e.teamWin,expectedPoints:e.expectedPoints,qualProxy:e.proxy!=null,car,win,carRank,carN,weak,neutral,race,quali,pace,control,score,modern};
+    terms24:e.terms24,recovery24:e.recovery24,start24:e.start24,control24:e.control24,win75:e.win75,win90:e.win90,winPair:e.winPair,teamWin:e.teamWin,expectedPoints:e.expectedPoints,qualProxy:e.proxy!=null,car,win,carRank,carN,weak,neutral,race,quali,pace,control,score,modern};
 };
 export function compute(data, incidents=true, options={}) {
   const {seasonScale='partial'}=options;
@@ -399,8 +400,10 @@ export function compute(data, incidents=true, options={}) {
   independentPeers(ctx);
   qualifyingBaseline(ctx);
   prepareExecution(ctx);
+  if(data.context24)reviewedSessions24(ctx,data.context24);
   evaluate(ctx);
-  const years=seasonRows(ctx.all,ctx.events,options);
+  if(data.context24)attach24(ctx,data.context24);
+  const years=seasonRows(ctx.all,ctx.events,{...options,mc24:!!data.context24});
   const reference=new Map();
   calibrate(group(ctx.all,o=>o.era),false,reference);
   calibrate(group(years,o=>o.era),true,reference,seasonScale);

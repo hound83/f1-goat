@@ -2,15 +2,27 @@
 
 **[Open de interactieve GOAT-index op GitHub Pages](https://hound83.github.io/f1-goat/)**
 
-Versie 2.3 vergelijkt alle 867 coureurs van 1950 tot en met 2026. De GOAT-lijst gebruikt standaard de beste vijf bruikbare seizoenen en vraagt vijf zeges. Je kunt ook tien of vijftien jaar of de hele loopbaan selecteren. Modern filtert de jaren vóór 1982 weg. Dezelfde seizoenen houden hetzelfde cijfer.
+Versie 2.4 vergelijkt alle 867 coureurs van 1950 tot en met 2026. De GOAT-lijst gebruikt standaard de beste vijf bruikbare seizoenen en vraagt vijf zeges. Je kunt ook tien of vijftien jaar of de hele loopbaan selecteren. Modern filtert de jaren vóór 1982 weg. Dezelfde seizoenen houden hetzelfde cijfer.
 
-De race weegt voor 75% mee en de kwalificatie voor 25%. Het racecijfer combineert de plaats tussen andere teams, de benutting van de beschikbare GP-punten, het teamduel en de uitvoering. Het profiel toont aparte vergelijkingen voor de tweede auto, andere teamgenoten en de vraag wat er zou gebeuren als alleen die ene coureur voor het team reed.
+De race weegt voor 75% mee en de kwalificatie voor 25%. Het racecijfer combineert de uitslag vanaf de startplek, het tempo, het teamduel, de opmars en wedstrijdcontrole. Vanaf 2.4 hebben races, kwalificaties en volledige weekenden hun eigen lijst. Het profiel toont aparte vergelijkingen voor de tweede auto, andere teamgenoten en de vraag wat er zou gebeuren als alleen die ene coureur voor het team reed.
 
-- [Berekening en beperkingen](docs/methode-23.md)
+- [Berekening en beperkingen 2.4](docs/methode-24.md) en [uitkomsten per voorbeeld](docs/validatie-24.md)
+- [Simulaties met vervangers](research24/simulaties.md) en [terugtest van de startpositie](research24/validatie.md)
+- [Verslagdekking](research24/bronnen.md) en [vergelijking tussen teamgenoten](research24/duels.md)
+- [Berekening en beperkingen 2.3](docs/methode-23.md)
 - [Veranderingen sinds 2.2 en invloed van de afzonderlijke onderdelen](docs/validatie-23.md)
 - [Winkansen over 1.161 GP’s](docs/terugtest-23.md)
 - [Puntenaandeel in 1.539 teamduels](docs/dueltest-23.md)
 - [Schade en teamorders](docs/incidenten-23.md) en [problemen in de kwalificatie](docs/kwalificatie.md)
+
+Na verversen van de basisgegevens of de fit bouw je de 2.4-gegevens in deze volgorde op. Controleer vooraf of de kalenders en de koppelingen van de verslagindex nog overeenkomen met het archief.
+
+```bash
+node tools/sim24.mjs
+node tools/pack24.mjs
+node tools/preview24.mjs
+node tests/model-24.mjs
+```
 
 ### Historische analyses
 
@@ -28,6 +40,13 @@ De bronbestanden staan in `docs/` op `main`. GitHub Pages publiceert de hoofdmap
 Met Node.js 20 of hoger controleer je de beschikbare gegevens en het rekenmodel zonder extra pakketten.
 
 ```bash
+node tests/model-24.mjs
+node tests/sim24.mjs
+node tests/gridcheck24.mjs
+node tests/evidence24.mjs
+node tests/duel24.mjs
+node tools/pack24.mjs --check
+node tools/preview24.mjs --check
 node tests/site_data.mjs
 node tests/ranking.mjs
 node tests/qualifying.mjs

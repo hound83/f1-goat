@@ -1,4 +1,4 @@
-import {compute} from './model.mjs?v=23';
+import {compute} from './model.mjs?v=24';
 let data,fitPromise;
 async function parameters(){
   const response=await fetch(new URL('./fit-23.json.gz',import.meta.url));
