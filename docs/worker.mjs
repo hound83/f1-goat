@@ -1,19 +1,17 @@
-import {compute} from './model.mjs?v=24';
-let data,fitPromise;
-async function parameters(){
-  const response=await fetch(new URL('./fit-23.json.gz',import.meta.url));
-  if(!response.ok)throw Error('Geen vooraf berekende coëfficiënten');
-  const buf=await response.arrayBuffer();
-  if(new Uint8Array(buf)[0]!==31)return JSON.parse(new TextDecoder().decode(buf));
-  return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+import {compute} from './model.mjs?v=25';
+let data,inputs;
+async function read(path){
+  const response=await fetch(new URL(path,import.meta.url));
+  if(!response.ok)throw Error('Gegevens voor 2.5 ontbreken: '+path);
+  const bytes=await response.arrayBuffer();
+  if(new Uint8Array(bytes)[0]!==31)return JSON.parse(new TextDecoder().decode(bytes));
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
 }
 self.onmessage=async({data:message})=>{
   try{
     if(message.data)data=message.data;
-    // The compressed estimate is only an acceleration. The fit remains
-    // reproducible locally if this optional request fails.
-    fitPromise??=parameters().catch(()=>null);
-    data.fit=await fitPromise;
+    inputs??=Promise.all([read('./feiten25.json'),read('./meting-25.json.gz'),read('./fit-25.json.gz').catch(()=>null)]);
+    [data.facts25,data.measurements25,data.fit]=await inputs;
     const result=compute(data,message.incidents);
     self.postMessage({result,incidents:message.incidents});
   }catch(e){self.postMessage({error:e.message})}

@@ -130,7 +130,7 @@ export function independentPeers(ctx){
     for(const [a,b,gap,weight] of g.pairs){
       const k=key(a.ref,b.ref);
       wanted.get(g.year).add(k);
-      const comparable=a.finish&&b.finish&&!a.ignoreQRank&&!b.ignoreQRank&&
+      const comparable=a.finish&&b.finish&&
         !a.excluded23&&!b.excluded23&&!a.duelBlocked&&!b.duelBlocked;
       const r=comparable?clamp(a.rField-b.rField,2.7):null;
       if(gap!=null||r!=null)seasons.get(g.year).push({a:a.ref,b:b.ref,k,r,q:gap,weight});

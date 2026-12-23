@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
+import {selectQ25} from '../docs/selection25.mjs';
 import {cleanQualifying} from '../docs/qualifying.mjs';
 
 const data = JSON.parse(gunzipSync(readFileSync(new URL('../docs/archive.json.gz',import.meta.url))));
@@ -31,11 +32,20 @@ for (const [year,round,,,,raw] of data.races) {
     }
   }
 }
-assert.equal(known.size,30);
+assert.equal(known.size,29);
 assert.equal(filtered.size,25);
 assert.deepEqual(known.get('2023/2/max_verstappen').times,[88.761,null,null]);
 assert.equal(known.get('2023/2/max_verstappen').r[8],'1:49.953');
-assert.deepEqual(known.get('2022/17/max_verstappen').times,[113.057,112.723,null]);
+const facts=JSON.parse(readFileSync(new URL('../docs/feiten25.json',import.meta.url)));
+const fuel=facts.find(x=>x.year===2022&&x.round===17&&x.ref==='max_verstappen');
+assert.equal(fuel.kind,'lost_attempt');
+const qualifying=make(2022,17,data.races.find(r=>r[0]===2022&&r[1]===17)[5]);
+const driver=qualifying.find(e=>e.ref===fuel.ref);
+assert.deepEqual(driver.times.map(v=>Math.round(1000*v)),[113057,112723,111395]);
+selectQ25(driver,[fuel]);
+assert.equal(driver.ignoreQRank,true);
+assert.deepEqual(driver.times.slice(0,2),[113.057,112.723]);
+assert.equal(driver.r[9],'1:51.395');
 assert.deepEqual(known.get('2016/3/hamilton').times,[null,null,null]);
 assert.equal(known.get('2006/18/michael_schumacher').times[1],70.313);
 assert.equal(known.get('2022/9/norris').times[0],94.066);
@@ -55,5 +65,5 @@ assert.equal(sample(105,Array(6).fill(104)).times[1],105); // Collective slowdow
 assert.equal(sample(80,field).times[1],80); // Never reject fast times.
 assert.equal(sample(95,[88,88.5,89,91,92,93]).times[1],95); // Dispersed peers.
 assert.equal(sample(92,field).times[1],92); // Ordinary movement.
-console.log('Kwalificatie 2.2 • '+known.size+' gedocumenteerde onderbrekingen, '+filtered.size+' afwijkende tijden met behoud van klassering.');
+console.log('Kwalificatie 2.5 • '+known.size+' basisgevallen plus brandstofcontrole, '+filtered.size+' afwijkende tijden met behoud van klassering.');
 

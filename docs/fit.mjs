@@ -200,7 +200,7 @@ function localForm(events,fold,scales,all) {
   const edges=[];
   for(const g of events)if(g.fold!==fold)for(const [a,b,q,w] of g.pairs){
     if(q!=null)edges.push([a,b,cap(.78*q/scales.get(g.era),2.4),w]);
-    if(a.finish&&b.finish&&!a.duelBlocked&&!b.duelBlocked&&!a.ignoreQRank&&!b.ignoreQRank)edges.push([a,b,cap(a.rField-b.rField,2.7),w]);
+    if(a.finish&&b.finish&&!a.duelBlocked&&!b.duelBlocked)edges.push([a,b,cap(a.rField-b.rField,2.7),w]);
   }
   fitNetwork(all,edges);
   const history=new Map();

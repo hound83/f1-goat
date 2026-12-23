@@ -8,6 +8,7 @@ export function group(a,key){
   return m;
 }
 export function combine(row,w){
+  if(row.pre25&&row.score!=null&&w[0]===3*w[1]&&w[1]>0)return row.score;
   let n=0,value=0;
   components.forEach((k,i)=>{if(row[k]!=null&&w[i]>0){n+=w[i];value+=row[k]*w[i]}});
   return n?value/n:null;
@@ -27,9 +28,7 @@ export function ranked(rows){
 const evidence=s=>Math.min(1,Math.max(1,s.starts,s.nRace,s.nQuali)/Math.max(3,s.calendar*.6));
 function measure(chosen,career=false){
   if(!chosen.length)return null;
-  const n=chosen.length;
-  // Extend the same quintile weights to 10 and 15 years.
-  const w=chosen.map((s,i)=>career?evidence(s):n%5===0?[15,25,25,20,15][Math.floor(i*5/n)]:1);
+  const w=chosen.map(s=>career?evidence(s):1);
   return sum(chosen.map((s,i)=>s.value*w[i]))/sum(w);
 }
 function profile(driver,years,modern,n,custom){

@@ -8,6 +8,11 @@ import { combine, former, lists, ranked, strongest, weights } from '../docs/rank
 const read = file => readFileSync(new URL('../docs/' + file, import.meta.url));
 const data = JSON.parse(gunzipSync(read('archive.json.gz')));
 data.incidents = JSON.parse(read('incidenten.json'));
+const packed=name=>JSON.parse(gunzipSync(read(name+'.json.gz')));
+data.fit=packed('fit-25');
+data.measurements25=packed('meting-25');
+data.facts25=JSON.parse(read('feiten25.json'));
+data.context24=packed('context-25');
 const model = compute(data, true);
 const allTime = lists(data, model, {modern:false});
 const modern = lists(data, model);
@@ -65,8 +70,7 @@ for (const [isModern, counts] of [[false,[53,30,9,53]], [true,[32,25,8,32]]]) {
       if (n) {
         assert.equal(row.selected.length,n);
         assert.ok(row.selected.every(s => isModern ? s.validModern : s.valid));
-        const score = row.selected.reduce((a,s,j) =>
-          a + s.value * [15,25,25,20,15][Math.floor(j*5/n)],0)/(20*n);
+        const score = row.selected.reduce((a,s) => a+s.value,0)/n;
         close(row.value,score);
       } else {
         close(row.value,d.career);
