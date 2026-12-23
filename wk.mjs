@@ -45,7 +45,7 @@ export function compareWK(ref, year) {
 
 export function expectation(entries, ref, year) {
     if (!Array.isArray(entries) || +year < 1961) return null;
-    const sample = entries.filter(e => e.ref === ref && e.year === +year && e.finish &&
+    const sample = entries.filter(e => e.ref === ref && e.year === +year && e.finish && !e.shared && e.fieldSize>=2 &&
         Number.isFinite(e.win) && e.carN > 0 && !e.indy);
     if (!sample.length) return null;
     // Use fixed 1x GP points to keep special half/double rounds, sprints and
@@ -62,12 +62,24 @@ export function expectation(entries, ref, year) {
     };
 }
 
-function reference(entries, ref, year) {
-    const r = expectation(entries, ref, year);
-    if (!r) return '';
-    const pts = r.expectedPoints == null ? '' :
-        ` Het verschil in GP-punten is <b>${delta(r.actualPoints-r.expectedPoints)}</b> (${r.actualPoints} behaald, ${fmt(r.expectedPoints)} verwacht).`;
-    return `<p class="wk-benchmark"><b>${r.actualWins} van ${r.n} meetellende races gewonnen.</b> In dezelfde auto verwacht het model ${fmt(r.expectedWins)} overwinningen voor een gemiddelde rijder.${pts}</p>`;
+// Compare margins to one outside driver under the same omission rule.
+// Require like-for-like starts. It is not safe to treat a seat swap, a
+// partial season or a third car as evidence of relative driver strength.
+export function pairedMargin(wk, entries, year) {
+    if (!wk || !Array.isArray(entries) || wk.joint < 3) return null;
+    const [a,b] = wk.trials;
+    if (!a.position || !b.position) return null;
+    const season = entries.filter(e=>e.year===+year && !e.indy && e.start);
+    const pair = season.filter(e=>e.ref===a.ref || e.ref===b.ref);
+    const teamOf = e=>e.entrant ?? e.team;
+    if (!pair.length || pair.some(e=>e.shared || teamOf(e)!==teamOf(pair[0]))) return null;
+    const rounds = new Set(season.map(e=>e.round));
+    if (rounds.size!==wk.joint || pair.length!==2*rounds.size) return null;
+    for (const round of rounds) {
+        const cars = season.filter(e=>e.round===round && teamOf(e)===teamOf(pair[0]));
+        if (cars.length!==2 || !cars.some(e=>e.ref===a.ref) || !cars.some(e=>e.ref===b.ref)) return null;
+    }
+    return {points:a.margin-b.margin, share:a.share-b.share};
 }
 
 export function renderWK(data, ref, year, entries) {
@@ -75,17 +87,21 @@ export function renderWK(data, ref, year, entries) {
     if (!record) return '';
     if (!cache.has(data)) cache.set(data, new Map(data.drivers.map(d => [d.ref, d.name])));
     const names = cache.get(data);
-    const label = id => escape(names.get(id) ?? id);
+    const label = id => escape(id === 'fangio' ? 'Juan Manuel Fangio' : names.get(id) ?? id);
     const link = id => names.has(id)
         ? `<button type="button" class="wk-link" data-driver="${escape(id)}">${label(id)}</button>`
         : label(id);
-    const bench = reference(entries, ref, year);
+    const bench = expectation(entries, ref, year);
     const title = `<div class="wk-t"><h3>WK ${Number(year)} · ${pos(record.pos)}</h3>
         <span>${fmt(record.points)} punten · ${record.wins} ${record.wins === 1 ? 'zege' : 'zeges'}</span></div>`;
     const wk = compareWK(ref, year);
     if (!wk) return `<section class="wk">${title}
         <p>Geen vergelijkbare tweede rijder gevonden voor de simulatie.</p></section>`;
     const [a, b] = wk.trials;
+    const pair = pairedMargin(wk, entries, year);
+    const story = pair && (pair.points ?
+        `${label(ref)} komt tegenover dezelfde rivaal <b>${fmt(Math.abs(pair.points))} punten ${pair.points > 0 ? 'gunstiger' : 'ongunstiger'}</b> uit dan ${label(b.ref)}.` :
+        'Beide rijders houden dezelfde marge over op de rivaal.');
     const count = wk.joint === 1 ? '1 gedeelde GP' : wk.joint + ' gedeelde GP’s';
     const heading = year < 1982 ? 'Zonder de andere rijder' : 'Zonder teamgenoot';
     const stat = x => `<div class="wk-case">
@@ -100,9 +116,10 @@ export function renderWK(data, ref, year, entries) {
         <h4>${heading}</h4>
         <p>In beide proeven vergelijken we met ${link(wk.rival)}, de beste rijder van een andere constructeur (${fmt(wk.rivalPoints)} pt).</p>
         <div class="wk-grid">${stat(a)}${stat(b)}</div>
-        ${bench}
+        ${story ? `<p>${story} Door de twee marges te vergelijken, valt een gedeeld teamvoordeel deels weg. Ook pech of verschil in uitval kan de uitkomst beïnvloeden.</p>` : ''}
         <details><summary>Berekening en werkelijke verschillen</summary>
-          ${bench ? '<p>De autoverwachting gebruikt alleen bevestigde finishes met andere races als referentie. Beide puntentotalen in die vergelijking gebruiken de gewone GP-schaal, zonder bonus, sprint, schrapresultaten of vermenigvuldiging. De twee simulaties hierboven volgen wel het WK-systeem van dat jaar.</p>' : ''}
+          ${story ? `<p>Het verschil tussen beide marges is ${delta(pair.share)}% van het seizoensmaximum. We tonen dit alleen bij dezelfde twee rijders en twee gestarte auto’s van hetzelfde team in alle GP’s buiten Indianapolis.</p>` : '<p>De bezettingen of starts zijn onvoldoende vergelijkbaar om beide marges tegen elkaar af te zetten.</p>'}
+          ${bench?.expectedPoints != null ? `<p>Afzonderlijke modelschatting over ${bench.n} vergelijkbare finishes. ${label(ref)} behaalde ${fmt(bench.actualPoints)} GP-punten. Een gemiddelde vervanger komt uit op ${fmt(bench.expectedPoints)}. Beide gebruiken de gewone GP-schaal, zonder bonus, sprint, schrapresultaten of vermenigvuldiging. De twee proeven hierboven volgen wel het WK-systeem van dat jaar.</p>` : ''}
           <p>Met alle deelnemers had ${label(ref)} een verschil van ${delta(a.original - b.original)} pt met ${label(b.ref)} (${fmt(b.original)} pt) en ${delta(a.original - wk.rivalPoints)} pt met ${label(wk.rival)}.</p>
           <p>De twee gesimuleerde verschillen met ${label(wk.rival)} zijn ${delta(a.share)}% en ${delta(b.share)}% van het seizoensmaximum van ${fmt(wk.maximum)} punten.</p>
           <p>We schrappen telkens één rijder uit het hele seizoen en schuiven de anderen door. De volgorde en straffen blijven gelijk. De uitkomst telt niet mee voor de rating. Bij gelijke punten toont =P de gedeelde plaats vóór de tiebreak.</p>
@@ -110,4 +127,3 @@ export function renderWK(data, ref, year, entries) {
         </details>
     </section>`;
 }
-

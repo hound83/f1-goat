@@ -1,5 +1,5 @@
-// Race detail for the v2.1 explorer. All driver navigation is delegated by the shell.
-import {combine, weights} from './ranking.mjs?v=21';
+// Race detail for the v2.2 explorer. All driver navigation is delegated by the shell.
+import {combine, weights} from './ranking.mjs?v=22';
 const h = value => String(value ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
 const ok = Number.isFinite;
@@ -64,7 +64,7 @@ function carView(e,shared,n){
     <div><small>Verwacht</small><strong>~P${position}</strong></div>
     <div class="rp-gap"><b>${verdict}</b><span aria-hidden="true"></span></div>
     <div><small>${rank===e.pos?'Uitslag':'Finishers'}</small><strong>${pos(rank)}</strong></div>
-    <p>${e.carN<3?'Voorzichtige schatting':'Schatting'} voor een gemiddelde coureur in deze auto, vergeleken met de finishers.${rank!==e.pos?' De officiële uitslag bevat ook geklasseerde uitvallers.':''}</p>
+    <p>${e.carN<3?'Voorzichtige schatting':'Schatting'} voor een gemiddelde coureur uit dit seizoen in deze auto, vergeleken met de finishers.${rank!==e.pos?' De officiële uitslag bevat ook geklasseerde uitvallers.':''}</p>
   </div>`;
 }
 function analyse(items,idx,event,w) {
@@ -97,6 +97,7 @@ function analyse(items,idx,event,w) {
     const sharing=new Set(items.filter(x=>x.entry.shared&&x.entry.pos&&/^(Finished|\+\d+ Laps?)$/.test(x.row[14])).map(x=>x.entry.pos)).size;
     if(sharing)reasons.push(sharing===1?`Eén van de ${n} gefinishte auto’s had meerdere coureurs. Deze auto telt één keer als tegenstander.`:`Bij ${sharing} van de ${n} gefinishte auto’s wisselden de coureurs elkaar af. Elk van die auto’s telt één keer als tegenstander.`);
     if(peer?.finish && e.duel!=null){
+      if(e.duelFiltered)reasons.push('Een aantoonbare onderbreking in de kwalificatie maakte de uitgangspositie minder vergelijkbaar. Het rechtstreekse duel telt mee in de statistiek. Voor het racecijfer gebruiken we alleen de vergelijking met het hele veld.');
       const team=items.filter(x=>x.entry.team===e.team&&!x.entry.shared);
       if(team.length===2 && e.year>=1982)reasons.push(`Teamgenoot ${member(other)} eindigde op ${pos(peer.pos)}.`);
       else reasons.push(`Bij dezelfde constructeur eindigde ${member(other)} op ${pos(peer.pos)}.`);
@@ -123,6 +124,7 @@ function analyse(items,idx,event,w) {
     </div>
     <div class="rp-verdict"><div><h3>${heading(e,r,shared)}</h3><p>${reasons.join(' ')}</p></div>
       ${carView(e,shared,n)}</div>
+    ${e.qualNote?`<aside class="rp-note"><b>Kwalificatie</b>${h(e.qualNote)} ${source(e.qualSource)}</aside>`:''}
     ${incidentInfo(event,e)}
   </div>`;
 }
@@ -264,7 +266,7 @@ export function initRace(el){
     get('.rp-b').textContent=b?b.name+' '+pos(point(b,n)):'';
     range.setAttribute('aria-valuetext','Ronde '+n+' · '+a.name+' '+pos(point(a,n))+(b?' · '+b.name+' '+pos(point(b,n)):''));
     get('.rp-probe').innerHTML='<line x1="'+X+'" y1="6" x2="'+X+'" y2="183" stroke="#667487" stroke-dasharray="3 3"/>'+
-      [a,b].map((s,i)=>point(s,n)?'<circle cx="'+X+'" cy="'+y(point(s,n))+'" r="4.3" stroke="white" stroke-width="1.5" fill="'+(i?'#da362c':'#244ccc')+'"/>':'').join('');
+      [a,b].map((s,i)=>point(s,n)?'<circle cx="'+X+'" cy="'+y(point(s,n))+'" r="4.3" stroke="white" stroke-width="1.5" fill="'+(i?'#da362c':'#00685f')+'"/>':'').join('');
   }
   function draw(){
     b=rival && all.find(s=>s.id===+rival.value);
@@ -285,9 +287,9 @@ export function initRace(el){
         if(p>0){d+=(pen?'L':'M')+x(i+1).toFixed(1)+' '+y(p).toFixed(1)+(pen?'':'h0.01');pen=true;}
         else pen=false;
       });
-      return '<path d="'+d+'" stroke="'+(s===a?'#244ccc':s===b?'#da362c':'#c3cad6')+'" stroke-width="'+(chosen.includes(s)?2.4:1)+'" stroke-linecap="round" stroke-linejoin="round" fill="none"'+(s===b?' stroke-dasharray="6 3"':'')+'/>';
+      return '<path d="'+d+'" stroke="'+(s===a?'#00685f':s===b?'#da362c':'#c3cad6')+'" stroke-width="'+(chosen.includes(s)?2.4:1)+'" stroke-linecap="round" stroke-linejoin="round" fill="none"'+(s===b?' stroke-dasharray="6 3"':'')+'/>';
     }).join('');
-    box.innerHTML='<svg aria-hidden="true" width="100%" height="206" viewBox="0 0 '+width+' 206" fill="#627085" font-size="11">'+positions+rounds+tracks+'<g class="rp-probe"></g></svg>';
+    box.innerHTML='<svg aria-hidden="true" width="100%" height="206" viewBox="0 0 '+width+' 206" fill="#627085" font-size="14">'+positions+rounds+tracks+'<g class="rp-probe"></g></svg>';
     paint();
   }
   const go=n=>{range.value=String(n);paint()};

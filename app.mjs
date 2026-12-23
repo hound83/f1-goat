@@ -1,7 +1,9 @@
-import {components,weights,avg,group,combine,lists,strongest} from './ranking.mjs?v=21';
-import {renderWK,standing} from './wk.mjs?v=21';
-import {renderForm} from './form.mjs?v=21';
-import {renderRace,initRace} from './race.mjs?v=211';
+import {seasonContext} from './context.mjs?v=22';
+import {evidenceHTML} from './evidence.mjs?v=22';
+import {components,weights,group,combine,lists,strongest} from './ranking.mjs?v=22';
+import {renderWK,standing} from './wk.mjs?v=22';
+import {renderForm} from './form.mjs?v=22';
+import {renderRace,initRace} from './race.mjs?v=22';
 
 const $=q=>document.querySelector(q), root=$('#content'),search=$('#quick'), matches=$('#matches');
 const fmt=(n,d=0)=>n==null?'—':Number(n).toLocaleString('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -10,7 +12,6 @@ const h=v=>String(v??'').replace(/[<>"'&]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const normalize=v=>String(v).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
 const opt=(v,name,chosen)=>`<option value="${h(v)}"${chosen==v?' selected':''}>${h(name)}</option>`;
 const link=(ref,name)=>`<button class="driver" data-driver="${h(ref)}">${h(name||drivers.get(ref)?.name)}</button>`;
-const delta=n=>n==null?'—':(n>0?'+':'')+fmt(n);
 const period=d=>d.first===d.last?d.first:`${d.first}–${d.last}`;
 const yearOptions=(ys,current)=>ys.map(y=>opt(y,y,current)).join('');
 const key=r=>r.year+'-'+r.round;
@@ -26,6 +27,7 @@ const baseURL='https://github.com/hound83/f1-goat/blob/main/docs/';
 let data,drivers,races,model,entries,driverEntries,allBase,allMod,board,ready=false;
 let modern=false, length=5, incidents=true, tab='goat', rowRef='', season=0, gp='', filter='', page=1, yearFilter=0;
 let kind='drive',includeShort=false,against='',order='score',custom=null,pending=false;
+let lastView=null,selectedGP='',profileReturn='';
 let worker,cache={},lastIndex='',pageSize=25;
 const fullName=d=>drivers.get(d.ref)?.name||d.name;
 const shortName=d=>d.ref==='fangio'?'Fangio':fullName(d).split(' ').slice(1).join(' ')||fullName(d);
@@ -37,11 +39,12 @@ function url(route,opts={}){
   if(length!==5)u.set('n',length);
   if(!incidents)u.set('incident','0');
   if(custom)u.set('w',custom.join(','));
-  if(includeShort)u.set('kort',1);
+  if(includeShort&&route==='goat')u.set('kort',1);
   if(route==='prestaties')u.set('type',kind);
   if(['seizoenen','prestaties'].includes(route)&&yearFilter)u.set('jaar',yearFilter);
   if(['coureur','archief'].includes(route)&&opts.ref)u.set('id',opts.ref);
   if(route==='coureur'&&opts.year)u.set('jaar',opts.year);
+  if(route==='coureur'&&selectedGP&&races.get(selectedGP)?.[0]===opts.year&&opts.ref===rowRef)u.set('gp',selectedGP);
   if(route==='coureur'&&against)u.set('vs',against);
   if(route==='archief'&&opts.gp)u.set('gp',opts.gp);
   return '#'+route+(u.size?'?'+u:'');
@@ -59,18 +62,19 @@ function routeState(){
   rowRef=drivers.has(p.get('id'))?p.get('id'):'';
   against=drivers.has(p.get('vs'))?p.get('vs'):'';
   gp=races.has(p.get('gp'))?p.get('gp'):'2026-21';
-  season=+p.get('jaar')||0;
+  selectedGP=tab==='coureur'&&races.has(p.get('gp'))?p.get('gp'):'';
+  season=+p.get('jaar')||races.get(selectedGP)?.[0]||0;
 
   if(modern&&yearFilter<1982)yearFilter=0;
   if(modern&&((tab==='coureur'&&rowRef&&allMod&&!allMod.byRef.has(rowRef))||(tab==='archief'&&races.get(gp)[0]<1982))){modern=false}
 }
-function go(hash,top=true){
-  if(hash!==location.hash)history.pushState(null,'',hash);
-  filter='';page=1;order='score';routeState();refresh(top);
+function go(hash,top=true,view=null){
+  if(hash!==location.hash)history.pushState(view,'',hash);
+  filter=view?.filter||'';page=view?.page||1;order=view?.order||'score';routeState();refresh(top);
 }
 const currentUrl=()=>url(tab,{ref:rowRef,year:season,gp});
 function replace(top=false){
-  history.replaceState(null,'',currentUrl());refresh(top);
+  history.replaceState(['goat','alle','seizoenen','prestaties'].includes(tab)?{filter,page,order}:null,'',currentUrl());refresh(top);
 }
 function fail(error){
   pending=false;
@@ -90,7 +94,7 @@ async function init(){
   data={...snapshot,incidents:notes};
   drivers=new Map(data.drivers.map(d=>[d.ref,d.ref==='fangio'?{...d,name:'Juan Manuel Fangio'}:d]));
   races=new Map(data.races.map(r=>[rkey(r),r]));
-  worker=new Worker(new URL('./worker.mjs?v=21',import.meta.url),{type:'module'});
+  worker=new Worker(new URL('./worker.mjs?v=22',import.meta.url),{type:'module'});
   worker.onerror=()=>fail(new Error('Het rekenmodel kon niet starten. Gebruik een actuele browser.'));
   worker.onmessage=({data:reply})=>{
     if(reply.error)return fail(new Error(reply.error));
@@ -111,22 +115,20 @@ function refresh(top){
     allBase=lists(data,model,{modern:false,n:5});
     allMod=lists(data,model,{modern:true,n:5});
   }
-  if(tab==='alle')modern=false;
+  $('.searchbox').hidden=['goat','alle','seizoenen','prestaties'].includes(tab);
   if(tab==='coureur'&&rowRef&&modern&&!allMod.byRef.has(rowRef)){modern=false}
   board=length===5&&!custom?(modern?allMod:allBase):lists(data,model,{modern,n:length,custom});
   for(const a of document.querySelectorAll('nav a')){
     const name=a.getAttribute('href').slice(1).split('?')[0];a.href=url(name);
-    if(tab===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    if(tab===name||name==='goat'&&['alle','coureur'].includes(tab))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   }
-  if(['goat','alle','seizoenen','prestaties'].includes(tab))lastIndex=location.hash||'#goat';
+  if(['goat','alle','seizoenen','prestaties'].includes(tab)){
+    profileReturn='';lastIndex=location.hash||'#goat'; lastView={filter,page,order};
+  }
 
   const display=({goat:ranking,alle:ranking,seizoenen:ranking,prestaties:ranking,coureur:profile,archief:archive,methode:method})[tab];
   root.innerHTML=display();
   if(tab==='archief')initRace(root);
-  if(tab==='coureur'){
-    const selected=$('.yearcol[aria-pressed=true]'),wrap=$('.chartwrap');
-    if(wrap&&selected)wrap.scrollLeft=selected.offsetLeft+selected.offsetWidth/2-wrap.clientWidth/2;
-  }
   document.title=($('main h1')?.textContent||$('.rp-head h2')?.textContent||'Ranglijst')+' · F1 GOAT';
   if(top)window.scrollTo(0,0);
 }
@@ -147,11 +149,11 @@ const driverModes={score:'Hoogste rating',name:'Achternaam A–Z',wins:'Meeste z
 
 function tabs(){
   const blocked=tab==='coureur'&&!allMod.byRef.has(rowRef);
-  return `<div class="switch" aria-label="Tijdperk"><button data-era="a" aria-pressed="${!modern}">Alle tijden</button><button data-era="m" ${blocked?'disabled title="Geen seizoenen vanaf 1982"':''} aria-pressed="${modern}">Modern <span>vanaf 1982</span></button></div>`;
+  return `<div class="switch" role="group" aria-label="Tijdperk"><button data-era="a" aria-pressed="${!modern}">Alle tijden</button><button data-era="m" ${blocked?'disabled title="Geen seizoenen vanaf 1982"':''} aria-pressed="${modern}">Modern <span>v.a. 1982</span></button></div>`;
 }
 function gear(){
   const w=activeWeights(),changed=custom||!incidents;
-  return `<details class="settings"><summary>${changed?'Aangepast':'Instellingen'}</summary><div class="prefs">
+  return `<details class="settings"><summary aria-label="Instellingen voor weging en uitval">${changed?'Weging':'Meer'}</summary><div class="prefs">
   <h3>Weging</h3><p>Beide tijdperken gebruiken dezelfde verhouding. De velden mogen samen meer of minder dan 100 zijn.</p>
   <div class="weights">${names.slice(0,2).map((label,i)=>`<label>${label}<input type="number" min="0" max="100" step="1" value="${w[i]}" data-weight="${i}"></label>`).join('')}</div>
   <label class="check"><input type="checkbox" id="inc" ${incidents?'checked':''}> Eigen uitval en spins meewegen</label>
@@ -159,14 +161,13 @@ function gear(){
   <p id="invalid" role="alert"></p></div></details>`;
 }
 const nSelect=()=>`<select aria-label="Beoordelingsperiode" id="window">${[5,10,15,0].map(n=>opt(n,n?'Beste '+n+' seizoenen':'Hele carrière',length)).join('')}</select>`;
-const back=()=>`<a href="${h(lastIndex||url('goat'))}" class="back">← Terug naar de lijst</a>`;
+const back=()=>tab==='archief'&&profileReturn?
+  `<a href="${h(profileReturn)}" class="back">← Terug naar het profiel</a>`:`<a href="${h(lastIndex||url('goat'))}" class="back">← Terug naar de lijst</a>`;
 const horizon=()=>length?'beste '+length+' seizoenen':'hele loopbaan';
 const plural=(v,one,many)=>fmt(v)+' '+(v===1?one:many);
 const victories=n=>plural(n,'zege','zeges');
 const scoreTag=v=>`<span class="grade">${grade(v)}</span>`;
 const shortFlag=d=>d.short?'Korte carrière':d.indyOnly?'Alleen Indy':d.neutral?'Startwaarde':d.ok?'GOAT':d.wins<5?victories(d.wins):d.usable.length+' bruikbare jaren';
-const yearTitle=s=>s?String(s.year):'—';
-const pct=n=>fmt(n*100,0)+'%';
 const doc=(path,caption)=>`<a href="${baseURL+path}">${caption} ↗</a>`;
 const countBy=(xs,p)=>xs.filter(p).length;
 function parts(d){
@@ -192,78 +193,68 @@ function verdict(a,b){
   if(r<0)return `${chase} scoort hoger in de races. De kwalificaties geven ${lead} de doorslag.`;
   return `${lead} scoort hoger dan ${chase} in zowel de races als de kwalificaties. Het grootste deel van de voorsprong komt uit de ${r>=q?'races':'kwalificaties'}.`;
 }
-function duelLink(a,b){
-  return `<button class="duellink" data-driver="${h(a.ref)}" data-versus="${h(b.ref)}">Vergelijk beiden <span>→</span></button>`;
-}
-function podium(){
-  const [a,b]=board.goat;
-  if(!b)return '';
-  return `<div class="leaders"><div class="podium">
-    <svg class="track" viewBox="0 0 560 200" fill="none" aria-hidden="true">${Array.from({length:10},(_,i)=>`<path d="M-25 ${175+i*6} C100 ${50+i*7} 210 ${290+i*4} 365 ${86+i*6} S564 ${95+i*7} 600 ${40+i*6}" stroke="currentColor" stroke-width="${i===3?5:1.6}"/>`).join('')}</svg>
-    ${board.goat.slice(0,3).map((d,i)=>`<button class="place" data-driver="${h(d.ref)}">
-      <span class="finishNo">0${i+1}</span><span class="who"><b>${h(fullName(d))}</b><small>Beste seizoen ${d.usable[0].year}</small></span><strong>${grade(d.value)}</strong></button>`).join('')}
-    </div><div class="why"><div><h2>Wat geeft de doorslag?</h2><p>${verdict(a,b)}</p></div>${duelLink(a,b)}</div></div>`;
-}
+const shortView=()=>tab==='goat'&&includeShort;
 function controls(){
-  const goat=tab==='goat',all=tab==='alle';
-  const filters=goat?'' :all?
-    `<select id="sort" aria-label="Volgorde">${Object.entries(driverModes).map(([v,n])=>opt(v,n,order)).join('')}</select>`:
+  const all=tab==='alle',goat=tab==='goat';
+  const selector=all?`<select id="sort" aria-label="Volgorde">${Object.entries(driverModes).map(([v,n])=>opt(v,n,order)).join('')}</select>`:goat?'':
     `<select aria-label="Kalenderjaar" id="yr"><option value="0">Alle jaren</option>${yearOptions(calendar.filter(y=>!modern||y>=1982),yearFilter)}</select>`;
-  return `<div class="tools">${filters}
-  ${tab==='prestaties'?`<select aria-label="Categorie" id="kind">${Object.entries(kinds).map(([k,n])=>opt(k,n,kind)).join('')}</select>`:''}
-  ${goat?`<h2>${board.goat.length} coureurs</h2>`:''}
-  <input id="filter" type="search" value="${h(filter)}" placeholder="${tab==='prestaties'?'Coureur of GP…':'Filter op naam…'}" aria-label="Filter deze lijst">
-  ${goat&&[0,5].includes(length)?`<label class="check"><input type="checkbox" id="short" ${includeShort?'checked':''}> Korte carrières</label>`:''}
-  ${all||goat?'':gear()}</div>`;
+  const pick=all||goat?`<div class="scope" role="group" aria-label="Lijst">
+    <button data-list="goat" aria-pressed="${goat&&!includeShort}">GOAT</button>
+    <button data-list="alle" aria-pressed="${all}">Alle coureurs</button>
+    <button data-list="kort" id="short" aria-pressed="${shortView()}">Korte carrières</button>
+  </div>`:'';
+  return `<div class="tools">${pick}<div class="lookup">
+  <input id="filter" type="search" value="${h(filter)}" placeholder="${tab==='prestaties'?'Coureur of GP…':'Zoek een coureur…'}" aria-label="Filter deze lijst" aria-controls="list">
+  ${selector}
+  ${tab==='prestaties'?`<select aria-label="Categorie" id="kind">${Object.entries(kinds).map(([k,n])=>opt(k,n,kind)).join('')}</select>`:''}</div></div>`;
 }
 function ranking(){
-  const goat=tab==='goat',all=tab==='alle';
-  const title={goat:'GOAT-lijst',alle:'Alle coureurs',prestaties:'GP-scores',seizoenen:'Beste seizoenen'}[tab];
-  const intro=goat?`${modern?'Alleen seizoenen vanaf 1982.':'Alle seizoenen vanaf 1950.'} Eén weging voor beide tijdperken.`:
-    all?'Zoek in alle 867 loopbanen, ook als een coureur de GOAT-lijst niet haalt.':
-    tab==='seizoenen'?'Kies een seizoen om te zien wat de coureur uit zijn auto haalde.':'Kies een prestatie om de verwachting, de uitslag en het raceverloop te bekijken.';
-  return `<div class="intro"><div><div class="tag">${all?'Rijdersarchief':'Formule 1'} &nbsp; / &nbsp; ${all||!modern?1950:1982}–2026</div><h1>${title}</h1><p>${intro}</p></div>
-  ${all?'<a class="btn" href="#methode">Hoe werkt de rating?</a>':`<div class="boardopts">${tabs()}${goat?nSelect()+gear():''}</div>`}</div>
-    ${goat?podium():''}
-    ${all?`<p class="notice">Hier zie je de hele loopbaan met de standaardweging. De GOAT-plaats geldt voor de beste vijf jaren. Voor ${allBase.all.filter(d=>d.neutral).length} coureurs is 5,00 de startwaarde wegens ontbrekende metingen.</p>`:''}
-    <section class="surface listing">${controls()}<div id="list">${table()}</div></section>
-    ${goat?`<p class="footnote">Minimaal vijf GP-zeges en ${length||5} bruikbare jaren binnen het tijdperk. <a href="${url('alle')}">Alle coureurs</a> &nbsp; · &nbsp; <a href="#methode">Hoe werkt het?</a></p>
-    <aside class="storylink"><div><h2>Waarom stond Fangio zo laag?</h2><p>In Argentinië 1955 telde de vorige versie maar twee van de zeven gefinishte auto’s mee. Lees wat gedeelde auto’s en korte kalenders met de uitslag deden.</p></div><a href="#methode">Bekijk het onderzoek →</a></aside>`:''}`;
+  const goat=tab==='goat',all=tab==='alle',short=shortView();
+  const title=short?'Korte carrières':{goat:'GOAT-lijst',alle:'Alle coureurs',prestaties:'GP-scores',seizoenen:'Beste seizoenen'}[tab];
+  const intro=short?'Minimaal vijf zeges en drie of vier bruikbare jaren. De beste drie tellen mee.':
+    goat?`Minstens vijf zeges en ${length||5} bruikbare seizoenen.`:
+    all?'Alle loopbanen, ook buiten de GOAT-lijst.':
+    tab==='seizoenen'?'Kies een jaar om de seizoensscore te bekijken.':'Selecteer een prestatie voor de uitslag en het raceverloop.';
+  const foot=all?`<p class="footnote">Bij ${board.all.filter(d=>d.neutral).length} coureurs zonder meting tonen we de startwaarde 5,00.</p>`:
+    goat?`<p class="footnote">${short?'Deze resultaten staan los van de GOAT-lijst.':length?'Klik op een naam om te zien welke jaren meetellen.':'Alle gemeten jaren tellen mee.'} <a href="#methode">Hoe werkt de rating?</a></p>`:'';
+  return `<div class="intro"><div><div class="tag">Formule 1 &nbsp; / &nbsp; ${modern?1982:1950}–2026</div><h1>${title}</h1><p>${intro}</p></div>
+    <div class="boardopts">${tabs()}${goat&&!short?nSelect():''}${gear()}</div></div>
+    <section class="surface listing">${controls()}<div id="list">${table()}</div></section>${foot}`;
 }
 function table(){
-  const goat=tab==='goat',all=tab==='alle',years=tab==='seizoenen';
-  let rows=goat?board.goat:all?[...allBase.all]:strongest(model,modern,years?'seasons':kind,yearFilter,custom);
+  const goat=tab==='goat',all=tab==='alle',years=tab==='seizoenen',short=shortView();
+  let rows=short?board.short:goat?board.goat:all?[...board.all]:strongest(model,modern,years?'seasons':kind,yearFilter,custom);
   if(all&&order!=='score')rows.sort((a,b)=>order==='name'?a.name.split(' ').pop().localeCompare(b.name.split(' ').pop(),'nl'):b[order]-a[order]);
   const query=normalize(filter);
-  const hit=d=>normalize(fullName(d)+' '+d.ref+(d.round?' '+races.get(key(d))[2]+' '+raceLabel(races.get(key(d)))+' '+d.year:'')).includes(query);
-  if(query)rows=rows.filter(hit);
+  if(query)rows=rows.filter(d=>normalize(fullName(d)+' '+d.ref+(d.round?' '+races.get(key(d))[2]+' '+raceLabel(races.get(key(d)))+' '+d.year:'')).includes(query));
   const pages=Math.ceil(rows.length/pageSize);page=Math.max(1,Math.min(pages,page));
-  const start=(page-1)*pageSize,visible=rows.slice(goat&&!query&&!start?3:start,start+pageSize);
-  const cols=goat?['#','Coureur','Beste seizoen','Cijfer']:all?
-    ['#','Coureur',order==='starts'?'Starts':order==='wins'?'Zeges':'GOAT','Loopbaan']:years?['#','Coureur','Seizoen','Cijfer']:['#','Coureur','Grand Prix','Cijfer'];
+  const start=(page-1)*pageSize,visible=rows.slice(start,start+pageSize);
+  if(!visible.length)return `<div class="empty" role="status">Geen treffers in deze selectie.
+    ${all&&!modern?'':`<button class="driver" data-action="wider">Doorzoek alle coureurs →</button>`}</div>`;
   function row(d){
-    const who=h(fullName(d)),ref=h(d.ref),gpInfo=d.round?races.get(key(d)):null;
-    const att=gpInfo?`data-race="${key(d)}" data-ref="${ref}"`:`data-driver="${ref}"${years?` data-yr="${d.year}"`:''}`;
-    const label=gpInfo?`${raceLabel(gpInfo)} · ${d.year}`:years?`${d.year}`:period(d);
-    const middle=goat?yearTitle(d.usable[0]):all?(order==='wins'||order==='starts'?d[order]:d.goat?'P'+d.goat:`<small>${shortFlag(d)}</small>`):h(label);
-    const note=all?label+(d.neutral?' · Startwaarde':d.indyOnly?' · Indy 500':''):years?victories(d.wins):gpInfo?(kind==='quali'?'Kwalificatie':'Finish op P'+d.pos):'';
-    return `<tr ${att} class="${d.neutral?'neutral':''}"><td>${gpInfo?fmt(d.rank):d.pos}</td><td><button class="driver" ${att}>${who}</button>${note?`<small>${h(note)}</small>`:''}${gpInfo?`<span class="submob">${h(label)}</span>`:''}</td><td>${middle}</td><td>${scoreTag(d.value)}</td></tr>`;
+    const who=h(fullName(d)),ref=h(d.ref),race=d.round?races.get(key(d)):null;
+    const att=race?`data-race="${key(d)}" data-ref="${ref}"`:`data-driver="${ref}"${years?` data-yr="${d.year}"`:''}`;
+    const note=all?period(d)+' · '+(order==='wins'?victories(d.wins):order==='starts'?d.starts+' starts':shortFlag(d)):
+      race?raceLabel(race)+' '+d.year:years?d.year+' · '+victories(d.wins):short?period(d):'';
+    const rank=race?fmt(d.rank):d.pos;
+    return `<tr ${att} class="${d.neutral?'neutral':''}"><td>${rank}</td>
+      <td><button class="driver" ${att}>${who}${note?`<small>${h(note)}</small>`:''}</button></td>
+      <td>${scoreTag(d.value)}</td></tr>`;
   }
-  let short='';
-  if(goat&&includeShort&&[5,0].includes(length)){
-    const eligible=board.short.filter(hit);
-    short=`<section class="short"><h3>Korte carrières · buiten de ranglijst</h3><p>Minimaal vijf zeges en drie of vier bruikbare jaren. Hier zie je hun beste drie zonder extra aftrek.</p><div>${eligible.map(d=>`<button data-driver="${h(d.ref)}">${h(fullName(d))} <b>${grade(d.value)}</b></button>`).join('')||(modern?'Geen treffers. Bekijk Alle tijden voor Ascari en Rindt.':'Geen resultaten voor deze selectie.')}</div></section>`;
-  }
-  return short+(visible.length?`<table class="ranking ${tab}" aria-label="Ranglijst"><thead><tr>${cols.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${visible.map(row).join('')}</tbody></table>`:
-    `<div class="empty">Geen treffers in deze selectie. ${goat?`<button class="driver" data-action="wider">Doorzoek alle coureurs →</button>`:''}</div>`)+
-    (pages>1?`<div class="pager"><span aria-live="polite">${fmt(start+1)}–${fmt(start+visible.length+(goat&&!query&&!start?3:0))} van ${fmt(rows.length)}</span><button class="btn" data-step="-1" ${page<=1?'disabled':''}>← Vorige</button><button class="btn" data-step="1" ${page>=pages?'disabled':''}>Volgende →</button></div>`:'');
+  const [a,b]=visible;
+  const lead=goat&&!short&&b&&!query&&!start?`<details class="duelline"><summary>Waarom staat ${h(shortName(a))} bovenaan?</summary><p>${verdict(a,b)}</p>
+    <button class="duellink" data-driver="${h(a.ref)}" data-versus="${h(b.ref)}">Vergelijk de top twee →</button></details>`:'';
+  return lead+`<table class="ranking ${tab}" aria-label="Ranglijst"><thead><tr><th scope="col">#</th>
+    <th scope="col">Coureur <span class="matches" aria-live="polite">(${fmt(rows.length)})</span></th><th scope="col">${all?'Loopbaan':'Cijfer'}</th></tr></thead>
+    <tbody>${visible.map(row).join('')}</tbody></table>`+
+    (pages>1?`<div class="pager"><span aria-live="polite">${fmt(start+1)}–${fmt(start+visible.length)} van ${fmt(rows.length)}</span><button class="btn" data-step="-1" ${page<=1?'disabled':''}>← Vorige</button><button class="btn" data-step="1" ${page>=pages?'disabled':''}>Volgende →</button></div>`:'');
 }
 
 function eligibility(d){
   if(d.indyOnly)return 'De Indianapolis 500 heeft een eigen referentiegroep en telt buiten de GOAT-selectie.';
   if(d.neutral)return 'Voor deze coureur ontbreken bruikbare individuele metingen. De 5,00 is uitsluitend een startwaarde.';
-  if(d.goat)return `P${d.goat} van de ${board.goat.length} in ${modernLabel(modern)} · ${horizon()}`;
-  if(d.short)return `Met ${d.usable.length} bruikbare jaren blijft ${h(shortName(d))} buiten de GOAT-lijst. De beste drie leveren samen een ${grade(board.short.find(x=>x.ref===d.ref)?.value)} op, zonder extra aftrek.`;
+  if(d.goat)return `${d.goat}e van ${board.goat.length} · ${modernLabel(modern)} · ${horizon()}`;
+  if(d.short)return `Met ${d.usable.length} bruikbare jaren valt ${h(shortName(d))} onder de korte carrières.`;
   return `Buiten de GOAT-lijst. ${d.wins<5?`Met ${victories(d.wins)} haalt deze coureur de grens van vijf niet.`:''} ${d.usable.length<d.need?`Er zijn ${d.usable.length} van de ${d.need} vereiste seizoenen bruikbaar.`:''}`;
 }
 function contrast(a,b){
@@ -288,19 +279,40 @@ function compare(d){
   const b=board.byRef.get(against);
   const options=board.all.filter(x=>x.ref!==d.ref).sort((a,b)=>a.name.localeCompare(b.name,'nl'));
   const other=d.goat?board.goat[d.goat===1?1:d.goat-2]:null;
-  const reason=other?`<p class="reason">${d.goat===1?verdict(d,other):verdict(other,d)}</p>`:'';
-  return `<section class="surface pad compare"><div class="flex split"><h2>${b?'Onderling vergeleken':d.goat?'Wat bepaalt deze plek?':'Vergelijk coureurs'}</h2><select aria-label="Kies een tweede coureur" id="vs"><option value="">${b?'Vergelijking sluiten':'Vergelijk met…'}</option>${options.map(x=>opt(x.ref,fullName(x),against)).join('')}</select></div>${b&&b!==d?contrast(d,b):reason+(other?`<button class="duellink" data-compare="${h(other.ref)}">Vergelijk met ${h(fullName(other))} →</button>`:'')}</section>`;
+  return `<details class="compare surface" ${b&&b!==d?'open':''}>
+    <summary>${b&&b!==d?'Vergelijking met '+h(fullName(b)):'Vergelijk met een andere coureur'}</summary>
+    <div class="comparebody"><div class="flex split">
+      ${!b&&other?`<button class="duellink" data-compare="${h(other.ref)}">Vergelijk met ${h(fullName(other))} →</button>`:''}
+      <select aria-label="Kies een tweede coureur" id="vs"><option value="">${b?'Vergelijking sluiten':'Kies een coureur…'}</option>${options.map(x=>opt(x.ref,fullName(x),against)).join('')}</select>
+    </div>${b&&b!==d?contrast(d,b):''}</div></details>`;
 }
-function chart(d,yr){
-  const bars=d.all.map(s=>{
-    const chosen=d.ok&&d.selected.includes(s),current=s.year===yr.year,champ=standing(d.ref,s.year)?.champion&&!s.indy;
-    const label=s.year+' · '+(s.neutral?'geen meting':grade(s.value))+(chosen?' · telt mee':'')+(champ?' · wereldkampioen':'');
-    return `<button type="button" class="yearcol ${chosen?'picked':''}" title="${h(label)}" aria-label="${h(label)}" data-year="${s.year}" aria-pressed="${current}">
-      <span class="colbar"><span style="height:${s.neutral?0:Math.max(1,s.value/100)}%">${champ?'<i>★</i>':''}</span></span><b>${d.all.length>10?'’'+String(s.year).slice(2):s.year}</b></button>`;
+// The main number on the profile must agree with the list the visitor opened.
+function selection(d){
+  const short=d.short&&length!==0;
+  const whole=!short&&(!d.ok||!length);
+  const rows=whole?d.all.filter(y=>y.value!=null&&!y.neutral):short?d.usable.slice(0,3):d.selected;
+  const score=whole?d.career:short?board.short.find(v=>v.ref===d.ref)?.value:d.peak;
+  return {whole,short,rows,score,label:d.neutral?'Startwaarde':whole?'Loopbaancijfer':short?'Beste drie':'GOAT-cijfer'};
+}
+function yearReason(d,s,pick){
+  if(s.neutral||s.value==null)return 'Geen meting met deze weging';
+  if(pick.rows.includes(s))return 'Telt mee';
+  if(!s.valid){
+    const checks=[[s.starts,Math.ceil(s.calendar*2/3),'starts'],[s.nRace,3,'finishes'],[s.nQuali,3,'kwalificatieduels']];
+    return checks.filter(([n,min])=>n<min).map(([n,min,t])=>n+' van minimaal '+min+' '+t).join(' · ')||'Buiten de selectie';
+  }
+  return `${d.usable.indexOf(s)+1}e op basis van score, alleen de beste ${pick.rows.length} tellen`;
+}
+function chart(d,yr,pick){
+  const chips=pick.rows.slice().sort((a,b)=>a.year-b.year).map(s=>
+    `<button type="button" class="yearcol picked" data-year="${s.year}" aria-pressed="${s===yr}">${s.year}</button>`).join('');
+  const list=d.all.slice().reverse().map(s=>{
+    const counted=pick.rows.includes(s), reason=yearReason(d,s,pick), champ=!s.indy&&standing(d.ref,s.year)?.champion;
+    return `<button class="seasonrow ${counted?'picked':''}" data-year="${s.year}" aria-pressed="${s===yr}">
+    <b>${s.year}</b><span>${champ?'Wereldkampioen · ':''}${h(reason)}</span><strong>${s.neutral?'—':grade(s.value)}</strong></button>`;
   }).join('');
-  return `<div class="flex split"><h2>Seizoenen</h2><div class="legend">${d.ok?'<span>Geselecteerd</span>':''}<span>★ Wereldtitel</span></div></div>
-    <div class="chartwrap"><div class="chart" style="--years:${d.all.length}">${bars}</div></div>
-    <p class="hint">Kies een jaar voor het verhaal achter het cijfer.</p>`;
+  return `${chips?`<h2>Deze jaren tellen mee</h2><div class="yearpicks" role="group" aria-label="Meetellende jaren">${chips}</div>`:''}
+    <details class="allseasons"><summary>Alle seizoenen bekijken</summary>${list}</details>`;
 }
 function seasonStory(yr,events,d){
   const rows=events.filter(e=>e.finish),sample=rows.filter(e=>e.carN>0&&e.fieldSize>=2);
@@ -312,7 +324,12 @@ function seasonStory(yr,events,d){
   const sentences=[];
   if(yr.neutral)return 'Voor dit jaar ontbreekt een individuele meting.';
   const soloWins=sample.filter(e=>e.pos===1).length;
-  if(yr.starts&&yr.wins>0)sentences.push(yr.starts===1?`${surname} won bij de enige start.`:`${surname} won ${yr.wins} van de ${yr.starts} races.`);
+  if(yr.starts&&yr.wins>0){
+    const peers=events.filter(e=>e.start&&!e.shared).map(e=>entries.get(key(e)).filter(o=>o.ref!==e.ref&&o.entrant===e.entrant&&o.start&&!o.shared));
+    const onePeer=peers.length===yr.starts&&peers.every(p=>p.length===1&&p[0].ref===peers[0][0].ref);
+    const extra=onePeer&&yr.starts>=4?` Teamgenoot ${h(drivers.get(peers[0][0].ref)?.name)} won er ${peers.filter(([r])=>r.pos===1).length}.`:'';
+    sentences.push(yr.starts===1?`${surname} won bij de enige start.`:`${surname} won ${yr.wins} van de ${yr.starts} races.${extra}`);
+  }
   if(sample.length>=3){
     if(soloWins>=2){
       const ex=sample.reduce((s,e)=>s+e.win,0);
@@ -344,39 +361,56 @@ function racesOf(yr,events){
   return `${highlight?`<button class="standout" data-race="${key(highlight)}" data-ref="${h(yr.ref)}"><span><small>Sterkste race van het jaar</small><b>${h(raceLabel(races.get(key(highlight))))} ${yr.year} · P${highlight.pos}</b>${explain}</span><strong>Bekijk de race →</strong></button>`:''}
     <details class="fold"><summary>Alle Grands Prix van ${yr.year}</summary><p>Het weekendcijfer kan bij uitval uitsluitend op de kwalificatie berusten. Kies een GP voor de uitleg.</p>${details}</details>`;
 }
+function qualifyingContext(event){
+  const source=/^https:\/\//.test(event.qualSource)?` <a href="${h(event.qualSource)}" target="_blank" rel="noopener noreferrer">Bron ↗</a>`:'';
+  return `<aside class="qa-note"><button class="driver" data-race="${key(event)}" data-ref="${h(event.ref)}">${h(raceLabel(races.get(key(event))))} &nbsp;·&nbsp; Bekijk de GP →</button>
+    ${h(event.qualNote||'')}${source}</aside>`;
+}
 function profile(){
   const d=board.byRef.get(rowRef)||board.goat[0]||board.all[0];
   rowRef=d.ref;
+  const pick=selection(d);
   const yr=d.all.find(e=>e.year===season)||d.usable[0]||d.all.at(-1);
   season=yr.year;
   const events=driverEntries.get(d.ref),seasonEvents=events.filter(e=>e.year===season&&e.indy===yr.indy);
   const wk=standing(d.ref,season), champ=wk?.champion&&!yr.indy;
   const teams=[...new Set(seasonEvents.map(e=>e.team))].join(' · ');
-  const checks=[[yr.starts,Math.ceil(yr.calendar*2/3),'starts'],[yr.nRace,3,'finishes'],[yr.nQuali,3,'kwalificatieduels']];
-  const warning=d.usable.includes(yr)?'':d.indyOnly?'Alleen Indianapolis.':`Buiten de seizoensselectie. ${checks.filter(([n,min])=>n<min).map(([n,min,t])=>n+' van minimaal '+min+' '+t).join(' · ')||'Geen meting met deze weging.'}`;
-  const facts=`<details class="fold"><summary>Hoe is ${season} beoordeeld?</summary>
+  const reason=yearReason(d,yr,pick);
+  const story=seasonStory(yr,seasonEvents,d);
+  const highlight=seasonEvents.find(e=>key(e)===selectedGP);
+  const notes=seasonEvents.filter(e=>e.qualNote&&e!==highlight).map(qualifyingContext).join('');
+  const first=story.match(/^.*?\.(?: Teamgenoot .*?\.)?(?=\s|$)/)?.[0]||story,more=story.slice(first.length).trim();
+  const facts=`<details class="fold"><summary>Waarom dit cijfer?</summary>
+    ${more?`<p>${more}</p>`:''}${notes}
     <div class="metres">${components.slice(0,2).map((k,i)=>`<div><span>${names[i]}</span><b>${grade(yr[k])}</b><div><i style="width:${(yr[k]||0)/100}%"></i></div></div>`).join('')}</div>
-    <p>${activeWeights()[0]} delen race en ${activeWeights()[1]} delen kwalificatie. Beschikbaar zijn ${yr.nRace} individuele finishes en ${yr.nQuali} gemeten kwalificatieduels. Een ontbrekend onderdeel telt niet mee.</p>
-    ${yr.pace!=null||yr.control!=null?`<p>Ter informatie · racetempo ${grade(yr.pace)} en positiebehoud ${grade(yr.control)}. Deze aanvullende cijfers veranderen de ranglijst niet.</p>`:''}
+    <p>Race en kwalificatie wegen mee in de verhouding ${activeWeights()[0]} op ${activeWeights()[1]}. Hiervoor zijn ${plural(yr.nRace,'individuele finish','individuele finishes')} en ${plural(yr.nQuali,'kwalificatieduel','kwalificatieduels')} beschikbaar. Een ontbrekend onderdeel telt niet mee.</p>
+    ${yr.pace!=null||yr.control!=null?`<p>Voor extra context zie je ook het racetempo (${grade(yr.pace)}) en het positiebehoud (${grade(yr.control)}). Deze cijfers veranderen de ranglijst niet.</p>`:''}
     <p>De seizoensscore komt uit de onderliggende prestaties. De gemiddelde afgeronde GP-cijfers kunnen daarvan afwijken.</p><a href="#methode">Lees de methode →</a></details>`;
-  const details=`<details class="fold"><summary>Loopbaan en meetellende jaren</summary>
+  const details=`<details class="fold"><summary>De hele loopbaan</summary>
     <p>${d.starts} starts · ${victories(d.wins)} · ${d.usable.length} bruikbare jaren · ${d.neutral?'startwaarde':'loopbaancijfer'} ${grade(d.career)}.</p>
-    ${d.goat&&length?`<p>De ${length} beste jaren in volgorde van score zijn ${d.selected.map(s=>s.year).join(', ')}.</p>
-    ${d.alternative!=null?`<p>Als het beste jaar wordt vervangen door het eerstvolgende bruikbare jaar, wordt de score ${grade(d.alternative)}.</p>`:''}
-    ${d.withinSeven!=null?`<p>Met de beste vijf binnen zeven opeenvolgende actieve jaren is het cijfer ${grade(d.withinSeven)}.</p>`:''}`:''}
-    ${d.previous!=null?`<p>De oude versie 0.4 kwam op ${grade(d.previous)} met andere toelatingseisen en gewichten.</p>`:''}</details>`;
+    ${d.goat&&length?`<p>De ${length} beste jaren in volgorde van score zijn ${d.selected.map(s=>s.year).join(', ')}.</p>`:''}
+    ${d.ref==='fangio'?`<p>${doc('fangio.md','Fangio’s races onderzocht in versie 2.1')}</p>`:''}</details>`;
   const wkhtml=renderWK(data,d.ref,season,model.entries);
-  return `${back()}<div class="intro"><div><div class="tag">Coureursprofiel &nbsp; / &nbsp; ${period(d)}</div><h1>${h(fullName(d))}</h1></div><div class="boardopts">${tabs()}${gear()}</div></div>
-    <section class="profileTop"><div><small>${d.goat?'GOAT-cijfer':d.neutral?'Startwaarde':'Loopbaancijfer'}</small><strong>${grade(d.goat?d.peak:d.career)}</strong></div><p>${eligibility(d)}</p>${nSelect()}</section>
+  return `${back()}<section class="driverhead">
+    <div><p class="tag">${period(d)} &nbsp; / &nbsp; ${h(pick.label)}</p><h1>${h(fullName(d))}</h1></div>
+    <strong>${grade(pick.score)}</strong>
+    <p class="eligible">${eligibility(d)}</p>
+    <div class="boardopts">${tabs()}${nSelect()}${gear()}</div></section>
     ${compare(d)}
-    <section class="surface pad yearpanel">${chart(d,yr)}
-      <div class="yearhead"><div><div class="tag">${champ?'★ Wereldkampioen':wk?.pos>0?'WK · P'+wk.pos:'Seizoen'}</div><h2>${season} · ${h(teams)}</h2></div><strong>${yr.neutral?'—':grade(yr.value)}</strong></div>
-      <p class="story">${seasonStory(yr,seasonEvents,d)}</p>
-      ${warning?`<p class="warn">${warning}</p>`:''}
-      ${d.ref==='fangio'?`<p class="archive-note">Korte kalenders en gedeelde auto’s maakten deze jaren lastig vergelijkbaar. ${doc('fangio.md','Fangio’s races onderzocht')}</p>`:''}
-      ${racesOf(yr,seasonEvents)}${facts}
+    <section class="surface pad yearpanel">${chart(d,yr,pick)}
+      <div class="spotlight" tabindex="-1">
+        <div class="yearhead"><div><div class="tag">${champ?'Wereldkampioen':wk?.pos>0?'WK · P'+wk.pos:'Seizoen'}${yr===d.usable[0]?' &nbsp; / &nbsp; Beste seizoen':''}</div>
+          <h2>${season} · ${h(teams)}</h2></div><strong>${yr.neutral?'—':grade(yr.value)}</strong></div>
+        <p class="story">${first||'Geen individuele race om te vergelijken.'}</p>
+        ${!pick.rows.includes(yr)?`<p class="warn">Dit jaar telt niet mee. ${h(reason)}.</p>`:''}
+        ${highlight?qualifyingContext(highlight):''}${facts}
+      </div>
+      ${seasonContext(model,d.ref,season)}
       ${wkhtml?`<details class="fold"><summary>Kampioenschap ${season} en de rol van de teamgenoot</summary>${wkhtml}</details>`:''}
-      <details class="fold"><summary>Vorm en autokracht</summary>${renderForm(data,events,d.ref,season,modern)}</details>${details}
+      <details class="fold"><summary>Vorm en autokracht</summary>${renderForm(data,events,d.ref,season,modern)}</details>
+      ${racesOf(yr,seasonEvents)}
+      ${details}
+      ${evidenceHTML(model,d.ref,modern,length,custom)}
     </section>`;
 }
 function archive(){
@@ -389,30 +423,27 @@ function archive(){
 }
 
 function method(){
-  return `${back()}<div class="intro"><div><div class="tag">Methode &nbsp; / &nbsp; 2.1</div><h1>Wat vertelt het cijfer?</h1></div></div>
+  return `${back()}<div class="intro"><div><div class="tag">Methode &nbsp; / &nbsp; 2.2</div><h1>Wat vertelt het cijfer?</h1></div></div>
   <article class="surface pad article">
-    <h2>Eén beoordeling, twee tijdperken</h2>
-    <p>De race telt standaard voor 65% en de kwalificatie voor 35%. Modern laat de seizoenen vóór 1982 weg. Als alle jaren van een coureur binnen beide selecties vallen, blijven zijn cijfer en zijn beste jaren gelijk. Zijn plaats kan veranderen als er andere coureurs meedoen.</p>
-    <p>Per race schatten we hoe een gemiddelde coureur zou finishen in dezelfde auto. We gebruiken daarvoor andere weekenden van het team, de tegenstand en de sterkte van de teamgenoten. Positiebehoud en snelle reeksen zijn aanvullende informatie. Er zijn daarvoor te weinig betrouwbare gegevens over de hele geschiedenis.</p>
-    <h2>Waarom stond Fangio zo laag?</h2>
-    <p>In Argentinië 1955 deelde niemand de winnende auto met Fangio. Vijf van de andere zes gefinishte auto’s hadden wel meerdere rijders. Versie 2.0 liet die vijf weg. Nu telt elke auto één keer mee als tegenstander. De rijders van een gedeelde auto krijgen geen individueel finishcijfer als hun bijdrage niet te scheiden is.</p>
-    <p>Daarnaast keek de oude vergelijking alleen naar seizoenen met minstens drie racemetingen. In de jaren rond 1954 viel daardoor bijna de helft van de individuele finishes buiten de norm. Nu tellen ze allemaal mee voor het gemiddelde van de tijdgenoten. Om korte kalenders minder zwaar te laten doorwerken combineren we de spreiding binnen een tijdperk met die over de hele geschiedenis.</p>
-    <p>Met de standaardinstellingen stijgt ${link('fangio','Fangio')} van P11 naar P5. Zijn positie blijft gevoelig voor de gekozen schaal. P5 en P6 liggen heel dicht bij elkaar.</p>
-    <div class="doclinks">${doc('fangio.md','Fangio per seizoen')}${doc('validatie.md','Oude en nieuwe uitkomsten')}</div>
-    <h2>Kost een dominante auto punten?</h2>
-    <p>Een winnaar krijgt meer waardering als de auto doorgaans minder kans op winst heeft. In versie 2.0 scoorde bij alle 321 vergelijkbare dubbelzeges de winnaar al hoger dan de teamgenoot. Toch kon de verwachting van een sterke auto veel van het resultaat wegnemen. Daarom telt nu binnen de vergelijking met het veld ook de finishplaats zelf voor een vijfde mee.</p>
-    <p>Met een bruikbaar teamduel bepaalt de vergelijking met het veld 75% van de racebeoordeling en het duel 25%. Anders gebruiken we alleen het veld. Titels leveren geen extra punten of gegarandeerd minimum op.</p>
-    <div class="study"><h3>Wat veranderde er voor dominante seizoenen?</h3>
-    <p>We vergeleken dezelfde 33 seizoenen waarin een coureur minstens de helft van zijn starts won. Vooral de jaren vijftig kregen een hogere beoordeling.</p>
-    ${[['1950–1959',7.57,8.20],['1960–1981',8.79,8.88],['1982–2026',8.32,8.21]].map(([era,old,now])=>`<div class="studyrow"><b>${era}</b><span>${fmt(old,2)} → ${fmt(now,2)}</span><strong>${now>old?'+':''}${fmt(now-old,2)}</strong></div>`).join('')}
-    <p><b>De sterkste auto blijft een discussiepunt.</b> Wie het hele jaar in de sterkst geschatte auto reed, scoort gemiddeld 0,80 punt lager dan de overige dominante rijders. Dat verschil bleef gelijk. Die eerste groep won ook minder vaak van de teamgenoot. Met deze gegevens kunnen we niet precies bepalen welk deel van het verschil terecht is.</p></div>
-    <div class="doclinks">${doc('dominantie.md','Analyse van dominante seizoenen')}${doc('model-uitleg.md','Volledige berekening')}</div>
+    <h2>Hoeveel haalt een coureur uit de auto?</h2>
+    <p>Een coureur kan ook in de snelste auto uitzonderlijk presteren. Kijk naar de uitslagen van beide rijders, hun onderlinge verschillen en hoe sterk de tegenstanders waren. De race telt standaard voor 65% en de kwalificatie voor 35%.</p>
+    <p>Modern laat de seizoenen vóór 1982 weg. Vallen alle jaren van een coureur binnen beide selecties, dan blijven zijn cijfer en zijn beste jaren gelijk. Zijn plaats kan veranderen als er andere coureurs meedoen.</p>
+    <h2>Wat verandert er in versie 2.2?</h2>
+    <p>De verwachting per GP beschrijft een gemiddelde rijder uit dat seizoen in hetzelfde materiaal. De andere finishers blijven staan. Op het profiel kun je de prestaties van het team naast die van de rijder leggen en zien wat een sterkere vervanger had kunnen doen.</p>
+    <p>De berekening is een terugblik. We kennen de finishers en gebruiken ook andere weekenden om de auto te schatten. Hoeveel de rijder en de auto precies bijdroegen, blijft onzeker. De schatting wordt lastiger bij weinig teamwissels, gedeelde auto's en onvolledige uitslagen.</p>
+    <div class="doclinks">${doc('methode-22.md','Berekening 2.2')}${doc('validatie-22.md','Controles en resultaten 2.2')}</div>
     <h2>Wie komt op de lijst?</h2>
-    <p>De <a href="${url('alle')}">867 coureurs</a> hebben allemaal een profiel. De ${allBase.all.filter(d=>d.neutral).length} profielen zonder meting tonen een gemarkeerde startwaarde van 5,00. Voor de GOAT-lijst vragen we vijf zeges en vijf bruikbare seizoenen. Een seizoen vraagt starts in minstens twee derde van de GP’s, drie individuele finishes en drie gemeten kwalificatieduels. De Indianapolis 500 heeft een eigen referentiegroep en telt buiten de selectie.</p>
-    <p>De beste vijf mogen verspreid liggen. Van hoog naar laag tellen ze voor 15%, 25%, 25%, 20% en 15%. Bij tien of vijftien jaar zijn evenveel bruikbare seizoenen nodig en gelden deze gewichten per groep van twee of drie. Een uitzonderlijk topjaar beslist dus niet alles. Hele carrière gebruikt alle gemeten jaren, naar rato van de dekking. Korte carrières met drie of vier bruikbare jaren tonen we apart over de beste drie, zonder extra aftrek.</p>
-    <h2>Waar houdt de schatting op?</h2>
-    <p>Uitval door een defect levert geen finishcijfer op. Een botsing bewijst geen schuld. Gedocumenteerde eigen fouten en spins kun je uitschakelen bij Instellingen. De gegevens over incidenten zijn onvolledig. Ook teamorders, schade, pitstops en bandenbeheer kunnen een uitslag kleuren. De simulatie van het WK zonder teamgenoot verandert de beoordeling niet.</p>
-    <div class="doclinks">${doc('wk-uitleg.md','WK-simulatie')}${doc('incidenten.json','Bronnen per incident')}${doc('bronnen.md','Gegevens en licenties')}</div>
+    <p>Alle <a href="#alle">867 coureurs</a> hebben een profiel. Bij de ${allBase.all.filter(d=>d.neutral).length} profielen zonder meting tonen we een startwaarde van 5,00. Voor de GOAT-lijst vragen we vijf zeges en vijf bruikbare seizoenen. Per seizoen zijn starts in minstens twee derde van de GP’s, drie individuele finishes en drie gemeten kwalificatieduels nodig. De Indianapolis 500 heeft een eigen referentiegroep en valt buiten de selectie.</p>
+    <p>De beste vijf mogen verspreid liggen. Van hoog naar laag tellen ze voor 15%, 25%, 25%, 20% en 15%. Bij tien of vijftien jaar zijn evenveel bruikbare seizoenen nodig en gelden deze gewichten per groep van twee of drie. Een uitzonderlijk topjaar beslist dus niet alles. Hele carrière gebruikt alle gemeten jaren, naar rato van de dekking. Korte carrières met drie of vier bruikbare jaren tonen we apart over de beste drie.</p>
+    <h2>Hoe tellen uitval en incidenten mee?</h2>
+    <p>Een technisch defect levert bij uitval geen finishcijfer op. Een botsing bewijst geen schuld. Gedocumenteerde eigen fouten en spins kun je uitschakelen via Meer. De gegevens over incidenten zijn onvolledig. Ook teamorders, schade, pitstops en bandenbeheer kunnen een uitslag kleuren. De simulatie van het WK zonder teamgenoot verandert de beoordeling niet.</p>
+    <div class="doclinks">${doc('wk-uitleg.md','WK-simulatie')}
+${doc('incidenten.json','Bronnen per incident')}
+${doc('bronnen.md','Gegevens en licenties')}</div>
+    <details class="fold"><summary>Onderzoek uit versie 2.1</summary>
+      <p>In Argentinië 1955 deelde niemand de winnende auto met ${link('fangio','Fangio')}. Vijf van de andere zes gefinishte auto’s hadden wel meerdere rijders. Versie 2.0 liet die vijf weg. Nu telt elke auto één keer mee als tegenstander. De rijders van een gedeelde auto krijgen geen individueel finishcijfer als hun bijdrage niet te scheiden is.</p>
+      <div class="doclinks">${doc('fangio.md','Fangio per seizoen')}${doc('validatie.md','Uitkomsten 2.1')}${doc('dominantie.md','Analyse van dominante seizoenen')}</div>
+    </details>
   </article>`;
 }
 function changeEra(to){
@@ -427,6 +458,8 @@ function changeEra(to){
 }
 function updateList(top=false){
   $('#list').innerHTML=table();
+  lastView={filter,page,order};
+  history.replaceState(lastView,'',location.href);
   if(top)$('.tools').scrollIntoView({block:'start'});
 }
 document.addEventListener('click',e=>{
@@ -437,24 +470,31 @@ document.addEventListener('click',e=>{
   const btn=e.target.closest('a,button,tr[data-race],tr[data-driver]');
   if(!btn||btn.disabled||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
   const attr=btn.dataset;
+  if(attr.list){
+    includeShort=attr.list==='kort';
+    go(url(attr.list==='alle'?'alle':'goat'),false,{filter,page:1,order:'score'});
+    return;
+  }
   if(attr.driver){
     search.value='';matches.hidden=true;
-    if(tab==='alle'||!allMod.byRef.has(attr.driver)){modern=false}
-    if(tab==='alle'){custom=null;length=5}
+    if(!allMod.byRef.has(attr.driver)){modern=false}
+    if(tab==='alle')length=0;
+    if(shortView())length=5;
     against=attr.versus||'';
     go(url('coureur',{ref:attr.driver,year:+attr.yr||0}));return;
   }
-  if(attr.compare){against=attr.compare;replace();return}
+  if(attr.compare){against=attr.compare;replace();$('.compare')?.scrollIntoView({block:'nearest'});return}
   if(attr.select){rowRef=attr.select;replace();$('.rp-root')?.scrollIntoView({block:'start'});return}
   if(attr.race){
+    if(tab==='coureur')profileReturn=currentUrl();
     if(races.get(attr.race)[0]<1982){modern=false}
     const keep=tab==='archief'&&entries.get(attr.race).some(e=>e.ref===rowRef);
     go(url('archief',{gp:attr.race,ref:attr.ref||(keep?rowRef:'')}));return;
   }
-  if(attr.year){season=+attr.year;replace();return}
+  if(attr.year){selectedGP='';season=+attr.year;replace();const panel=$('.spotlight');panel.focus({preventScroll:true});panel.scrollIntoView({block:'nearest'});return}
   if(attr.era){changeEra(attr.era==='m');return}
   if(attr.step){page+=+attr.step;updateList(true);return}
-  if(attr.action==='wider'){const old=filter;go(url('alle'));filter=old;$('#filter').value=filter;updateList();return}
+  if(attr.action==='wider'){modern=false;go(url('alle'),false,{filter,page:1,order:'score'});return}
   if(attr.action==='apply'||attr.action==='reset'){
     const w=[0,0,0,0];
     for(const input of document.querySelectorAll('[data-weight]'))w[+input.dataset.weight]=input.valueAsNumber;
@@ -465,18 +505,19 @@ document.addEventListener('click',e=>{
     incidents=attr.action==='reset'||$('#inc').checked;page=1;replace();return;
   }
   if(btn.tagName==='A'&&btn.hash&&paths.includes(btn.hash.slice(1).split('?')[0])){
-    e.preventDefault();go(btn.classList.contains('back')?btn.hash:url(btn.hash.slice(1).split('?')[0]));
+    e.preventDefault();const path=btn.hash.slice(1).split('?')[0];
+    if(btn.classList.contains('back'))go(btn.hash,true,lastView);
+    else{includeShort=false;if(path==='alle')modern=false;go(url(path))}
   }
 });
 root.addEventListener('change',e=>{
   const v=e.target.value;
   switch(e.target.id){
     case 'window':length=+v;break;
-    case 'short':includeShort=e.target.checked;break;
     case 'sort':order=v;break;
     case 'yr':yearFilter=+v;break;
     case 'kind':kind=v;break;
-    case 'vs':against=v;break;
+    case 'vs':against=v;replace();$('.compare')?.scrollIntoView({block:'nearest'});return;
     case 'raceYear':case 'raceGP':{
       const k=e.target.id==='raceYear'?rkey(data.races.find(r=>r[0]===+v)):v;
       if(races.get(k)[0]<1982){modern=false}
@@ -487,6 +528,6 @@ root.addEventListener('change',e=>{
   page=1;replace();
 });
 root.addEventListener('input',e=>{if(e.target.id==='filter'){filter=e.target.value;page=1;updateList()}});
-window.addEventListener('popstate',()=>{if(drivers){filter='';page=1;order='score';routeState();refresh(true)}});
+window.addEventListener('popstate',({state})=>{if(drivers){filter=state?.filter||'';page=state?.page||1;order=state?.order||'score';routeState();refresh(true)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){matches.hidden=true;const settings=$('.settings');if(settings)settings.open=false}});
 init().catch(fail);
