@@ -1,3 +1,5 @@
+> Historisch document. Versie 2.5 vervangt deze beoordeling. Bekijk de [gecorrigeerde methode](methode-25.md) en [actuele cijfers](https://hound83.github.io/f1-goat/).
+
 # Wat verandert er in 2.4?
 
 De resultaten hieronder gebruiken alle tijden, standaardweging en de standaardinstelling voor eigen uitval. De rangorde van een seizoen staat los van de lengte van de GOAT-selectie. De GP-ranglijst van 2.3 vermengde race en kwalificatie. Daarom tonen we ook wat het oude model alleen voor de race gaf.

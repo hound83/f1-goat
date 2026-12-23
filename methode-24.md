@@ -1,3 +1,5 @@
+> Historisch document. Versie 2.5 vervangt deze beoordeling. Bekijk de [gecorrigeerde methode](methode-25.md) en [actuele cijfers](https://hound83.github.io/f1-goat/).
+
 # F1 GOAT 2.4 · van startplek naar raceprestatie
 
 De [site](https://hound83.github.io/f1-goat/?v=2.4#prestaties) toont de race, de kwalificatie en het weekend apart. Voor een volledig weekend tellen de eerste twee standaard voor 75% en 25%. Voor de afzonderlijke lijsten telt alleen de gekozen sessie. Een volledige weekendranglijst vraagt ook een gemeten kwalificatieduel. De schakelaar Modern filtert vanaf 1982. De schaal en de berekening veranderen daarbij niet.

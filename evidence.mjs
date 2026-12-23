@@ -1,8 +1,5 @@
-import {redrawRace} from './performance23.mjs?v=24';
-import {redraw24} from './performance24.mjs?v=24';
-import {lists,weights} from './ranking.mjs?v=24';
-import {indexScore} from './model.mjs?v=24';
-
+import {lists,weights,combine} from './ranking.mjs?v=25';
+import {seasonal25,percent25,deduction25} from './calibration25.mjs?v=25';
 const cache=new WeakMap();
 const fmt=(x,k=2)=>x.toLocaleString('nl-NL',{minimumFractionDigits:k,maximumFractionDigits:k});
 const h=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -10,35 +7,37 @@ const runs=600;
 
 // Circular moving-block resampling of weekends. Within the same year all
 // drivers see the same draws. Preserve eligibility and the fitted parameters.
-// Each row is a single weekend. Version 2.4 adds P90 points and variance.
-// Rebuild the annual terms from the sampled totals, before scaling the result.
-export function seasonDraw(y,w,draw){
-  const weekends=y.weekends||[];
-  let race=y.race,quali=y.quali;
-  if(w[0]&&race!=null){
-    const redraw=weekends[0]?.length>=9?redraw24:redrawRace;
-    const sampled=redraw(weekends,draw);
-    if(sampled!=null){
-      const [center,sd,reliability]=y.raceScale;
-      race=indexScore((sampled-center)/sd,reliability);
-    }
+// Recompute the means and the separate deduction on each sampled calendar.
+// The reference distribution, fitted cars and comparison eligibility stay fixed.
+export function seasonScales(model){
+  const valid=model.seasons.filter(y=>y.valid);
+  const component=key=>valid.map(y=>y.pre25?.[key]).filter(Number.isFinite).sort((a,b)=>a-b);
+  return {overall:model.scale25,race:component('race'),quali:component('quali')};
+}
+export function seasonDraw(y,w,draw,scales){
+  let r=0,q=0,nr=0,nq=0,faults=0;
+  for(const [round,rv,qv,fault] of y.weekends||[]){
+    const k=draw[round]||0;
+    if(rv!=null){r+=k*rv;nr+=k;}
+    if(qv!=null){q+=k*qv;nq+=k;}
+    if(fault)faults+=k;
   }
-  if(w[1]&&quali!=null){
-    let total=0,n=0;
-    for(const [round,,q] of weekends){
-      if(q==null)continue;
-      const k=draw[round]||0;
-      total+=k*q;n+=k;
-    }
-    if(n){
-      const [center,sd,reliability]=y.qualiScale;
-      quali=indexScore((total/n-center)/sd,reliability);
-    }
-  }
-  // With no usable observation in a draw, retain that component's original
-  // score. A component missing in the original season never enters the mix.
-  const wr=race==null?0:w[0],wq=quali==null?0:w[1];
-  return wr+wq?((race??0)*wr+(quali??0)*wq)/(wr+wq):null;
+  if(!nr&&!nq)return combine(y,w);
+  const component=(key,n,total)=>{
+    const original=y.pre25?.[key];
+    if(!n||original==null)return original;
+    const [center,sd]=y[key+'Scale'];
+    return seasonal25((total/n-center)/sd,n,key);
+  };
+  let race=component('race',nr,r);
+  if(race!=null&&nr)race=Math.max(0,race-deduction25(nr,faults));
+  const quali=component('quali',nq,q);
+  const rw=race==null?0:w[0],qw=quali==null?0:w[1];
+  if(!rw&&!qw)return null;
+  const raw=(rw*(race??0)+qw*(quali??0))/(rw+qw);
+  if(!scales?.overall?.length)return raw;
+  return combine({pre25:{race,quali},score:percent25(raw,scales.overall),
+    race:percent25(race,scales.race),quali:percent25(quali,scales.quali)},w);
 }
 // Both callers use the same generator. The browser yields between batches.
 function* batches(model,modern,n,custom){
@@ -46,6 +45,7 @@ function* batches(model,modern,n,custom){
   if(!known){known=new Map();cache.set(model,known);}
   const w=custom||weights(modern),key=[modern,n,...w].join('/');
   if(known.has(key))return known.get(key);
+  const scales=seasonScales(model);
   const {goat}=lists({drivers:model.drivers},model,{modern,n,custom});
   // A sorted ratings table must not change the calendar or the shared draws.
   const rounds=new Map();
@@ -68,12 +68,12 @@ function* batches(model,modern,n,custom){
       draws.set(year,count);
     }
     for(const rec of pool){
-      const values=rec.seasons.map(y=>seasonDraw(y,w,draws.get(y.year)));
+      const values=rec.seasons.map(y=>seasonDraw(y,w,draws.get(y.year),scales));
       if(n)values.sort((a,b)=>b-a);
       let total=0,s=0;
       for(let j=0;j<(n||values.length);j++){
         const y=rec.seasons[j];
-        const weight=n?[15,25,25,20,15][Math.floor(j*5/n)]:Math.min(1,Math.max(1,y.starts,y.nRace,y.nQuali)/Math.max(3,y.calendar*.6));
+        const weight=n?1:Math.min(1,Math.max(1,y.starts,y.nRace,y.nQuali)/Math.max(3,y.calendar*.6));
         total+=weight;s+=weight*values[j];
       }
       rec.value=s/total;
@@ -146,10 +146,9 @@ function content(model,ref,modern,n,custom,result){
   if(row){
     const {lo,hi,one,three,d}=row;
     const percent=x=>x>0&&x<1?'minder dan 1%':x>99&&x<100?'meer dan 99%':fmt(x,0)+'%';
-    const update=(custom||weights(modern))[0]&&d.selected.some(y=>y.weekends?.[0]?.length>=9);
     html+=`<p>In de middelste 90% van de herhalingen staat ${h(d.name)} ${lo===hi?'op <b>plek '+lo+'</b>':'tussen <b>plek '+lo+' en '+hi+'</b>'}. In ${percent(one)} van de herhalingen eindigt de coureur als eerste en in ${percent(three)} in de top drie.</p>
-      <p>We stellen elk seizoen ${runs} keer opnieuw samen uit blokken van drie opeenvolgende GP’s. Alle coureurs krijgen per trekking dezelfde weekenden. ${update?'We vergelijken de punten telkens opnieuw met die van een gemiddelde en een sterke vervanger. ':''}${n?'Elke keer kiezen we de beste '+n+' jaren opnieuw.':'We nemen de hele loopbaan mee.'}</p>
-      <p>Dit laat zien hoe gevoelig de rangorde is voor de gekozen weekenden. Deelnemers, geschatte sterktes en weging blijven gelijk. ${update?'Ook de seizoenscorrectie voor duels met teamgenoten blijft gelijk. ':''}Ontbreken in een trekking alle metingen voor een onderdeel, dan blijft het oorspronkelijke deelcijfer staan.</p>`;
+      <p>We stellen elk seizoen ${runs} keer opnieuw samen uit blokken van drie opeenvolgende GP’s. Alle coureurs krijgen per trekking dezelfde weekenden. ${n?'Elke keer kiezen we de beste '+n+' jaren opnieuw.':'We nemen de hele loopbaan mee.'}</p>
+      <p>Dit laat zien hoe gevoelig de rangorde is voor de gekozen weekenden. De deelnemers en de geschatte sterkte van auto’s en tegenstanders blijven gelijk. Per trekking berekenen we opnieuw de gemiddelden, de bewijskracht en eventuele aftrek voor uitval door eigen fouten. Ontbreken in een trekking alle metingen voor een onderdeel, dan blijft het oorspronkelijke deelcijfer staan.</p>`;
     if(n===5&&d.withinSeven!=null){
       const rank=1+[...result.values()].filter(z=>z.d.withinSeven>d.withinSeven).length;
       html+=`<p>Moeten de beste vijf binnen zeven actieve jaren vallen, dan wordt het ${fmt(d.withinSeven/1000)} en plek ${rank}.</p>`;
