@@ -1,9 +1,12 @@
-import {seasonContext} from './context.mjs?v=22';
-import {evidenceHTML} from './evidence.mjs?v=22';
-import {components,weights,group,combine,lists,strongest} from './ranking.mjs?v=22';
-import {renderWK,standing} from './wk.mjs?v=22';
-import {renderForm} from './form.mjs?v=22';
-import {renderRace,initRace} from './race.mjs?v=22';
+import {soloPanel,soloHighlights} from './solo.mjs?v=23';
+import {peerPanel} from './peers23.mjs?v=23';
+import {seasonNotes} from './events23.mjs?v=23';
+import {seasonContext} from './context.mjs?v=23';
+import {evidenceHTML} from './evidence.mjs?v=23';
+import {components,weights,group,combine,lists,strongest} from './ranking.mjs?v=23';
+import {renderWK,standing} from './wk.mjs?v=23';
+import {renderForm} from './form.mjs?v=23';
+import {renderRace,initRace} from './race.mjs?v=23';
 
 const $=q=>document.querySelector(q), root=$('#content'),search=$('#quick'), matches=$('#matches');
 const fmt=(n,d=0)=>n==null?'—':Number(n).toLocaleString('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -28,7 +31,7 @@ let data,drivers,races,model,entries,driverEntries,allBase,allMod,board,ready=fa
 let modern=false, length=5, incidents=true, tab='goat', rowRef='', season=0, gp='', filter='', page=1, yearFilter=0;
 let kind='drive',includeShort=false,against='',order='score',custom=null,pending=false;
 let lastView=null,selectedGP='',profileReturn='';
-let worker,cache={},lastIndex='',pageSize=25;
+let worker,preview,cache={},lastIndex='',pageSize=25;
 const fullName=d=>drivers.get(d.ref)?.name||d.name;
 const shortName=d=>d.ref==='fangio'?'Fangio':fullName(d).split(' ').slice(1).join(' ')||fullName(d);
 const calendar=Array.from({length:77},(_,i)=>2026-i);
@@ -90,27 +93,35 @@ async function loadJSON(file){
   return new Response(stream).json();
 }
 async function init(){
+  const early=loadJSON('start-23.json.gz').catch(()=>null);
   const [snapshot,notes]=await Promise.all([loadJSON('archive.json.gz'),loadJSON('incidenten.json')]);
   data={...snapshot,incidents:notes};
   drivers=new Map(data.drivers.map(d=>[d.ref,d.ref==='fangio'?{...d,name:'Juan Manuel Fangio'}:d]));
   races=new Map(data.races.map(r=>[rkey(r),r]));
-  worker=new Worker(new URL('./worker.mjs?v=22',import.meta.url),{type:'module'});
+  worker=new Worker(new URL('./worker.mjs?v=23',import.meta.url),{type:'module'});
   worker.onerror=()=>fail(new Error('Het rekenmodel kon niet starten. Gebruik een actuele browser.'));
   worker.onmessage=({data:reply})=>{
     if(reply.error)return fail(new Error(reply.error));
-    cache[reply.incidents]=reply.result;pending=false;refresh(true);
+    cache[reply.incidents]=reply.result;pending=false;
+    if(model!==preview||!preview||!['goat','alle','seizoenen'].includes(tab)||!incidents)refresh(false);
   };
   routeState();refresh(false);
+  const seasons=await early;
+  if(seasons&&!cache[true]){
+    preview={seasons,entries:[]};
+    if(incidents&&['goat','alle','seizoenen'].includes(tab))refresh(false);
+  }
 }
 function refresh(top){
-  if(!cache[incidents]){
+  const available=cache[incidents]||(incidents&&['goat','alle','seizoenen'].includes(tab)?preview:null);
+  if(!available){
     root.innerHTML='<section class="waiting"><div class="tag">F1 GOAT &nbsp; / &nbsp; 1950 – 2026</div><h1>De coureursindex</h1><p role="status">De beoordelingen voor alle 867 coureurs worden berekend…</p><progress aria-label="Beoordelingen berekenen"></progress></section>';
     if(!pending){worker.postMessage({data:ready?undefined:data,incidents});pending=true;ready=true}
     return;
   }
   search.disabled=false;
-  if(model!==cache[incidents]){
-    model=cache[incidents];
+  if(model!==available){
+    model=available;
     entries=group(model.entries,key);driverEntries=group(model.entries,e=>e.ref);
     allBase=lists(data,model,{modern:false,n:5});
     allMod=lists(data,model,{modern:true,n:5});
@@ -214,12 +225,29 @@ function ranking(){
   const intro=short?'Minimaal vijf zeges en drie of vier bruikbare jaren. De beste drie tellen mee.':
     goat?`Minstens vijf zeges en ${length||5} bruikbare seizoenen.`:
     all?'Alle loopbanen, ook buiten de GOAT-lijst.':
-    tab==='seizoenen'?'Kies een jaar om de seizoensscore te bekijken.':'Selecteer een prestatie voor de uitslag en het raceverloop.';
+    tab==='seizoenen'?'Kies een jaar of tik op een coureur voor het verhaal achter de score.':'Selecteer een prestatie voor de uitslag en het raceverloop.';
   const foot=all?`<p class="footnote">Bij ${board.all.filter(d=>d.neutral).length} coureurs zonder meting tonen we de startwaarde 5,00.</p>`:
     goat?`<p class="footnote">${short?'Deze resultaten staan los van de GOAT-lijst.':length?'Klik op een naam om te zien welke jaren meetellen.':'Alle gemeten jaren tellen mee.'} <a href="#methode">Hoe werkt de rating?</a></p>`:'';
   return `<div class="intro"><div><div class="tag">Formule 1 &nbsp; / &nbsp; ${modern?1982:1950}–2026</div><h1>${title}</h1><p>${intro}</p></div>
     <div class="boardopts">${tabs()}${goat&&!short?nSelect():''}${gear()}</div></div>
     <section class="surface listing">${controls()}<div id="list">${table()}</div></section>${foot}`;
+}
+function singleCarSeasons(query){
+  const found=[];
+  for(const year of calendar){
+    if(year<(modern?1982:1958)||(yearFilter&&year!==yearFilter))continue;
+    for(const t of soloHighlights(data,year)){
+      if(t.skipped.length)continue;
+      for(const row of t.rows){
+        if(!row.held||!normalize(row.name+' '+row.ref+' '+year).includes(query))continue;
+        found.push(`<button class="driver solo-link" data-driver="${h(row.ref)}" data-yr="${year}"><span>${year} · ${h(row.name)}</span><span>${h(t.team)} · P${t.rank}</span></button>`);
+      }
+    }
+  }
+  if(!found.length)return '';
+  return `<details class="duelline"><summary>Wie hield zijn team in zijn eentje op dezelfde plek?</summary>
+  <p>Deze rijders behouden de plek van hun team in de top vier als alle andere auto's van dat team wegvallen en de rest doorschuift. Tik op een naam voor de punten en het verschil met de concurrent.</p>
+  <p>Alleen complete vergelijkingen vanaf ${modern?1982:1958}, op de 25-puntenschaal. Beide teamgenoten kunnen hierin slagen. De proef staat los van de beoordeling.</p>${found.join('')}</details>`;
 }
 function table(){
   const goat=tab==='goat',all=tab==='alle',years=tab==='seizoenen',short=shortView();
@@ -244,7 +272,7 @@ function table(){
   const [a,b]=visible;
   const lead=goat&&!short&&b&&!query&&!start?`<details class="duelline"><summary>Waarom staat ${h(shortName(a))} bovenaan?</summary><p>${verdict(a,b)}</p>
     <button class="duellink" data-driver="${h(a.ref)}" data-versus="${h(b.ref)}">Vergelijk de top twee →</button></details>`:'';
-  return lead+`<table class="ranking ${tab}" aria-label="Ranglijst"><thead><tr><th scope="col">#</th>
+  return (years&&!start?singleCarSeasons(query):lead)+`<table class="ranking ${tab}" aria-label="Ranglijst"><thead><tr><th scope="col">#</th>
     <th scope="col">Coureur <span class="matches" aria-live="polite">(${fmt(rows.length)})</span></th><th scope="col">${all?'Loopbaan':'Cijfer'}</th></tr></thead>
     <tbody>${visible.map(row).join('')}</tbody></table>`+
     (pages>1?`<div class="pager"><span aria-live="polite">${fmt(start+1)}–${fmt(start+visible.length)} van ${fmt(rows.length)}</span><button class="btn" data-step="-1" ${page<=1?'disabled':''}>← Vorige</button><button class="btn" data-step="1" ${page>=pages?'disabled':''}>Volgende →</button></div>`:'');
@@ -318,7 +346,8 @@ function seasonStory(yr,events,d){
   const rows=events.filter(e=>e.finish),sample=rows.filter(e=>e.carN>0&&e.fieldSize>=2);
   const above=countBy(sample,e=>e.finishRank<e.car);
   const shared=new Set(events.filter(e=>e.shared&&e.pos).map(e=>e.round)).size;
-  const same=new Set(rows.filter(r=>r.duel!=null&&r.teammate).map(r=>r.teammate));
+  const paired=rows.filter(r=>r.duel!=null&&r.teammate&&!r.duelFiltered);
+  const same=new Set(paired.map(r=>r.teammate));
 
   const surname=h(shortName(d)), other=same.size===1?h(drivers.get([...same][0])?.name):'de andere rijders van dezelfde constructeur';
   const sentences=[];
@@ -335,14 +364,15 @@ function seasonStory(yr,events,d){
       const ex=sample.reduce((s,e)=>s+e.win,0);
       const expected=ex<1?'minder dan één zege':`ongeveer ${fmt(ex,1)} zeges`;
       if(soloWins===yr.wins){
-        sentences.push(`Voor een gemiddelde coureur met hetzelfde materiaal verwacht het model ${expected}${sample.length===yr.starts?'':` in de ${sample.length} individueel beoordeelde finishes`}.`);
-      }else sentences.push(`Van de ${sample.length} individueel beoordeelde finishes waren er ${soloWins} overwinningen. Met dezelfde auto verwacht het model ${expected}.`);
+        sentences.push(`Voor een gemiddelde coureur met hetzelfde materiaal verwacht het model ${expected}${sample.length===yr.starts?'':` in de ${sample.length} individuele finishes`}.`);
+      }else sentences.push(`Van de ${sample.length} individuele finishes waren er ${soloWins} overwinningen. Met dezelfde auto verwacht het model ${expected}.`);
     }else sentences.push(`Bij ${above} van de ${sample.length} vergelijkbare finishes eindigde ${surname} hoger dan verwacht voor de auto.`);
   }
-  if(yr.duels){
-    if(yr.duelWins===yr.duels&&yr.duels>=2)sentences.push(`${surname} won alle ${yr.duels} duels met ${other}.`);
-    else sentences.push(`${surname} won ${yr.duelWins} van de ${yr.duels} duels met ${other}.`);
+  if(paired.length){
+    const wins=paired.filter(r=>r.duel===1).length;
+    sentences.push(`${surname} won ${wins} van de ${paired.length} vergelijkbare duels met ${other}.`);
   }
+  if(yr.duels>paired.length)sentences.push(`Bij ${plural(yr.duels-paired.length,'andere gezamenlijke finish','andere gezamenlijke finishes')} is het onderlinge duel buiten de beoordeling gelaten.`);
   if(shared)sentences.push(`Bij ${plural(shared,'GP','GP’s')} met een gedeelde of gewisselde auto is de finish niet individueel beoordeeld.`);
   if(!yr.nRace)sentences.push('Er is geen afzonderlijke finish gemeten. Daardoor is de beoordeling minder zeker.');
   if(yr.race!=null&&yr.quali!=null&&Math.abs(yr.race-yr.quali)>750)sentences.push(yr.race>yr.quali?'De races trokken het cijfer omhoog.':'De kwalificaties trokken het cijfer omhoog.');
@@ -364,7 +394,39 @@ function racesOf(yr,events){
 function qualifyingContext(event){
   const source=/^https:\/\//.test(event.qualSource)?` <a href="${h(event.qualSource)}" target="_blank" rel="noopener noreferrer">Bron ↗</a>`:'';
   return `<aside class="qa-note"><button class="driver" data-race="${key(event)}" data-ref="${h(event.ref)}">${h(raceLabel(races.get(key(event))))} &nbsp;·&nbsp; Bekijk de GP →</button>
-    ${h(event.qualNote||'')}${source}</aside>`;
+    ${h((event.qualNote||'').replace('De eindpositie telt niet mee.','De eindpositie in de kwalificatie telt niet mee.'))}${source}</aside>`;
+}
+function seasonImpact(s){
+  const u=s.util;
+  if(!u||s.indy||u.n<3)return '';
+  const avg=u.expected,max=25*u.n;
+  const show=avg>0&&u.fraction!=null&&u.reliability>=.25;
+  const summary=show&&u.fraction>0&&activeWeights()[0]>0?
+    '<div class="gain23"><span><strong>'+fmt(u.fraction*100)+'%</strong> van de ruimte boven de verwachting benut</span><div class="track23"><i style="width:'+Math.min(100,u.fraction*100)+'%"></i></div></div>':'';
+  const difference=u.pts-avg;
+  const note='<p>In '+u.n+' meetellende finishes haalde de coureur <b>'+u.pts+' GP-punten</b>. Een gemiddelde vervanger komt uit op '+fmt(avg,1)+'. Het maximum is '+max+'. '+(show&&difference>0?'Van de '+fmt(max-avg,1)+' extra punten die mogelijk waren, pakte de coureur er '+fmt(difference,1)+'.':!show?'De punten geven hier te weinig houvast. De positie tussen alle andere teams telt zwaarder.':'Dat is '+fmt(-difference,1)+' punten onder de verwachting.')+'</p>';
+  return summary+'<details class="fold"><summary>Hoeveel haalde de coureur uit de auto?</summary>'+note+
+    '<p>Elke GP gebruikt dezelfde 25-puntenschaal. De berekening houdt de gefinishte auto’s gelijk en schat de teamgenoot via diens andere duels. Bij weinig puntenkans of een kleine resterende ruimte neemt de vergelijking met het hele veld een deel van het gewicht over.</p>'+
+    '<p>Voor '+u.duels+' finishes was er een bruikbaar onderling duel. Bij '+u.pace+' finishes konden we ook het tempo beoordelen.</p></details>';
+}
+function sharePanel(ev){
+  const duels=[];
+  for(const a of ev){
+    if(a.mateExpected23==null||a.points23==null)continue;
+    const b=entries.get(key(a))?.find(x=>x.ref===a.teammate&&x.entrant===a.entrant);
+    if(b?.points23==null)continue;
+    duels.push({a,b});
+  }
+  const lines=[];
+  for(const groupRows of group(duels,z=>z.b.ref).values()){
+    if(groupRows.length<3)continue;
+    const sum=f=>groupRows.reduce((s,z)=>s+f(z),0);
+    const a=sum(z=>z.a.points23),b=sum(z=>z.b.points23),x=sum(z=>z.a.expected23),y=sum(z=>z.a.mateExpected23);
+    if(a+b<1||x+y<1)continue;
+    lines.push('<p>Naast <b>'+h(groupRows[0].b.name)+'</b> haalde '+h(groupRows[0].a.name)+' '+a+' van de '+(a+b)+' GP-punten in '+groupRows.length+' bruikbare duels. Dat is <b>'+fmt(100*a/(a+b),1)+'%</b>. Voor een gemiddelde vervanger naast dezelfde teamgenoot schatten we '+fmt(100*x/(x+y),1)+'%.</p>');
+  }
+  return lines.length?'<details class="fold"><summary>Welk deel van de teampunten?</summary>'+lines.join('')+
+    '<p>Alleen vergelijkbare finishes met informatie over andere teamgenoten. In de proef herberekenen we beide puntentotalen. Bij weinig teampunten kan één resultaat alles veranderen. Dit aandeel levert geen extra punten op.</p></details>':'';
 }
 function profile(){
   const d=board.byRef.get(rowRef)||board.goat[0]||board.all[0];
@@ -384,7 +446,7 @@ function profile(){
     ${more?`<p>${more}</p>`:''}${notes}
     <div class="metres">${components.slice(0,2).map((k,i)=>`<div><span>${names[i]}</span><b>${grade(yr[k])}</b><div><i style="width:${(yr[k]||0)/100}%"></i></div></div>`).join('')}</div>
     <p>Race en kwalificatie wegen mee in de verhouding ${activeWeights()[0]} op ${activeWeights()[1]}. Hiervoor zijn ${plural(yr.nRace,'individuele finish','individuele finishes')} en ${plural(yr.nQuali,'kwalificatieduel','kwalificatieduels')} beschikbaar. Een ontbrekend onderdeel telt niet mee.</p>
-    ${yr.pace!=null||yr.control!=null?`<p>Voor extra context zie je ook het racetempo (${grade(yr.pace)}) en het positiebehoud (${grade(yr.control)}). Deze cijfers veranderen de ranglijst niet.</p>`:''}
+    <p>Uitvoering omvat racetempo en langdurige positiewisselingen als daarvoor genoeg gegevens beschikbaar zijn. Positiebehoud staat als aparte controle in het raceoverzicht.</p>
     <p>De seizoensscore komt uit de onderliggende prestaties. De gemiddelde afgeronde GP-cijfers kunnen daarvan afwijken.</p><a href="#methode">Lees de methode →</a></details>`;
   const details=`<details class="fold"><summary>De hele loopbaan</summary>
     <p>${d.starts} starts · ${victories(d.wins)} · ${d.usable.length} bruikbare jaren · ${d.neutral?'startwaarde':'loopbaancijfer'} ${grade(d.career)}.</p>
@@ -403,9 +465,13 @@ function profile(){
           <h2>${season} · ${h(teams)}</h2></div><strong>${yr.neutral?'—':grade(yr.value)}</strong></div>
         <p class="story">${first||'Geen individuele race om te vergelijken.'}</p>
         ${!pick.rows.includes(yr)?`<p class="warn">Dit jaar telt niet mee. ${h(reason)}.</p>`:''}
-        ${highlight?qualifyingContext(highlight):''}${facts}
+        ${highlight?qualifyingContext(highlight):''}${seasonImpact(yr)}${facts}
       </div>
+      ${seasonNotes(d.ref,season)}
+      ${soloPanel(data,d.ref,season)}
+      ${peerPanel(model,d.ref,season)}
       ${seasonContext(model,d.ref,season)}
+      ${sharePanel(seasonEvents)}
       ${wkhtml?`<details class="fold"><summary>Kampioenschap ${season} en de rol van de teamgenoot</summary>${wkhtml}</details>`:''}
       <details class="fold"><summary>Vorm en autokracht</summary>${renderForm(data,events,d.ref,season,modern)}</details>
       ${racesOf(yr,seasonEvents)}
@@ -423,22 +489,26 @@ function archive(){
 }
 
 function method(){
-  return `${back()}<div class="intro"><div><div class="tag">Methode &nbsp; / &nbsp; 2.2</div><h1>Wat vertelt het cijfer?</h1></div></div>
+  return `${back()}<div class="intro"><div><div class="tag">Methode &nbsp; / &nbsp; 2.3</div><h1>Wat vertelt het cijfer?</h1></div></div>
   <article class="surface pad article">
     <h2>Hoeveel haalt een coureur uit de auto?</h2>
-    <p>Een coureur kan ook in de snelste auto uitzonderlijk presteren. Kijk naar de uitslagen van beide rijders, hun onderlinge verschillen en hoe sterk de tegenstanders waren. De race telt standaard voor 65% en de kwalificatie voor 35%.</p>
+    <p>Een coureur kan ook in de snelste auto uitzonderlijk presteren. Kijk naar de uitslagen van beide rijders, hun onderlinge verschillen en hoe sterk de tegenstanders waren. De race telt standaard voor 75% en de kwalificatie voor 25%.</p>
     <p>Modern laat de seizoenen vóór 1982 weg. Vallen alle jaren van een coureur binnen beide selecties, dan blijven zijn cijfer en zijn beste jaren gelijk. Zijn plaats kan veranderen als er andere coureurs meedoen.</p>
-    <h2>Wat verandert er in versie 2.2?</h2>
+    <h2>Wat verandert er in versie 2.3?</h2>
+    <p>De positie tussen de andere teams weegt voor 30% mee. Hoeveel van de ruimte boven de verwachte GP-punten iemand benut, telt voor 20%. Het teamduel weegt 15% en de uitvoering van de race 10%. Bij ontbrekend bewijs neemt de veldvergelijking dat gewicht over. Er is geen extra bonus voor een verrassing, een titel of een bijzondere statistiek.</p>
+    <p>Voor de kwaliteit van de teamgenoot halen we alle directe duels tussen die twee rijders uit de vergelijking. Ook hun gezamenlijke jaren bij andere teams blijven buiten die schatting. Voor de kwalificatie gebruiken we alleen kwalificatiegegevens.</p>
+    <p>De eenmansproef laat zien of één rijder zijn team op dezelfde plek kon houden. Eén auto blijft over. Iedereen achter de verwijderde auto schuift op. Deze proef en het aandeel in de teampunten staan los van de score. De terugtest over 1.539 duels gaf geen betere voorspelling met het puntenaandeel erbij.</p>
     <p>De verwachting per GP beschrijft een gemiddelde rijder uit dat seizoen in hetzelfde materiaal. De andere finishers blijven staan. Op het profiel kun je de prestaties van het team naast die van de rijder leggen en zien wat een sterkere vervanger had kunnen doen.</p>
     <p>De berekening is een terugblik. We kennen de finishers en gebruiken ook andere weekenden om de auto te schatten. Hoeveel de rijder en de auto precies bijdroegen, blijft onzeker. De schatting wordt lastiger bij weinig teamwissels, gedeelde auto's en onvolledige uitslagen.</p>
-    <div class="doclinks">${doc('methode-22.md','Berekening 2.2')}${doc('validatie-22.md','Controles en resultaten 2.2')}</div>
+    <div class="doclinks">${doc('methode-23.md','Berekening 2.3')}${doc('validatie-23.md','Controles en resultaten 2.3')}</div>
+    <div class="doclinks">${doc('terugtest-23.md','Test over 1.161 GP’s')}${doc('dueltest-23.md','Toets van het puntenaandeel')}</div>
     <h2>Wie komt op de lijst?</h2>
     <p>Alle <a href="#alle">867 coureurs</a> hebben een profiel. Bij de ${allBase.all.filter(d=>d.neutral).length} profielen zonder meting tonen we een startwaarde van 5,00. Voor de GOAT-lijst vragen we vijf zeges en vijf bruikbare seizoenen. Per seizoen zijn starts in minstens twee derde van de GP’s, drie individuele finishes en drie gemeten kwalificatieduels nodig. De Indianapolis 500 heeft een eigen referentiegroep en valt buiten de selectie.</p>
     <p>De beste vijf mogen verspreid liggen. Van hoog naar laag tellen ze voor 15%, 25%, 25%, 20% en 15%. Bij tien of vijftien jaar zijn evenveel bruikbare seizoenen nodig en gelden deze gewichten per groep van twee of drie. Een uitzonderlijk topjaar beslist dus niet alles. Hele carrière gebruikt alle gemeten jaren, naar rato van de dekking. Korte carrières met drie of vier bruikbare jaren tonen we apart over de beste drie.</p>
     <h2>Hoe tellen uitval en incidenten mee?</h2>
-    <p>Een technisch defect levert bij uitval geen finishcijfer op. Een botsing bewijst geen schuld. Gedocumenteerde eigen fouten en spins kun je uitschakelen via Meer. De gegevens over incidenten zijn onvolledig. Ook teamorders, schade, pitstops en bandenbeheer kunnen een uitslag kleuren. De simulatie van het WK zonder teamgenoot verandert de beoordeling niet.</p>
+    <p>Een technisch defect levert bij uitval geen finishcijfer op. Een botsing bewijst geen schuld. Gedocumenteerde eigen fouten en spins kun je uitschakelen via Meer. De gegevens over incidenten zijn onvolledig. Bij bevestigde teamorders of schade laten we het onderlinge duel of de beïnvloede finish weg. De bronnen bij het seizoen geven de reden. De simulatie van het WK zonder teamgenoot verandert de beoordeling niet.</p>
     <div class="doclinks">${doc('wk-uitleg.md','WK-simulatie')}
-${doc('incidenten.json','Bronnen per incident')}
+${doc('incidenten-23.md','Teamorders en schade')}${doc('incidenten.json','Bronnen per incident')}
 ${doc('bronnen.md','Gegevens en licenties')}</div>
     <details class="fold"><summary>Onderzoek uit versie 2.1</summary>
       <p>In Argentinië 1955 deelde niemand de winnende auto met ${link('fangio','Fangio')}. Vijf van de andere zes gefinishte auto’s hadden wel meerdere rijders. Versie 2.0 liet die vijf weg. Nu telt elke auto één keer mee als tegenstander. De rijders van een gedeelde auto krijgen geen individueel finishcijfer als hun bijdrage niet te scheiden is.</p>
@@ -466,7 +536,7 @@ document.addEventListener('click',e=>{
   if(!e.target.closest('.searchbox'))matches.hidden=true;
   const settings=$('.settings');
   if(settings&&!settings.contains(e.target))settings.open=false;
-  if(!model||pending)return;
+  if(!model||(pending&&model!==preview))return;
   const btn=e.target.closest('a,button,tr[data-race],tr[data-driver]');
   if(!btn||btn.disabled||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
   const attr=btn.dataset;
