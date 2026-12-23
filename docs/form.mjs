@@ -10,7 +10,7 @@ const duel = rows => {
   return valid.length ? valid.filter(r=>r.duel===1).length+' / '+valid.length : '–';
 };
 function bar(x) {
-  return '<span class="fm-grade">'+(num(x)?'<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="8" rx="3" fill="#e1e7f2"/><rect width="'+Math.max(0,Math.min(x*10,100))+'" height="8" rx="3" fill="#244ccc"/><path d="M50 0V8" stroke="#fff" stroke-width="2"/></svg>':'')+'<b>'+fmt(x)+'</b></span>';
+  return '<span class="fm-grade">'+(num(x)?'<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="8" rx="3" fill="#e1e7f2"/><rect width="'+Math.max(0,Math.min(x*10,100))+'" height="8" rx="3" fill="#00685f"/><path d="M50 0V8" stroke="#fff" stroke-width="2"/></svg>':'')+'<b>'+fmt(x)+'</b></span>';
 }
 function uniqueStarts(rows) {
   // A driver who appears twice in one race should not get two votes or a
@@ -58,14 +58,14 @@ function formTable(blocks,names) {
   const rows=blocks.map(b=>{
     const rivals=[...new Set(b.block.filter(r=>num(r.duel)&&r.teammate).map(r=>r.teammate))];
     const labels=rivals.map(key=>names.get(key)||key);
-    return '<tr><th scope="row">GP '+b.label+'</th><td>'+fmt(b.rank,1)+'</td><td>'+bar(b.avg)+'</td><td>'+b.n+'</td><td>'+duel(b.block)+
+    return '<tr><th scope="row">'+b.label+'</th><td>'+fmt(b.rank,1)+'</td><td>'+bar(b.avg)+'</td><td>'+b.n+'</td><td>'+duel(b.block)+
       (labels.length?'<small>'+esc(labels.join(', '))+'</small>':'')+'</td></tr>';
   }).join('');
-  return '<table class="fm-trend"><thead><tr><th>Periode</th><th>Auto</th><th>GP-cijfer</th><th title="Grand Prix met cijfer">n</th><th>Teamduels</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  return '<table class="fm-trend"><thead><tr><th>GP</th><th>Auto</th><th>Cijfer</th><th title="Grand Prix met cijfer">n</th><th>Duels</th></tr></thead><tbody>'+rows+'</tbody></table>';
 }
 function carTable(rows) {
   const bins=[['1e',1,1],['2e–3e',2,3],['4e–6e',4,6],['7e of lager',7,Infinity]];
-  return '<div><h4>Per geschatte autokracht</h4><table><thead><tr><th>Teamrang</th><th>GP-cijfer</th><th>GP’s</th><th>Duels</th></tr></thead><tbody>'+
+  return '<div><h4>Per geschatte autokracht</h4><table><thead><tr><th>Auto</th><th>Cijfer</th><th>GP’s</th><th>Duels</th></tr></thead><tbody>'+
     bins.map(([name,lo,hi])=>{
       const group=rows.filter(r=>r.carN>=2&&r.carRank>=lo&&r.carRank<=hi&&num(r.rating));
       return '<tr><th scope="row">'+name+'</th><td>'+bar(score(group))+'</td><td>'+group.length+'</td><td>'+duel(group)+'</td></tr>';
@@ -73,7 +73,7 @@ function carTable(rows) {
 }
 function changesTable(changes) {
   const states=[['Auto stijgt',-1],['Vrijwel gelijk',0],['Auto zakt',1]];
-  return '<div><h4>Bij veranderende autokracht</h4><table><thead><tr><th>Teamrang</th><th>Vóór</th><th>Na</th><th>Verschil</th><th title="Aantal overgangen">n</th></tr></thead><tbody>'+
+  return '<div><h4>Bij veranderende autokracht</h4><table><thead><tr><th>Auto</th><th>Vóór</th><th>Na</th><th>Verschil</th><th title="Aantal overgangen">n</th></tr></thead><tbody>'+
     states.map(([label,dir])=>{
       const pairs=changes.filter(c=>c.direction===dir);
       const old=mean(pairs.map(p=>p.prev.avg)), next=mean(pairs.map(p=>p.now.avg));
@@ -124,6 +124,6 @@ export function renderForm(data, entries, ref, year, modern) {
     '<p>De vergelijking laat zien hoe de prestaties meebewogen met de geschatte kracht van de auto. Een verschil van een halve teamplaats geldt als verandering. We vergelijken periodes met minstens drie GP-cijfers en drie autoschattingen. Elke autoschatting vereist minimaal twee andere bruikbare GP’s.</p>'+
     '<p>De indeling volgt de kalender in periodes van maximaal zes GP’s. Indianapolis en meervoudige starts van dezelfde coureur binnen één race blijven buiten beschouwing. We nemen per duel de best gefinishte andere coureur. Bij oudere races is de constructeur een benadering voor het team.</p>'+
     '<p>De uitkomsten hangen ook af van circuit, concurrentie, uitval en vorm. Kleine aantallen maken de vergelijking onzeker. Dit overzicht geeft geen extra punten.'+
-    (modern&&alltime?' Voor deze loopbaan met starts vóór 1982 gebruiken we overal de weging van Alle tijden.':'')+
+    
     '</p></details></div>';
 }

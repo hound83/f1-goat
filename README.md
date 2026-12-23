@@ -2,15 +2,21 @@
 
 **[Open de interactieve GOAT-index op GitHub Pages](https://hound83.github.io/f1-goat/)**
 
-Versie 2.1 geeft alle 867 coureurs een profiel, ook buiten de GOAT-selectie. Bij 21 rijders is alleen een neutrale startwaarde mogelijk. Vergelijk de beste vijf, tien of vijftien seizoenen of de hele loopbaan, wissel tussen Modern (1982–2026) en Alle tijden, bekijk individuele Grands Prix en reken het kampioenschap zonder één van beide rijders door. De filters, coureur en gekozen GP zijn deelbaar via het adres van de pagina.
+Versie 2.2 geeft alle 867 coureurs een profiel, ook buiten de GOAT-selectie. Bij 21 rijders is alleen een neutrale startwaarde mogelijk. Vergelijk de beste vijf, tien of vijftien seizoenen of de hele loopbaan, wissel tussen Modern (1982–2026) en Alle tijden, bekijk individuele Grands Prix en reken het kampioenschap zonder één van beide rijders door. De filters, coureur en gekozen GP zijn deelbaar via het adres van de pagina.
 
 **Eén weging en twee tijdperken.** Modern filtert uitsluitend op seizoen. De race telt voor 65% en de kwalificatie voor 35%. De ranglijst legt het verschil tussen de koplopers uit. Klik op een naam voor de seizoensgrafiek, een onderlinge vergelijking en de afzonderlijke races.
+
+- [Van twee auto’s naar één referentie per coureur, inclusief aannames en beperkingen](docs/methode-22.md)
+- [Toets op 1.161 GP’s en alle verschuivingen van 2.1 naar 2.2](docs/validatie-22.md)
+- [Kwalificatieproblemen en uitzonderlijke tijden](docs/kwalificatie.md)
+
+### Historische analyses
 
 - [Waarom stond Fangio zo laag?](docs/fangio.md)
 - [Strafte 2.0 dominante seizoenen te hard af?](docs/dominantie.md)
 - [Wat verandert er in versie 2.1?](docs/validatie.md)
 
-Zie [de berekening](docs/model-uitleg.md), [de WK-simulatie](docs/wk-uitleg.md), [controles met historische voorbeelden](docs/validatie.md) en [bronvermelding en licenties](docs/bronnen.md).
+Zie [de berekening in 2.1](docs/model-uitleg.md), [de WK-simulatie](docs/wk-uitleg.md), [controles met historische voorbeelden](docs/validatie.md) en [bronvermelding en licenties](docs/bronnen.md).
 
 ## Website lokaal draaien
 
@@ -21,11 +27,18 @@ Met Node.js 20 of hoger controleer je de beschikbare gegevens en het rekenmodel 
 ```bash
 node tests/site_data.mjs
 node tests/ranking.mjs
+node tests/qualifying.mjs
+node tests/context.mjs
+node tests/model-22.mjs
+node tools/fit.mjs --check
+node tools/validation-22.mjs --check
 node tools/dominantie.mjs --check
 node tools/validation.mjs --check
 ```
 
-Na de databaseopbouw hieronder maakt `python tools/site_data.py` het compacte racearchief opnieuw. Het WK-overzicht heeft een eigen bron en wordt apart opgebouwd via `python tools/wk.py`. Zie de [toelichting op de herberekening](docs/wk-uitleg.md). Gebruik `node tools/validation.mjs` om het validatierapport opnieuw te genereren.
+Bij een wijziging in archief, kwalificatiecorrecties of parameters schat je de modelcoëfficiënten opnieuw met `node tools/fit.mjs`. Maak daarna het nieuwe rapport met `node tools/validation-22.mjs`. Beide commando’s draaien vanuit de hoofdmap. In de browser laadt de worker de parameters uit `fit-22.json.gz`. Zonder deze versnelling kan de worker zelf de schatting uitvoeren.
+
+Na de databaseopbouw hieronder maakt `python tools/site_data.py` het compacte racearchief opnieuw. Het WK-overzicht heeft een eigen bron en wordt apart opgebouwd via `python tools/wk.py`. Zie de [toelichting op de herberekening](docs/wk-uitleg.md). Gebruik `node tools/validation.mjs` om het historische rapport over 2.1 opnieuw te genereren.
 
 ## Historische basis en Python-rapport v0.4
 

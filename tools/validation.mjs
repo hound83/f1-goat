@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { compute } from '../docs/model.mjs';
-import { lists, combine, weights } from '../docs/ranking.mjs';
+import { compute } from '../tests/fixtures/model-v21.mjs';
+import { lists, combine, weights } from '../tests/fixtures/ranking-v21.mjs';
 import { standing, compareWK } from '../docs/wk.mjs';
 import { compute as compute20 } from '../tests/fixtures/model-v20.mjs';
 import { lists as lists20 } from '../tests/fixtures/ranking-v20.mjs';
