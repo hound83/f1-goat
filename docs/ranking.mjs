@@ -1,3 +1,4 @@
+import {perfect29} from './scale29.mjs?v=29';
 import {weighted26} from './calibration26.mjs?v=27';
 export const components=['race','quali','pace','control'];
 export const weights=()=>[75,25,0,0];
@@ -9,7 +10,11 @@ export function group(a,key){
   return m;
 }
 export function combine(row,w){
-  if(row.pre25)return weighted26(row.pre25,w);
+  if(row.pre25){
+    const value=weighted26(row.pre25,w);
+    if(value!=null&&row.calendar&&perfect29(row))return 10000;
+    return value;
+  }
   let n=0,value=0;
   components.forEach((k,i)=>{if(row[k]!=null&&w[i]>0){n+=w[i];value+=row[k]*w[i]}});
   return n?value/n:null;

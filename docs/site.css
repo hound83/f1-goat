@@ -366,3 +366,50 @@ p.selection-note{color:var(--muted);font-size:16px;line-height:1.4;margin:0 0 12
 }
 
 .support27{padding:1em 1.15em;margin:1.2em 0;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);border-radius:12px;line-height:1.55}.support27 h3{margin:0;font-size:1.08rem}.support27 p{margin:.65em 0 0}.support27 p.footnote{font-size:.96rem}
+
+/* Top 50, championship seasons and direct navigation */
+.ranking th{position:sticky;top:0;z-index:1}
+.ranking .wc{text-align:center;width:105px;color:#395766;padding-inline:8px}
+.ranking .wc span{font-size:17px;font-weight:650}
+.ranking .wc span[title^="Geen"]{color:#81939d;font-weight:400}
+.ranking tr.landed{background:#e1f4f0;box-shadow:inset 4px 0 var(--blue)}
+.title-years{display:flex;align-items:center;gap:6px;flex-wrap:wrap;grid-column:1/-1;color:var(--muted);font-size:16px}
+.title-years span{margin-right:5px;font-weight:600}
+.title-years button{padding:6px 10px;min-height:44px;background:white;border:1px solid var(--line);border-radius:8px;font-weight:650;color:var(--blue)}
+.title-years button:hover,.title-years button[aria-pressed=true]{color:white;background:var(--blue)}
+.pages29,.toplink29{padding:12px var(--pad);border-block:1px solid #e0e8ec;background:#fafcfc;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;font-size:16px}
+.bottom29,.toplink29{border-radius:0 0 var(--radius) var(--radius);border-bottom:0}
+.range29{color:var(--muted);white-space:nowrap}
+.toplink29{justify-content:center}.up29,.toplink29 button{color:var(--blue);font-weight:650;min-height:44px}
+.size29,.jump29,.jump29 label,.steps29{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.jump29 .btn{min-width:44px;background:var(--blue);color:white;border-color:var(--blue)}
+.jump29 input[type=number]{width:6em;padding-inline:8px}
+.steps29 .btn{min-width:44px;padding:2px 6px;font-size:24px;line-height:1}
+.steps29 .btn:disabled{opacity:.42;cursor:default}
+.steps29 span{text-align:center;min-width:64px;color:var(--muted)}
+@media(max-width:890px){
+ .pages29{gap:9px 15px}
+ .pages29 .steps29{justify-content:center}
+ .ranking .wc{width:75px}
+}
+@media(max-width:670px){
+ .pages29{padding:12px;gap:10px 6px}
+ .pages29 select{padding-inline:6px}
+ .pages29 .jump29{width:100%;justify-content:space-between}
+ .pages29 .jump29 label,.jump29 input[type=number]{flex:1}
+ .pages29 .steps29{width:100%;justify-content:space-between;gap:3px}
+ .pages29 .range29{font-size:15px}
+ .pages29 .up29{margin:auto}
+ .ranking .wc{width:54px;padding-inline:3px}
+ .ranking .grade{font-size:18px}
+ .ranking th:nth-child(2){white-space:normal}
+ .ranking.alle th:last-child{white-space:normal}
+ .ranking.alle th:last-child,.ranking.alle td:last-child{padding-left:4px}
+ .ranking .matches{display:block}
+ .title-years{gap:5px}
+ .title-years span{flex-basis:100%}
+ .driverhead strong{font-size:26px}
+ .driverhead h1{font-size:clamp(23px,6.6vw,30px)}
+ .driverhead{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-width:360px){.size29{width:100%;justify-content:space-between}.ranking.alle th:last-child{font-size:15px}}
