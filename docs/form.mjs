@@ -1,3 +1,4 @@
+import {race29} from './scale29.mjs?v=29';
 // Descriptive form and car-context comparisons. They never add points to a rating.
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const num = Number.isFinite;
@@ -91,7 +92,7 @@ export function renderForm(data, entries, ref, year, modern) {
     if(!years.has(e.year))years.set(e.year,[]);
     const mark=e.score;
     // Do not mix qualifying-only starts with observed race weekends.
-    const rating=num(mark)&&num(e.race)&&!e.neutral ? mark/1000 : null;
+    const rating=num(mark)&&num(e.race)&&!e.neutral ? race29(mark)/1000 : null;
     years.get(e.year).push({...e,rating});
   }
   for(const [y,round,name] of data.races) {
