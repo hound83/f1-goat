@@ -1,0 +1,176 @@
+[
+  {
+    "year": 1972,
+    "round": 4,
+    "ref": "gethin",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Gethin miste de chicane en reed tegen de afzetting. De schade aan de neus maakte een einde aan zijn race.",
+    "url": "https://www.statsf1.com/fr/1972/monaco.aspx"
+  },
+  {
+    "year": 1973,
+    "round": 6,
+    "ref": "beltoise",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Beltoise gleed bij het Casino te ver naar buiten en raakte de vangrail. De achterwielophanging brak bij die eerste klap.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1973/35/the-31st-monaco-grand-prix/"
+  },
+  {
+    "year": 1975,
+    "round": 5,
+    "ref": "jarier",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Jarier viel Lauda op de natte baan aan bij Tabac. Hij verloor de controle en raakte in de eerste ronde beide vangrails.",
+    "url": "https://www.statsf1.com/fr/1975/monaco.aspx"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "regazzoni",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Regazzoni ging in de slotfase bij zijn jacht op Scheckter te ver en reed de neus van zijn Ferrari stuk tegen de vangrail.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1976/49/the-34th-monaco-grand-prix-lauda-wins-for-ferrari/"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "hunt",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Tijdens de beslissende kwalificatie liep de versnellingsbak van Hunt drie keer vast. De monteurs moesten de bak telkens openen.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1976/49/the-34th-monaco-grand-prix-lauda-wins-for-ferrari/"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "mass",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Ook Mass kampte in de kwalificatie met een versnellingsbakprobleem bij McLaren.",
+    "url": "https://www.statsf1.com/fr/1976/monaco.aspx"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "nilsson",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "De Lotus van Nilsson sprong steeds uit de tweede versnelling. Hij moest zijn kwalificatieronden zonder die versnelling rijden.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1976/49/the-34th-monaco-grand-prix-lauda-wins-for-ferrari/"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "perkins",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Een wielmoer kwam los en Perkins verloor een voorwiel tijdens de beslissende kwalificatie.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1976/49/the-34th-monaco-grand-prix-lauda-wins-for-ferrari/"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "merzario",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "De achterwielophanging brak in de ongetimede training. De auto van Merzario was voor de laatste kwalificatie niet meer te repareren.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1976/49/the-34th-monaco-grand-prix-lauda-wins-for-ferrari/"
+  },
+  {
+    "year": 1977,
+    "round": 6,
+    "ref": "mario_andretti",
+    "phase": "qualifying",
+    "kind": "external",
+    "stage": 1,
+    "note": "Andretti gleed tijdens de laatste kwalificatie over olie uit de auto van Keegan en raakte de vangrail.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1977/61/monaco-grand-prix-9/"
+  },
+  {
+    "year": 1977,
+    "round": 6,
+    "ref": "stuck",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "De motor van Stuck ging vroeg in de laatste kwalificatie stuk. Hij bleef aangewezen op de tijd van donderdag.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1977/61/monaco-grand-prix-9/"
+  },
+  {
+    "year": 1977,
+    "round": 6,
+    "ref": "keegan",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Olie uit de motor kwam op de achterbanden van Keegan terecht. Het olieverlies hield aan in de laatste kwalificatie.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1977/61/monaco-grand-prix-9/"
+  },
+  {
+    "year": 1978,
+    "round": 5,
+    "ref": "laffite",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Problemen met de tandwielen in de versnellingsbak hinderden Laffite in de kwalificatie.",
+    "url": "https://www.statsf1.com/fr/1978/monaco.aspx"
+  },
+  {
+    "year": 1979,
+    "round": 7,
+    "ref": "jones",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Jones raakte met zijn rechtervoorwiel de vangrail. De stuurstang boog bij de klap en hij moest opgeven.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1979/63/monaco-grand-prix-8/"
+  },
+  {
+    "year": 1979,
+    "round": 7,
+    "ref": "jabouille",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "De transmissie van Jabouille brak. Hij kon in de auto van Arnoux geen goede rijpositie vinden en moest zijn poging opgeven.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1979/63/monaco-grand-prix-8/"
+  },
+  {
+    "year": 1979,
+    "round": 7,
+    "ref": "arnoux",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Een scheur in het uitlaatspruitstuk kostte Arnoux turbodruk in de beslissende kwalificatie.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1979/63/monaco-grand-prix-8/"
+  },
+  {
+    "year": 1981,
+    "round": 6,
+    "ref": "piquet",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Piquet schatte bij Tabac de ruimte verkeerd in toen hij Tambay op een ronde wilde zetten. Hij gleed tegen de vangrail zonder Tambay te raken.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1981/78/monaco-grand-prix-7/"
+  },
+  {
+    "year": 1981,
+    "round": 6,
+    "ref": "jabouille",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Technische problemen belemmerden Jabouille tijdens de kwalificatie. Hij haalde de startopstelling niet.",
+    "url": "https://www.statsf1.com/fr/1981/monaco.aspx"
+  }
+]

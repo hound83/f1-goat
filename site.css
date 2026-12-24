@@ -135,7 +135,7 @@ footer small{width:100%}
 .back{display:inline-flex;align-items:center;min-height:44px;font-size:16px;margin-top:-10px;margin-bottom:8px}
 .driverhead{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 18px;min-width:0}
 .driverhead h1{overflow-wrap:anywhere;line-height:1.13}
-.driverhead strong{font-size:clamp(32px,5vw,47px);color:var(--blue);font-weight:770;letter-spacing:-.04em}
+.driverhead strong{font-size:clamp(28px,4vw,36px);color:var(--blue);font-weight:770;letter-spacing:-.04em}
 .driverhead .tag{font-size:14px}
 .driverhead .eligible,.driverhead .boardopts{grid-column:1/-1}
 .driverhead .boardopts{justify-content:flex-start;margin-top:8px}
@@ -160,7 +160,7 @@ footer small{width:100%}
 .meter.win i{background:var(--blue)}
 .vbox p{margin:18px 0 6px}
 .vbox summary{color:var(--blue);min-height:44px;padding-top:9px}
-.yearpanel{padding-bottom:6px}
+.yearpanel{padding-top:0;padding-bottom:6px}
 .yearpanel h2{font-size:20px}
 .yearpicks{gap:8px;margin-top:14px}
 .yearcol{color:var(--blue);min-width:64px;min-height:44px;border:1px solid #b1cecc;border-radius:9px;font-weight:650;padding:7px 13px}
@@ -168,15 +168,15 @@ footer small{width:100%}
 .yearcol[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
 .allseasons>summary{color:var(--blue);font-size:16px}
 .seasonrow{display:grid;align-items:center;grid-template-columns:50px minmax(0,1fr) 44px;gap:12px;text-align:left;width:100%;border-top:1px solid #e1eaec;min-height:50px;padding:8px}
-.seasonrow span{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.seasonrow span{color:var(--muted);font-size:16px;overflow-wrap:anywhere}
 .seasonrow.picked span{color:var(--blue)}
 .seasonrow strong{text-align:right}
 .seasonrow[aria-pressed=true]{background:var(--soft)}
 .allseasons[open]{margin-bottom:12px}
-.spotlight{padding:18px var(--pad) 0;background:var(--soft);border-radius:11px;scroll-margin-block:14px;margin-bottom:16px;outline:none}
+.spotlight{scroll-margin-block:14px;margin-bottom:16px;outline:none}
 .yearhead .tag{font-size:14px;letter-spacing:.04em}
 .yearhead h2{font-size:clamp(21px,3vw,26px);margin-top:4px;overflow-wrap:anywhere}
-.yearhead strong{font-size:26px;letter-spacing:-.04em;color:var(--blue)}
+.yearhead strong{font-size:clamp(34px,4vw,43px);letter-spacing:-.04em;line-height:1.1;color:var(--blue)}
 .yearpanel .story{font-size:18px;color:var(--ink);margin:12px 0}
 .warn{font-size:16px;border-left:3px solid #cc7a23;padding:10px 14px;background:#fff7e8;border-radius:0 8px 8px 0;color:#754414;margin:10px 0}
 .metres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:12px 0 16px;font-size:16px}
@@ -280,7 +280,7 @@ footer small{width:100%}
   .yearhead .tag{font-size:14px;letter-spacing:0}
   .raceitem{padding-inline:0}
   .raceitem strong{min-width:40px}
-  .raceitem span{font-size:14px}
+  .raceitem span{font-size:16px}
 }
 @media(max-width:380px){
   nav{gap:5px}
@@ -307,9 +307,60 @@ footer small{width:100%}
 .fold>summary{overflow-wrap:anywhere;min-height:48px}
 .fold .fold{margin-top:8px}
 .fold p{line-height:1.55}
-.spotlight>.fold>summary{min-height:46px;padding:10px 0}
+.spotlight>.fold>summary{min-height:52px;padding:12px 0}
 @media(min-width:640px){.gain23{display:grid;align-items:center;grid-template-columns:1fr minmax(100px,28%);gap:20px}.track23{margin-top:0}}
 @media(max-width:600px){.fold>p{font-size:17px}.yearpanel .story{font-size:17px}.yearpicks .yearcol{min-height:44px}.seasonrow{min-height:48px}.top .brand span{display:inline;font-size:14px}}
 
 .solo-link{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;width:100%;min-height:48px;gap:4px 16px;border-top:1px solid #c6dedb;padding:10px 0;font-size:17px}
 .solo-link span+span{font-size:16px;font-weight:450}
+
+/* One season, one overview. Keep the references beside their explanations. */
+.yearhead{margin-inline:calc(-1 * var(--pad));padding:16px var(--pad);background:var(--soft);border-radius:var(--radius) var(--radius) 0 0}
+.yearhead>div{min-width:0}
+.yearhead .season-result{display:flex;flex-direction:column;align-items:flex-end;text-align:right;flex-shrink:0;max-width:48%;gap:3px}
+.season-choice{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}
+.season-choice select{width:auto;max-width:100%;font-size:20px;letter-spacing:-.02em;color:var(--ink);font-weight:750;border-color:#a1c8c0}
+.season-choice span,.season-result span{font-size:16px;line-height:1.35;font-weight:600;color:#19554f}
+.yearhead h2{margin-top:7px;line-height:1.24;font-size:clamp(18px,2.4vw,23px)}
+.season-facts{padding:8px 0 10px;margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;column-gap:20px;row-gap:0;color:#354b5c}
+.season-facts li{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:baseline;line-height:1.42;padding:7px 0}
+.season-facts strong{font-size:18px;font-weight:680;letter-spacing:-.015em;color:var(--ink);white-space:nowrap}
+.season-facts span{overflow-wrap:anywhere}
+.season-facts li+li{border-top:1px solid #e8eff0}
+p.selection-note{color:var(--muted);font-size:16px;line-height:1.4;margin:0 0 12px}
+.year-selection{border-top:1px solid var(--line);padding-top:14px}
+.year-selection .allseasons:first-child{margin-top:-14px}
+.spotlight>.fold[open]{padding-bottom:16px}
+.spotlight>.fold .fold>summary{color:var(--ink);font-weight:600}
+.spotlight>.fold .fold>summary:hover{color:var(--blue)}
+.spotlight .doclinks a{display:flex;align-items:center;min-height:44px}
+.spotlight .qa-note{border-left-width:3px;overflow-wrap:anywhere}
+.spotlight .qa-note div+div{margin-top:8px}
+.spotlight .qa-note a{display:inline-block;padding-block:4px}
+.ranking .driver small,.ranking th{font-size:16px}
+@supports not (grid-template-columns:subgrid){
+  .season-facts{display:block}
+  .season-facts li{grid-template-columns:104px auto;gap:12px}
+}
+@media(max-width:600px){
+  .yearhead{align-items:flex-start;padding-block:13px}
+  .yearhead .season-result{align-self:center;max-width:42%}
+  .season-facts{column-gap:12px}
+  .season-facts li{padding-block:8px}
+  .season-facts strong{font-size:17px}
+  .season-facts span{font-size:16px}
+  .raceitem{display:grid;grid-template-columns:minmax(0,1fr) auto 48px;min-height:52px}
+  .raceitem span{max-width:93px;text-align:right}
+  .raceitem i{display:none}
+  .ranking .matches{display:block}
+  .spotlight .qa-note{padding:10px 12px}
+  .yearhead .season-choice{display:block}
+  .season-choice span{display:block;margin-top:8px}
+  .yearhead h2{margin-top:2px}
+  .yearhead h2,.yearhead span{overflow-wrap:anywhere}
+}
+@media(max-width:370px){
+  .yearhead .season-result{max-width:39%}
+  .season-facts{column-gap:9px}
+  .season-facts strong,.season-choice span,.season-result span{font-size:16px}
+}

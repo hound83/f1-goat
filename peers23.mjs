@@ -56,7 +56,41 @@ function estimator(size,links,weight){
   };
 }
 
-function fitYear(y,seasons,requested){
+// Separate the move along a career from persistent differences between drivers.
+// Experience is start coverage of PRIOR calendars. Two half seasons count as
+// one season. Never infer age or retirement from how many future races remain.
+export function experienceByYear(byYear){
+  const years=new Map(),history=new Map();
+  for(const [year,rows] of [...byYear].sort(([a],[b])=>a-b)){
+    const calendar=new Set(rows.map(e=>e.round)).size;
+    const starts=new Map(),levels=new Map();
+    for(const e of rows){
+      if(!starts.has(e.ref))starts.set(e.ref,new Set());
+      if(e.start)starts.get(e.ref).add(e.round);
+    }
+    let sum=0,n=0;
+    for(const [ref,events] of starts){
+      const prev=history.get(ref);
+      const exp=prev?.experience??0;
+      const gap=prev?Math.max(0,year-prev.year-1):0;
+      const early=1/(1+exp);
+      const late=Math.max(0,Math.min(1,(exp-10)/6));
+      const absence=Math.min(1,gap/2);
+      // Frozen before the 2005–25 check. This describes the typical change
+      // between years of one driver, never a separate scoring component.
+      const curve=-early-.4*late-.3*absence;
+      levels.set(ref,curve);
+      sum+=events.size*curve;
+      n+=events.size;
+      if(events.size)history.set(ref,{year,experience:exp+events.size/calendar});
+    }
+    if(n)for(const [ref,v] of levels)levels.set(ref,v-sum/n);
+    years.set(year,levels);
+  }
+  return years;
+}
+
+function fitYear(y,seasons,requested,levels){
   const ids=new Map(),id=ref=>{
     if(!ids.has(ref))ids.set(ref,ids.size);
     return ids.get(ref);
@@ -65,6 +99,7 @@ function fitYear(y,seasons,requested){
   for(const [year,rows] of seasons){
     if(Math.abs(y-year)>9)continue;
     const decay=2**(-Math.abs(y-year)/3);
+    const level=levels?.get(year);
     const block={obs:[],keys:new Set(),scale:seasonScale(rows,null)};
     blocks.push(block);
     for(const z of rows){
@@ -75,7 +110,9 @@ function fitYear(y,seasons,requested){
       if(z.r!=null)edge.w+=w;
       if(z.q!=null){edge.q+=w;edge.w+=w;}
       edge.n+=z.weight;
-      block.obs.push({...z,a,b,w});
+      // Fit persistent strength on deviations from expected career development.
+      const diff=level?(level.get(z.a)??0)-(level.get(z.b)??0):0;
+      block.obs.push({...z,a,b,w,diff,r:z.r==null?null:z.r-diff});
     }
   }
   const size=ids.size,n=new Float64Array(size);
@@ -84,7 +121,7 @@ function fitYear(y,seasons,requested){
   const b=new Float64Array(size),qb=new Float64Array(size);
   const base=b.slice(),baseQ=qb.slice();
   for(const block of blocks)for(const z of block.obs){
-    z.value=z.q==null?0:z.w*clamp(.78*z.q/block.scale,2.4);
+    z.value=z.q==null?0:z.w*(clamp(.78*z.q/block.scale,2.4)-z.diff);
     const value=z.value+z.w*(z.r??0);
     base[z.a]+=value;base[z.b]-=value;
     baseQ[z.a]+=z.value;baseQ[z.b]-=z.value;
@@ -98,7 +135,7 @@ function fitYear(y,seasons,requested){
     for(const block of blocks)if(block.keys.has(k)){
       const scale=seasonScale(block.obs,k);
       for(const z of block.obs){
-        const q=z.k===k||z.q==null?0:z.w*clamp(.78*z.q/scale,2.4);
+        const q=z.k===k||z.q==null?0:z.w*(clamp(.78*z.q/scale,2.4)-z.diff);
         const delta=q-z.value, diff=delta-(z.k===k?z.w*(z.r??0):0);
         b[z.a]+=diff;b[z.b]-=diff;
         qb[z.a]+=delta;qb[z.b]-=delta;
@@ -107,7 +144,10 @@ function fitYear(y,seasons,requested){
     const names=k.split('/'),out=new Map();
     for(const ref of names){
       const i=ids.get(ref),j=ids.get(names[0]===ref?names[1]:names[0]);
-      const otherLevel=both(i,j,edge.w,b),otherQ=qual(i,j,edge.q,qb);
+      // Add the shift back at the TARGET year, preserving nulls.
+      const shift=levels?.get(y)?.get(ref)??0;
+      const level=v=>v==null?null:v+shift;
+      const otherLevel=level(both(i,j,edge.w,b)),otherQ=level(qual(i,j,edge.q,qb));
       out.set(ref,{otherLevel,otherQ,otherN:i==null?0:Math.max(0,Math.round(n[i]-edge.n))});
     }
     results.set(k,out);
@@ -115,7 +155,8 @@ function fitYear(y,seasons,requested){
   return results;
 }
 
-export function independentPeers(ctx){
+// The baseline switch is only used by research26/peers.mjs.
+export function independentPeers(ctx,{career=true}={}){
   const seasons=new Map(),wanted=new Map(),byYear=new Map();
   for(const e of ctx.all){
     e.otherLevel=e.otherQ=e.peerGap=null;
@@ -136,8 +177,9 @@ export function independentPeers(ctx){
       if(gap!=null||r!=null)seasons.get(g.year).push({a:a.ref,b:b.ref,k,r,q:gap,weight});
     }
   }
+  const levels=career?experienceByYear(byYear):null;
   for(const [y,rows] of byYear){
-    const results=fitYear(y,seasons,wanted.get(y));
+    const results=fitYear(y,seasons,wanted.get(y),levels);
     for(const e of rows){
       if(!e.peers.length)continue;
       if(e.peers.length>1)e.peerEstimates=new Map();
@@ -218,7 +260,8 @@ export function peerPanel(model,ref,year){
     return '<p><b>'+name(m)+' · '+span+'</b><br>'+description(stints)+'.</p>';
   }).join('');
   return '<details class="fold"><summary>Hoe sterk was de teamgenoot?</summary>'+
-    summary+'<p>Voor het niveau van de teamgenoot laten we alle onderlinge duels weg, ook in andere seizoenen. Nabije jaren tellen zwaarder. De resultaten hierboven zijn de afzonderlijke vergelijkingen.</p>'+
+    summary+'<p>Voor het niveau van de teamgenoot laten we alle onderlinge duels weg, ook in andere seizoenen. We wegen de omliggende negen jaar aan beide kanten mee. Nabije jaren tellen zwaarder. We houden ook rekening met de ervaring die de teamgenoot toen had en met een eventuele terugkeer na een pauze.</p>'+
     (others?'<details class="fold"><summary>'+name(ref)+' tegen andere teamgenoten bij '+esc([...teams].join(' en '))+'</summary>'+others+'</details>':'')+
     '<p>Alleen vergelijkbare finishes en de laatste gedeelde geldige kwalificatiesessie. Het percentage is het mediane tijdverschil. In het overzicht met andere teamgenoten geldt het verschil steeds voor '+name(ref)+'. Een ander seizoen kan een andere auto betekenen.</p></details>';
 }
+

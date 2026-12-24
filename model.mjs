@@ -1,10 +1,11 @@
-// F1 GOAT 2.5. Selection precedes all fitted comparisons.
-import {predict,unpackFit,packFit} from './fit.mjs?v=25';
-import {register25,select25,entrant25} from './selection25.mjs?v=25';
-import {independentPeers,otherThan} from './peers23.mjs?v=25';
-import {qualifyingBaseline} from './performance23.mjs?v=25';
-import {attach25,summary25,paceScales25,duel25} from './performance25.mjs?v=25';
-import {seasonal25,indexScore,grades25} from './calibration25.mjs?v=25';
+// F1 GOAT 2.6. Selection precedes all fitted comparisons.
+import {predict,unpackFit,packFit} from './fit.mjs?v=26';
+import {register25,select25,entrant25} from './selection25.mjs?v=26';
+import {independentPeers,otherThan} from './peers23.mjs?v=26';
+import {qualifyingBaseline} from './performance23.mjs?v=26';
+import {attach25,summary25,paceScales25,duel25} from './performance25.mjs?v=26';
+import {seasonal25,indexScore,grades25} from './calibration26.mjs?v=26';
+import {centre26,raceWidth,adjustSparse26} from './centre26.mjs?v=26';
 export {indexScore};
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const cap = (x, a) => clamp(x, -a, a);
@@ -342,7 +343,7 @@ function seasonRows(all,events,options){
     const unique=test=>new Set(rows.filter(test).map(e=>e.round)).size;
     const starts=unique(e=>e.start),wins=unique(e=>e.pos===1);
     const nRace=unique(e=>e.terms24!=null),nQuali=unique(e=>e.hasQ),nPace=unique(e=>e.p0!=null);
-    const nControl=unique(e=>e.c0!=null),duels=unique(e=>e.duel23!=null),duelWins=unique(e=>e.duel23!=null&&e.duel===1);
+    const nControl=unique(e=>e.c0!=null),duels=unique(e=>e.duel23!=null&&e.duelMode25!=='partial'&&e.duel!=null),duelWins=unique(e=>e.duel23!=null&&e.duelMode25!=='partial'&&e.duel===1);
     const valid=!indy&&3*starts>=2*calendarN&&nRace>=3&&nQuali>=3;
     const o={ref,year,era,indy,starts,wins,nRace,nQuali,nPace,nControl,duels,duelWins,valid,
       validModern:valid&&year>=1982,calendar:calendarN,
@@ -350,11 +351,13 @@ function seasonRows(all,events,options){
       carRank:avg(rows.filter(e=>e.start).map(e=>e.carRank)),counts:{},
       neutral:rows.every(e=>e.neutral)};
     o.util=summary25(rows);
+    o.partialDuels26=unique(e=>e.partial26!=null);
+    o.sparse26=unique(e=>e.sparse26);
     o.faults25=unique(e=>e.incidentApplied);
     const rounds=[...group(rows,e=>e.round).values()];
     for(const [k] of [...channels,['baseRace']]) {
       const samples=rounds.map(g=>avg(g.map(e=>e[k]).filter(x=>x!=null))).filter(x=>x!=null);
-      o[k]=avg(samples);o.counts[k]=samples.length;
+      o[k]=centre26(samples,(k==='r0'||k==='baseRace')?(options.raceWidth??raceWidth):Infinity);o.counts[k]=samples.length;
     }
     if(!indy&&o.starts)o.weekends=rounds.map(g=>[g[0].round,
       ...['r0','q0'].map(k=>avg(g.filter(e=>e[k]!=null).map(e=>e[k]))),g.some(e=>e.incidentApplied)]);
@@ -367,6 +370,7 @@ const expose = e => {
     spinApplied,teammate,duel,hasQ,car,win,carRank,carN,weak,neutral,race,quali,pace,control,score,modern}=e;
   return {ref,year,round,idx,name,team,number,status,start,finish,pos,indy,shared,fieldSize,finishRank,incident,incidentApplied,
     spinApplied,teammate,duel,duelFiltered:e.duelFiltered,otherLevel:e.otherLevel,otherQ:e.otherQ,otherN:e.otherN,peerGap:e.peerGap,excluded23:e.excluded23,duelBlocked:e.duelBlocked,expected23:e.expected23,mateExpected23:e.mateExpected23,points23:e.points23,hasQ,entrant:e.entrant,qualNote:e.qualNote,qualSource:e.qualSource,levelDelta:e.levelDelta,
+    partial26:e.partial26??null,gap26:e.partial26?.gap??(e.duelMode25==='tempo'?e.lap25?.[1]??null:null),sparse26:!!e.sparse26,
     reason25:e.reason25,source25:e.source25,duelMode25:e.duelMode25,pre25:e.pre25,contact25:e.contact25,
     terms24:e.terms24,recovery24:e.recovery24,start24:e.start24,control24:e.control24,win75:e.win75,win90:e.win90,winPair:e.winPair,teamWin:e.teamWin,expectedPoints:e.expectedPoints,qualProxy:e.proxy!=null,car,win,carRank,carN,weak,neutral,race,quali,pace,control,score,modern};
 };
@@ -374,18 +378,20 @@ export function compute(data, incidents=true, options={}) {
   const {seasonScale='partial'}=options;
   const ctx=prepare(data,incidents);
   unpackFit(ctx,data.fit??packFit(predict(ctx)));
-  independentPeers(ctx);
+  independentPeers(ctx,{career:options.career??true});
   qualifyingBaseline(ctx);
   evaluate(ctx);
   attach25(ctx,data.context24);
+  if(options.sparse!==false)adjustSparse26(ctx.all);
   const years=seasonRows(ctx.all,ctx.events,options);
   const reference=new Map();
   calibrate(group(ctx.all,o=>o.era),false,reference);
   calibrate(group(years,o=>o.era),true,reference,seasonScale);
   grades25(ctx.all,false);
-  const scale25=grades25(years,true);
+  grades25(years,true);
   for(const e of [...ctx.all,...years])e.modern=e.year>=1982?e.score:null;
   const ids=new Map(data.drivers.map((d,i)=>[d.ref,i]));
   const network=ctx.edges.filter(([a])=>!a.indy).map(([a,b,z,w])=>[ids.get(a.ref),ids.get(b.ref),a.year,z,w]);
-  return {scale25,drivers:data.drivers.map(({ref,name})=>({ref,name})),network,entries:ctx.all.map(expose),seasons:years.map(({r0,q0,p0,c0,baseRace,counts,era,...rest})=>rest)};
+  return {drivers:data.drivers.map(({ref,name})=>({ref,name})),network,entries:ctx.all.map(expose),seasons:years.map(({r0,q0,p0,c0,baseRace,counts,era,...rest})=>rest)};
 }
+
