@@ -1,3 +1,4 @@
+import {weighted26} from './calibration26.mjs?v=26';
 export const components=['race','quali','pace','control'];
 export const weights=()=>[75,25,0,0];
 const sum=a=>a.reduce((s,v)=>s+v,0);
@@ -8,7 +9,7 @@ export function group(a,key){
   return m;
 }
 export function combine(row,w){
-  if(row.pre25&&row.score!=null&&w[0]===3*w[1]&&w[1]>0)return row.score;
+  if(row.pre25)return weighted26(row.pre25,w);
   let n=0,value=0;
   components.forEach((k,i)=>{if(row[k]!=null&&w[i]>0){n+=w[i];value+=row[k]*w[i]}});
   return n?value/n:null;
@@ -44,7 +45,7 @@ function profile(driver,years,modern,n,custom){
   const short=!indyOnly&&wins>=5&&usable.length>=3&&usable.length<5;
   const selected=n?usable.slice(0,n):measured;
   // A prior is shown as a starting value only. It never grants eligibility.
-  const career=measure(measured,true)??5000;
+  const career=measure(measured,true)??5500;
   const alternative=n&&usable.length>n?measure(usable.slice(1,n+1)):null;
   let withinSeven=null;
   if(n===5&&usable.length>=5){
@@ -77,3 +78,4 @@ export function strongest(model,modern,kind,year=0,custom=null){
     (kind!=='control'||e.control!=null)&&(kind!=='pace'||e.pace!=null));
   return ranked(a.map(e=>({...e,value:kind==='quali'?e.quali:kind==='control'?e.control:kind==='pace'?e.pace:kind==='weekend'?combine(e,w):e.race})).filter(e=>e.value!=null));
 }
+

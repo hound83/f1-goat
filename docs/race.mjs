@@ -1,7 +1,7 @@
-import {pitLane, raceReport, simulation} from './report24.mjs?v=25';
-import {event23} from './events23.mjs?v=25';
-// Race detail for the v2.5 explorer. All driver navigation is delegated by the shell.
-import {combine, weights} from './ranking.mjs?v=25';
+import {pitLane, raceReport, simulation} from './report24.mjs?v=26';
+import {event23} from './events23.mjs?v=26';
+// Race detail for the v2.6 explorer. All driver navigation is delegated by the shell.
+import {combine, weights} from './ranking.mjs?v=26';
 const h = value => String(value ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
 const ok = Number.isFinite;
@@ -26,8 +26,19 @@ function incidentInfo(event, e) {
     e.duelBlocked?'Het onderlinge raceduel vervalt.':'';
   return '<aside class="rp-note"><b>Race</b> '+h(fact)+' '+h(effect)+' '+source(e.source25||event?.url)+'</aside>';
 }
+
+function partialInfo(e,items){
+  const pair=e.partial26;
+  if(!pair)return '';
+  const teammate=items.find(x=>x.entry.ref===pair.mate);
+  const title=e.duelMode25==='partial'?'Teamduel vóór de verstoring':'Rondetijden vóór de verstoring';
+  const mate=teammate?member(teammate):'de teamgenoot';
+  const difference=Math.abs(pair.gap)<.005?'vrijwel even snel als':`${fmt(Math.abs(pair.gap))}% ${pair.gap>0?'sneller':'langzamer'} dan`;
+  const effect=e.duelMode25==='partial'?'Alleen dit deel telt mee in het teamduel.':'Dit verschil is ter informatie. Deze deelname krijgt daardoor geen extra racecijfer.';
+  return `<aside class="rp-note rp-partial"><b>${title}</b>${e.reason25===pair.reason?'':h(pair.reason)} Op ${pair.n} vergelijkbare ronden tot en met ronde ${pair.last} was ${h(e.name)} ${difference} ${mate}. ${effect} ${source(pair.source)}</aside>`;
+}
 function related(items,idx,incidents) {
-  const people=items.filter(({entry:e},j)=>j!==idx && (incidents.some(t=>t.ref===e.ref)||e.reason25||e.qualNote));
+  const people=items.filter(({entry:e},j)=>j!==idx && (incidents.some(t=>t.ref===e.ref)||e.reason25||e.qualNote||e.partial26));
   if(!people.length)return '';
   return '<div class="rp-other"><span>Ook toegelicht</span>'+people.map(({row:r,entry:e})=>
     '<button type="button" data-select="'+h(e.ref)+'">'+h(r[0])+'</button>').join('')+'</div>';
@@ -88,8 +99,11 @@ function analyse(items,idx,event,w,report) {
     }
     const sharing=new Set(items.filter(x=>x.entry.shared&&x.entry.pos&&/^(Finished|\+\d+ Laps?)$/.test(x.row[14])).map(x=>x.entry.pos)).size;
     if(sharing)reasons.push(sharing===1?`Eén van de ${n} gefinishte auto’s had meerdere coureurs. Deze auto telt één keer als tegenstander.`:`Bij ${sharing} van de ${n} gefinishte auto’s wisselden de coureurs elkaar af. Elk van die auto’s telt één keer als tegenstander.`);
-    if(peer?.finish && e.terms24?.[2]!=null){
-      if(e.duelMode25==='tempo')reasons.push('Voor het teamduel tellen de rondetijden op vergelijkbare ronden.');
+    if(peer?.finish && e.terms24?.[2]!=null&&!e.partial26){
+      if(e.duelMode25==='tempo'){
+        const speed=ok(e.gap26)?(Math.abs(e.gap26)<.005?'vrijwel even snel':`${fmt(Math.abs(e.gap26))}% ${e.gap26>0?'sneller':'langzamer'}`):null;
+        reasons.push(speed?`Op vergelijkbare ronden was ${h(r[0])} ${speed} ${Math.abs(e.gap26)<.005?'als':'dan'} de teamgenoot.`:'Voor het teamduel tellen de rondetijden op vergelijkbare ronden.');
+      }
       else if(e.duelMode25==='finish')reasons.push('Voor het teamduel tellen de finishplaatsen. Er zijn te weinig vergelijkbare rondetijden.');
       const team=items.filter(x=>x.entry.team===e.team&&!x.entry.shared);
       if(team.length===2 && e.year>=1982)reasons.push(`Teamgenoot ${member(other)} eindigde op ${pos(peer.pos)}.`);
@@ -123,7 +137,7 @@ function analyse(items,idx,event,w,report) {
     <div class="rp-verdict"><div><h3>${heading(e,r,shared,report)}</h3><p>${reasons.join(' ')}</p></div>
       ${simulation(report,e)}</div>
     ${e.qualNote?`<aside class="rp-note"><b>Kwalificatie</b> ${h(e.qualNote)} ${source(e.qualSource)}</aside>`:''}
-    ${incidentInfo(event,e)}
+    ${incidentInfo(event,e)}${partialInfo(e,items)}
   </div>`;
 }
 function breakdown(e,w) {
@@ -133,7 +147,7 @@ function breakdown(e,w) {
   return '<div class="rp-bars">'+values.map(([k,v,w])=>'<div><span>'+k+'</span><span class="rp-track">'+
     (ok(v)?'<i style="width:'+Math.min(100,Math.max(0,v/100))+'%"></i>':'')+'</span><b>'+grade(v)+'</b><small>'+
     (ok(v)?fmt(100*w/total,0)+'%':'–')+'</small></div>').join('')+
-    '</div><p class="rp-muted">'+(w[0]===3*w[1]?'De gewichten gelden vóór de omzetting naar een cijfer.':'Je eigen weging geldt voor de deelcijfers.')+' Alleen gemeten onderdelen tellen mee.</p>';
+    '</div><p class="rp-muted">De gewichten gelden vóór de omzetting naar een cijfer. Alleen gemeten onderdelen tellen mee.</p>';
 }
 function timing(row) {
   const cells=[row[12],row[13]].map((t,i)=>{
@@ -190,7 +204,7 @@ function details(items,idx,times,w,report) {
      <p class="rp-muted">Deze aparte schatting gebruikt ${h(e.carN)} andere ${e.carN===1?'GP':'GP’s'} van deze constructeur en vergelijkt alleen met de finishers. Het model kent het exacte potentieel van deze auto op dit circuit niet.</p>`:
     `<p>De aparte schatting zonder startpositie ontbreekt voor deze deelname.</p>`;
   const terms=e.terms24;
-  const duel=e.duelMode25==='tempo'?'teamduel op rondetijden':'teamduel op finishplaatsen';
+  const duel=e.duelMode25==='partial'?'teamduel op ronden vóór de verstoring':e.duelMode25==='tempo'?'teamduel op rondetijden':'teamduel op finishplaatsen';
   const context=['uitslag tegenover de verwachting','tempo tegenover het veld',duel,'opmars']
     .filter((label,i)=>terms?.[i]!=null&&(i!==3||e.control24!==1));
   return `<details class="rp-panel rp-detail">
@@ -202,6 +216,7 @@ function details(items,idx,times,w,report) {
     <dl class="rp-facts">${fields.map(([k,v])=>`<div><dt>${k}</dt><dd>${h(v)}</dd></div>`).join('')}</dl>
     ${times.length?`<p class="rp-muted">${times.join(' &nbsp; · &nbsp; ')}</p>`:''}
     ${timing(r)}
+    ${e.sparse26?'<p class="rp-muted">Voor het teamduel zijn finishplaatsen bekend, maar ontbreken positiewisselingen. De schatting is deels afgeleid uit races die we met dezelfde beperkte gegevens opnieuw hebben beoordeeld.</p>':''}
     ${context.length?`<p class="rp-muted"><b>In de racebeoordeling</b> · ${context.join(' · ')}. ${context.includes('opmars')?'De opmars telt minder zwaar naarmate de coureur langer op kop reed.':''}</p>`:''}
   </details>`;
 }

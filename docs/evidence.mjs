@@ -1,5 +1,6 @@
-import {lists,weights,combine} from './ranking.mjs?v=25';
-import {seasonal25,percent25,deduction25} from './calibration25.mjs?v=25';
+import {lists,weights,combine} from './ranking.mjs?v=26';
+import {seasonal25,weighted26,deduction25} from './calibration26.mjs?v=26';
+import {centre26,raceWidth} from './centre26.mjs?v=26';
 const cache=new WeakMap();
 const fmt=(x,k=2)=>x.toLocaleString('nl-NL',{minimumFractionDigits:k,maximumFractionDigits:k});
 const h=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -9,35 +10,49 @@ const runs=600;
 // drivers see the same draws. Preserve eligibility and the fitted parameters.
 // Recompute the means and the separate deduction on each sampled calendar.
 // The reference distribution, fitted cars and comparison eligibility stay fixed.
-export function seasonScales(model){
-  const valid=model.seasons.filter(y=>y.valid);
-  const component=key=>valid.map(y=>y.pre25?.[key]).filter(Number.isFinite).sort((a,b)=>a-b);
-  return {overall:model.scale25,race:component('race'),quali:component('quali')};
-}
-export function seasonDraw(y,w,draw,scales){
-  let r=0,q=0,nr=0,nq=0,faults=0;
+export function seasonDraw(y,w,draw){
+  const rs=[],qs=[];
+  let faults=0;
   for(const [round,rv,qv,fault] of y.weekends||[]){
     const k=draw[round]||0;
-    if(rv!=null){r+=k*rv;nr+=k;}
-    if(qv!=null){q+=k*qv;nq+=k;}
+    for(let i=0;i<k;i++){
+      if(rv!=null)rs.push(rv);
+      if(qv!=null)qs.push(qv);
+    }
     if(fault)faults+=k;
   }
-  if(!nr&&!nq)return combine(y,w);
-  const component=(key,n,total)=>{
+  if(!rs.length&&!qs.length)return combine(y,w);
+  const component=(key,values)=>{
     const original=y.pre25?.[key];
-    if(!n||original==null)return original;
+    if(!values.length||original==null)return original;
     const [center,sd]=y[key+'Scale'];
-    return seasonal25((total/n-center)/sd,n,key);
+    return seasonal25((centre26(values,key==='race'?raceWidth:Infinity)-center)/sd,values.length,key);
   };
-  let race=component('race',nr,r);
-  if(race!=null&&nr)race=Math.max(0,race-deduction25(nr,faults));
-  const quali=component('quali',nq,q);
-  const rw=race==null?0:w[0],qw=quali==null?0:w[1];
-  if(!rw&&!qw)return null;
-  const raw=(rw*(race??0)+qw*(quali??0))/(rw+qw);
-  if(!scales?.overall?.length)return raw;
-  return combine({pre25:{race,quali},score:percent25(raw,scales.overall),
-    race:percent25(race,scales.race),quali:percent25(quali,scales.quali)},w);
+  let race=component('race',rs);
+  if(race!=null&&rs.length)race=Math.max(0,race-deduction25(rs.length,faults));
+  return weighted26({race,quali:component('quali',qs)},w);
+}
+// One driver-season is varied at a time. Never count that season as its own rival.
+export function seasonSensitivity26(model,y,w,modern=false){
+  if(!y?.valid||!y.weekends?.length||(modern&&y.year<1982))return null;
+  const weight=w||weights(modern);
+  const rivals=model.seasons.filter(s=>s.valid&&(!modern||s.year>=1982)&&
+    (s.year!==y.year||s.ref!==y.ref)).map(s=>[combine(s,weight),s.ref,s.year]);
+  const draw=Array(Math.max(...y.weekends.map(t=>t[0]))+1).fill(1);
+  let lo=Infinity,hi=0;
+  for(const [round,r,q,f] of y.weekends){
+    if(r==null&&q==null&&!f)continue;
+    draw[round]=0;
+    const value=seasonDraw(y,weight,draw);
+    draw[round]=1;
+    if(value==null)continue;
+    let pos=1;
+    for(const [v,ref,year] of rivals){
+      if(v>value||v===value&&(ref.localeCompare(y.ref,'en')<0||ref===y.ref&&year<y.year))pos++;
+    }
+    lo=Math.min(lo,pos);hi=Math.max(hi,pos);
+  }
+  return hi?{lo,hi}:null;
 }
 // Both callers use the same generator. The browser yields between batches.
 function* batches(model,modern,n,custom){
@@ -45,7 +60,6 @@ function* batches(model,modern,n,custom){
   if(!known){known=new Map();cache.set(model,known);}
   const w=custom||weights(modern),key=[modern,n,...w].join('/');
   if(known.has(key))return known.get(key);
-  const scales=seasonScales(model);
   const {goat}=lists({drivers:model.drivers},model,{modern,n,custom});
   // A sorted ratings table must not change the calendar or the shared draws.
   const rounds=new Map();
@@ -68,7 +82,7 @@ function* batches(model,modern,n,custom){
       draws.set(year,count);
     }
     for(const rec of pool){
-      const values=rec.seasons.map(y=>seasonDraw(y,w,draws.get(y.year),scales));
+      const values=rec.seasons.map(y=>seasonDraw(y,w,draws.get(y.year)));
       if(n)values.sort((a,b)=>b-a);
       let total=0,s=0;
       for(let j=0;j<(n||values.length);j++){
@@ -206,3 +220,4 @@ export function evidencePanel(model,ref,modern,n,custom,eligible){
   });
   return fold(`<div id="${id}"><p role="status">We berekenen de rangorde ${runs} keer.</p><progress aria-label="Herhalingen" max="${runs}" value="0"></progress></div>`);
 }
+

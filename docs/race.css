@@ -210,3 +210,12 @@
   .rp-sim :is(th,td){padding-inline:2px}
   .rp-sim td{white-space:nowrap}
 }
+
+.rp-root .rp-note,.rp-root .rp-note b,.rp-bars>div,.rp-bars small{font-size:16px}
+.rp-root .rp-partial{background:#e8f7f3;border-color:var(--blue)}
+.rp-partial button{font-weight:650;color:var(--blue);text-decoration:underline;text-underline-offset:.2em}
+.rp-bars>div{grid-template-columns:98px minmax(0,1fr) 48px 45px}
+@container(max-width:340px){
+  .rp-bars>div{grid-template-columns:1fr 50px 48px}
+  .rp-bars .rp-track{display:none}
+}

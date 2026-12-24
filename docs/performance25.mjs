@@ -1,6 +1,27 @@
 // A field-only pace channel, and exactly one duel channel. Fallback to
 // positions only when no eligible paired lap sample exists.
-import {otherThan} from './peers23.mjs?v=25';
+import {otherThan} from './peers23.mjs?v=26';
+import {windows26} from './paired26.mjs?v=26';
+import {cutoff26} from './window26.mjs?v=26';
+const perDriver=new Map();
+for(const [gp,a,b,n,last,gap,stop] of windows26){
+  perDriver.set(gp+':'+a,[b,n,last,gap,stop]);
+  perDriver.set(gp+':'+b,[a,n,last,-gap,stop]);
+}
+export function partialEvidence26(e){
+  const window=perDriver.get(e.year+':'+e.round+':'+e.ref);
+  if(!window||e.peers?.length!==1)return null;
+  const [mate,n,last,gap,stop]=window,m=e.peers[0];
+  if(m.ref!==mate||m.entrant!==e.entrant||m.shared||e.shared||n<8||last>=stop-3||
+    e.lap25?.[2]!==m.ref||m.lap25?.[2]!==e.ref)return null;
+  const cuts=[e,m].map(x=>cutoff26(x)??Infinity);
+  if(Math.min(...cuts)!==stop)return null;
+  const affected=cuts[0]===stop?e:m;
+  const issue=affected.cut26;
+  const reason=issue?.note??'Na de laatste geregistreerde ronde volgde uitval door een ongeval, spin of botsing. De laatste drie voltooide ronden blijven uit voorzorg buiten het duel.';
+  const source=issue?.url??'https://github.com/TracingInsights/RaceData/tree/main/data';
+  return {mate,n,last,gap,stop,reason,source};
+}
 const cap=(v,t)=>Math.max(-t,Math.min(t,v));
 const sum=a=>a.reduce((s,n)=>s+n,0);
 const mean=a=>a.length?sum(a)/a.length:null;
@@ -24,6 +45,15 @@ export function paceScales25(ctx){
   return scale;
 }
 export function duel25(e,mates,medianGap){
+  // A clean prefix is visible on both sides. A DNF never becomes a
+  // finish, an extra race observation, or a head-to-head finish victory.
+  e.partial26=partialEvidence26(e);
+  if(!mates.length&&e.partial26&&e.finish&&!e.duelBlocked&&!e.excluded23){
+    const prior=otherThan(e.peers[0],e.ref);
+    const delta=.701659*cap(e.partial26.gap/medianGap,2.5);
+    e.duelMode25='partial';
+    return (prior==null ? .7:1)*cap(delta,1.85)+.68*(prior??0);
+  }
   let timed=false;
   const values=mates.map(m=>{
     const prior=otherThan(m,e.ref);
@@ -77,4 +107,3 @@ export function summary25(rows){
   return {n,pts,expected,strong,aboveStrong:pts-strong,fraction:space>0?(pts-expected)/space:null,
     reliability:n?Math.min(1,expected/(2*n))*space/(space+25):0,duels:a.filter(e=>e.duel23!=null).length};
 }
-

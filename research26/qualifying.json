@@ -1,0 +1,52 @@
+[
+  {
+    "year": 2022,
+    "round": 15,
+    "ref": "hamilton",
+    "phase": "qualifying",
+    "stage": 3,
+    "kind": "lost_attempt",
+    "note": "Na de spin van Pérez maakte de gele vlag een einde aan de laatste snelle ronde in Q3.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-the-netherlands.20BtHJsKtp7QUVaTE2hnhH"
+  },
+  {
+    "year": 2022,
+    "round": 15,
+    "ref": "russell",
+    "phase": "qualifying",
+    "stage": 3,
+    "kind": "lost_attempt",
+    "note": "Na de spin van Pérez maakte de gele vlag een einde aan de laatste snelle ronde in Q3.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-the-netherlands.20BtHJsKtp7QUVaTE2hnhH"
+  },
+  {
+    "year": 2022,
+    "round": 15,
+    "ref": "tsunoda",
+    "phase": "qualifying",
+    "stage": 3,
+    "kind": "lost_attempt",
+    "note": "Na de spin van Pérez maakte de gele vlag een einde aan de laatste snelle ronde in Q3.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-the-netherlands.20BtHJsKtp7QUVaTE2hnhH"
+  },
+  {
+    "year": 2023,
+    "round": 6,
+    "ref": "norris",
+    "phase": "qualifying",
+    "stage": 3,
+    "kind": "lost_attempt",
+    "note": "Norris trof Leclerc in de tunnel en werd op zijn snelle ronde in Q3 gehinderd.",
+    "url": "https://www.formula1.com/es-ES/latest/article/leclerc-hit-with-three-place-grid-penalty-for-impeding-norris-in-monaco.2OJL1fzUqp8U5vQqhXEzG3"
+  },
+  {
+    "year": 2023,
+    "round": 8,
+    "ref": "gasly",
+    "phase": "qualifying",
+    "stage": 1,
+    "kind": "lost_attempt",
+    "note": "Gasly moest voor Sainz uitwijken bij de laatste chicane en verloor zijn slotpoging in Q1.",
+    "url": "https://www.formula1.com/it-IT/latest/article/sainz-handed-three-place-grid-penalty-for-impeding-gasly-in-montreal.54sHU8kH2Rn0ETKlweeQdR"
+  }
+]

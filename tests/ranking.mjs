@@ -9,10 +9,10 @@ const read = file => readFileSync(new URL('../docs/' + file, import.meta.url));
 const data = JSON.parse(gunzipSync(read('archive.json.gz')));
 data.incidents = JSON.parse(read('incidenten.json'));
 const packed=name=>JSON.parse(gunzipSync(read(name+'.json.gz')));
-data.fit=packed('fit-25');
+data.fit=packed('fit-26');
 data.measurements25=packed('meting-25');
-data.facts25=JSON.parse(read('feiten25.json'));
-data.context24=packed('context-25');
+data.facts25=JSON.parse(read('feiten26.json'));
+data.context24=packed('context-26');
 const model = compute(data, true);
 const allTime = lists(data, model, {modern:false});
 const modern = lists(data, model);
@@ -32,7 +32,7 @@ assert.equal(allTime.all.length, 867);
 assert.ok(data.drivers.every(d => allTime.byRef.has(d.ref)));
 assert.equal(allTime.all.filter(d => d.neutral).length, 21);
 assert.equal(allTime.all.filter(d => d.indyOnly).length, 103);
-assert.ok(allTime.all.filter(d => d.neutral).every(d => d.value === 5000 && !d.goat));
+assert.ok(allTime.all.filter(d => d.neutral).every(d => d.value === 5500 && !d.goat));
 assert.ok(allTime.all.filter(d => d.indyOnly).every(d => !d.goat));
 assert.equal(data.drivers.filter(d => former(d) !== null).length, 189);
 close(former(data.drivers.find(d => d.ref === 'max_verstappen')), 8467.9835043);
@@ -89,7 +89,7 @@ checkRows(custom.goat);
 assert.ok(custom.goat.every(d => d.selected.every(s => s.value === s.quali)));
 const prior = lists(data,model,{modern:false,custom:[0,0,0,0]});
 assert.equal(prior.goat.length,0);
-assert.ok(prior.all.every(d => d.neutral && d.value === 5000));
+assert.ok(prior.all.every(d => d.neutral && d.value === 5500));
 
 // A race row's finishing position must survive sorting by rating.
 const result = ranked([{ref:'a',round:2,pos:12,value:9},{ref:'b',round:2,pos:5,value:10}]);
@@ -144,7 +144,7 @@ assert.ok(arg.find(e=>e.ref==='fangio').win<.2);
 assert.ok(arg.filter(e=>e.shared).every(e=>e.race===null&&!e.finish));
 assert.ok(model.entries.find(e=>e.year===1953&&e.round===7&&e.ref==='farina').finish);
 assert.ok(model.entries.every(e=>!e.shared||e.duel==null));
-assert.ok(model.entries.filter(e=>e.finish&&e.pos===1&&!e.indy&&!e.excluded23).every(e=>e.race>5000));
+assert.ok(model.entries.filter(e=>e.finish&&e.pos===1&&!e.indy&&!e.excluded23).every(e=>e.race>5500));
 
 console.log('Ranking OK: 867 drivers, 21 priors, both eras, four horizons, custom weights, incidents and seven boards.');
 

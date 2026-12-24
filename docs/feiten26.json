@@ -1,0 +1,673 @@
+[
+  {
+    "year": 1984,
+    "round": 6,
+    "ref": "mansell",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Mansell verklaarde dat hij in de klim na Sainte-Dévote de verkeerde lijn koos. Op de natte wegmarkering verloor hij de controle over zijn Lotus.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1984/84/reflections-in-the-monte-carlo-puddles/"
+  },
+  {
+    "year": 1988,
+    "round": 3,
+    "ref": "senna",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Senna verloor vanuit de leiding de controle en reed in de vangrail bij Portier.",
+    "url": "https://www.formula1.com/nl-NL/latest/article/moments-in-time-ayrton-senna.5hUILgBi61MBdBR0btxAPe"
+  },
+  {
+    "year": 1996,
+    "round": 14,
+    "ref": "damon_hill",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Hill verklaarde dat hij in de zesde ronde de chicane te krap nam en de bandenstapel raakte. Daarbij brak de voorwielophanging.",
+    "url": "https://www.independent.co.uk/sport/i-was-lucky-to-keep-my-lead-intact-1362726.html"
+  },
+  {
+    "year": 1997,
+    "round": 7,
+    "ref": "villeneuve",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Villeneuve verklaarde dat hij de laatste chicane te snel inreed. Hij verloor de achterkant en botste tegen de muur.",
+    "url": "https://www.formula1.com/en/latest/article/watch-11-infamous-crashes-at-canadas-wall-of-champions.mhn0IfGSTw6loqIMWyv1s"
+  },
+  {
+    "year": 1997,
+    "round": 17,
+    "ref": "villeneuve",
+    "phase": "race",
+    "kind": "contact",
+    "note": "Villeneuve reed na de botsing met Schumacher in de 48e ronde door en finishte als derde.",
+    "url": "https://www.motorsport.com/f1/news/anger-desperation-f1-most-controversial-clashes/10729296/"
+  },
+  {
+    "year": 1999,
+    "round": 6,
+    "ref": "damon_hill",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Hill raakte de muur bij de laatste chicane en schreef de crash toe aan een eigen fout.",
+    "url": "https://www.formula1.com/en/latest/article/watch-11-infamous-crashes-at-canadas-wall-of-champions.mhn0IfGSTw6loqIMWyv1s"
+  },
+  {
+    "year": 1999,
+    "round": 6,
+    "ref": "michael_schumacher",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Schumacher raakte buiten de ideale lijn, gleed de muur in en nam de verantwoordelijkheid voor de crash.",
+    "url": "https://www.formula1.com/en/latest/article/watch-11-infamous-crashes-at-canadas-wall-of-champions.mhn0IfGSTw6loqIMWyv1s"
+  },
+  {
+    "year": 1999,
+    "round": 6,
+    "ref": "villeneuve",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Villeneuve verklaarde dat hij de chicane te snel inging, de controle verloor en tegen de muur reed.",
+    "url": "https://www.formula1.com/en/latest/article/watch-11-infamous-crashes-at-canadas-wall-of-champions.mhn0IfGSTw6loqIMWyv1s"
+  },
+  {
+    "year": 2002,
+    "round": 16,
+    "ref": "barrichello",
+    "phase": "race",
+    "kind": "decisive_order",
+    "note": "Schumacher vertraagde voor een gezamenlijke finish met Barrichello. Barrichello passeerde de lijn als eerste.",
+    "url": "https://www.autosport.com/f1/news/schumacher-grants-indy-win-to-barrichello-5061209/5061209/"
+  },
+  {
+    "year": 2002,
+    "round": 16,
+    "ref": "michael_schumacher",
+    "phase": "race",
+    "kind": "decisive_order",
+    "note": "Schumacher vertraagde voor een gezamenlijke finish met Barrichello. Barrichello passeerde de lijn als eerste.",
+    "url": "https://www.autosport.com/f1/news/schumacher-grants-indy-win-to-barrichello-5061209/5061209/"
+  },
+  {
+    "year": 2005,
+    "round": 8,
+    "ref": "button",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Button verklaarde dat hij eerst vuil op de banden kreeg en vervolgens met onderstuur bij de laatste chicane de muur raakte. Hij schreef dat aan zichzelf toe.",
+    "url": "https://www.formula1.com/en/latest/article/watch-11-infamous-crashes-at-canadas-wall-of-champions.mhn0IfGSTw6loqIMWyv1s"
+  },
+  {
+    "year": 2012,
+    "round": 12,
+    "ref": "karthikeyan",
+    "phase": "race",
+    "kind": "technical",
+    "note": "Karthikeyan meldde na zijn tweede pitstop problemen met de ophanging voordat hij van de baan spinde.",
+    "url": "https://www.pitpass.com/47161/Belgian-GP-Race-notes-HRT"
+  },
+  {
+    "year": 2012,
+    "round": 13,
+    "ref": "alonso",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 3,
+    "note": "Alonso meldde in Q3 een vermoedelijk defect aan de achterste stabilisatorstang.",
+    "url": "https://www.autosport.com/f1/news/italian-gp-fernando-alonso-says-monza-pole-would-have-been-easy-for-ferrari-4457495/4457495/"
+  },
+  {
+    "year": 2012,
+    "round": 19,
+    "ref": "alonso",
+    "phase": "race",
+    "kind": "order",
+    "note": "Ferrari verbrak het zegel van Massa’s versnellingsbak. Zijn gridstraf van vijf plaatsen bracht Alonso naar de schonere kant van de startopstelling.",
+    "url": "https://www.autosport.com/f1/news/united-states-gp-ferrari-incurs-penalty-for-massa-to-boost-alonso-4462642/4462642/"
+  },
+  {
+    "year": 2012,
+    "round": 19,
+    "ref": "massa",
+    "phase": "race",
+    "kind": "order",
+    "note": "Ferrari verbrak het zegel van Massa’s versnellingsbak. Zijn gridstraf van vijf plaatsen bracht Alonso naar de schonere kant van de startopstelling.",
+    "url": "https://www.autosport.com/f1/news/united-states-gp-ferrari-incurs-penalty-for-massa-to-boost-alonso-4462642/4462642/"
+  },
+  {
+    "year": 2012,
+    "round": 20,
+    "ref": "alonso",
+    "phase": "race",
+    "kind": "order",
+    "note": "Massa liet Alonso tijdens de race voorbij voor de tweede plaats.",
+    "url": "https://www.fia.com/news/button-wins-vettel-world-champion"
+  },
+  {
+    "year": 2012,
+    "round": 20,
+    "ref": "massa",
+    "phase": "race",
+    "kind": "order",
+    "note": "Massa liet Alonso tijdens de race voorbij voor de tweede plaats.",
+    "url": "https://www.fia.com/news/button-wins-vettel-world-champion"
+  },
+  {
+    "year": 2015,
+    "round": 12,
+    "ref": "hulkenberg",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 3,
+    "note": "Force India berekende de brandstofhoeveelheid verkeerd. Hülkenberg kwam na zijn eerste poging in Q3 stil te staan en miste de tweede run op nieuwe banden.",
+    "url": "https://www.autosport.com/f1/news/italian-gp-nico-hulkenbergs-car-ran-out-of-fuel-in-f1-qualifying-5001594/5001594/"
+  },
+  {
+    "year": 2016,
+    "round": 13,
+    "ref": "hamilton",
+    "phase": "qualifying",
+    "kind": "external",
+    "stage": 1,
+    "note": "Hamilton kreeg gridstraffen wegens motorwissels. Hij beperkte zijn kwalificatie tot één tijd binnen de 107%-grens in Q1.",
+    "url": "https://f1i.com/news/68699-rosberg-edges-verstappen-raikkonen-pole.html"
+  },
+  {
+    "year": 2019,
+    "round": 1,
+    "ref": "hamilton",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Mercedes constateerde schade aan de vloer die de balans en prestaties van Hamilton tijdens een groot deel van de race beïnvloedde.",
+    "url": "https://www.formula1.com/en/latest/article/revealed-the-floor-damage-sustained-by-hamiltons-mercedes-in-australia.4vkJz23RABpMkzIEAzwaf8"
+  },
+  {
+    "year": 2019,
+    "round": 12,
+    "ref": "bottas",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Bottas raakte in de openingsronde Hamilton en Leclerc. Daarbij liep zijn voorvleugel schade op.",
+    "url": "https://www.formula1.com/en/video/hungarian-gp-bottas-contact-with-hamilton-and-leclerc-on-lap-1.6079386710001"
+  },
+  {
+    "year": 2019,
+    "round": 15,
+    "ref": "bottas",
+    "phase": "race",
+    "kind": "order",
+    "note": "Mercedes vroeg Bottas na zijn pitstop rustiger te rijden zodat Hamilton na zijn stop voor hem kon blijven.",
+    "url": "https://www.formula1.com/en/latest/article/there-are-certain-rules-bottas-has-no-qualms-with-mercedes-singapore.39LHh9U6TjcFKzqTxp4X5V"
+  },
+  {
+    "year": 2019,
+    "round": 15,
+    "ref": "hamilton",
+    "phase": "race",
+    "kind": "order",
+    "note": "Mercedes vroeg Bottas na zijn pitstop rustiger te rijden zodat Hamilton na zijn stop voor hem kon blijven.",
+    "url": "https://www.formula1.com/en/latest/article/there-are-certain-rules-bottas-has-no-qualms-with-mercedes-singapore.39LHh9U6TjcFKzqTxp4X5V"
+  },
+  {
+    "year": 2019,
+    "round": 20,
+    "ref": "albon",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Na contact met Hamilton in de slotfase spinde Albon en viel hij terug tot buiten de punten.",
+    "url": "https://www.formula1.com/en/video/brazil-2019-hamilton-spins-albon-around-and-out-of-the-podium.1687516738252309219"
+  },
+  {
+    "year": 2020,
+    "round": 2,
+    "ref": "perez",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 1,
+    "note": "De rode vlag na de spin van Giovinazzi onderbrak de laatste snelle ronde van Pérez in Q1.",
+    "url": "https://www.formula1.com/es-ES/latest/article/what-the-teams-said-qualifying-in-styria.6aMu9CPb8ZqHisYtmJCQ3V"
+  },
+  {
+    "year": 2021,
+    "round": 5,
+    "ref": "bottas",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 3,
+    "note": "De rode vlag na de crash van Leclerc onderbrak de laatste poging in Q3. De eerder gereden tijd bleef staan.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-monaco-2021.3nP0Et7KdxuHn8nOBI4pnt"
+  },
+  {
+    "year": 2021,
+    "round": 5,
+    "ref": "gasly",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 3,
+    "note": "De rode vlag na de crash van Leclerc onderbrak de laatste poging in Q3. De eerder gereden tijd bleef staan.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-monaco-2021.3nP0Et7KdxuHn8nOBI4pnt"
+  },
+  {
+    "year": 2021,
+    "round": 5,
+    "ref": "hamilton",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 3,
+    "note": "De rode vlag na de crash van Leclerc onderbrak de laatste poging in Q3. De eerder gereden tijd bleef staan.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-monaco-2021.3nP0Et7KdxuHn8nOBI4pnt"
+  },
+  {
+    "year": 2021,
+    "round": 5,
+    "ref": "max_verstappen",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 3,
+    "note": "De rode vlag na de crash van Leclerc onderbrak de laatste poging in Q3. De eerder gereden tijd bleef staan.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-monaco-2021.3nP0Et7KdxuHn8nOBI4pnt"
+  },
+  {
+    "year": 2021,
+    "round": 5,
+    "ref": "sainz",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 3,
+    "note": "De rode vlag na de crash van Leclerc onderbrak de laatste poging in Q3. De eerder gereden tijd bleef staan.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-monaco-2021.3nP0Et7KdxuHn8nOBI4pnt"
+  },
+  {
+    "year": 2021,
+    "round": 7,
+    "ref": "stroll",
+    "phase": "qualifying",
+    "kind": "red_flag",
+    "stage": 1,
+    "note": "De crash van Mick Schumacher beëindigde Q1 terwijl Stroll nog geen geldige tijd had. Zijn eerdere ronde was geschrapt wegens het overschrijden van de baanlimieten.",
+    "url": "https://www.formula1.com/it-IT/latest/article/watch-schumacher-crash-ends-q1-early-at-paul-ricard-and-costs-stroll-a.6Np1NENd5xpAn7F3SqI3ki"
+  },
+  {
+    "year": 2021,
+    "round": 10,
+    "ref": "hamilton",
+    "phase": "race",
+    "kind": "contact",
+    "note": "Hamilton reed na de botsing met Verstappen in Copse door.",
+    "url": "https://www.fia.com/sites/default/files/decision-document/2021%20British%20Grand%20Prix%20-%20Offence%20-%20Car%2044%20-%20Causing%20a%20collision%20with%20car%2033.pdf#page=1"
+  },
+  {
+    "year": 2021,
+    "round": 11,
+    "ref": "max_verstappen",
+    "phase": "race",
+    "kind": "damage",
+    "note": "Verstappen liep bij het incident in de eerste bocht zware schade op en reed na de onderbreking verder met een beschadigde auto.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-hungary-2021.kaRDJ6GzhC746kreYLQKa"
+  },
+  {
+    "year": 2021,
+    "round": 11,
+    "ref": "ricciardo",
+    "phase": "race",
+    "kind": "damage",
+    "note": "Ricciardo reed na de botsing in de eerste bocht met aanzienlijke schade door.",
+    "url": "https://www.formula1.com/es-ES/latest/article/for-a-moment-i-thought-i-got-through-ricciardo-says-turn-1-crash-damage-was.7yANptGM9q5nvyvd2IZ32x"
+  },
+  {
+    "year": 2021,
+    "round": 15,
+    "ref": "max_verstappen",
+    "phase": "qualifying",
+    "kind": "external",
+    "stage": 1,
+    "note": "Verstappen beperkte zich wegens zijn gridstraf tot installatieronden en zette geen tijd in Q1.",
+    "url": "https://www.formula1.com/nl-NL/latest/article/what-the-teams-said-qualifying-in-russia-2021.xuDmZmr7eI5Y3UN2GNNZe"
+  },
+  {
+    "year": 2022,
+    "round": 8,
+    "ref": "max_verstappen",
+    "phase": "race",
+    "kind": "order",
+    "note": "Red Bull vroeg Pérez via de radio om niet met Verstappen te vechten toen die hem naderde. Pérez liet ruimte in de eerste bocht.",
+    "url": "https://racer.com/2022/06/13/no-fighting-was-the-right-call-perez"
+  },
+  {
+    "year": 2022,
+    "round": 8,
+    "ref": "perez",
+    "phase": "race",
+    "kind": "order",
+    "note": "Red Bull vroeg Pérez via de radio om niet met Verstappen te vechten toen die hem naderde. Pérez liet ruimte in de eerste bocht.",
+    "url": "https://racer.com/2022/06/13/no-fighting-was-the-right-call-perez"
+  },
+  {
+    "year": 2022,
+    "round": 17,
+    "ref": "max_verstappen",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 3,
+    "note": "Red Bull riep Verstappen tijdens zijn laatste snelle ronde in Q3 naar de pits om voldoende brandstof over te houden voor de controle. Eerder in Q3 had hij al een tijd gereden.",
+    "url": "https://www.formula1.com/fr-FR/latest/article/what-the-teams-said-qualifying-in-singapore-2022.73u8qmIejC6MnyCmOsqbLp"
+  },
+  {
+    "year": 2023,
+    "round": 4,
+    "ref": "de_vries",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "De Vries raakte de muur en viel uit. Hij nam zelf de verantwoordelijkheid voor zijn fout.",
+    "url": "https://www.formula1.com/en/video/i-screwed-up-and-i-paid-the-price-admits-de-vries-after-crashing-out-in-baku.1764603811165325663"
+  },
+  {
+    "year": 2023,
+    "round": 15,
+    "ref": "russell",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Russell raakte in de laatste ronde de muur en belandde vervolgens in de bandenstapel.",
+    "url": "https://www.formula1.com/en/latest/article/must-see-heartbreak-for-russell-as-he-crashes-out-of-singapore-grand-prix-on.6NmDLfFDzCrA6KzJiTk4DW"
+  },
+  {
+    "year": 2023,
+    "round": 15,
+    "ref": "piastri",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 1,
+    "note": "Piastri kon zijn laatste ronde in Q1 niet afmaken door de rode vlag na de crash van Stroll.",
+    "url": "https://www.formula1.com/pt-BR/latest/article/sainz-pips-russell-and-leclerc-in-ultra-tight-qualifying-battle-in-singapore.1OkUf77rpYue1xTv4iBPg1"
+  },
+  {
+    "year": 2023,
+    "round": 17,
+    "ref": "russell",
+    "phase": "race",
+    "kind": "contact",
+    "note": "Russell reed na de botsing met Hamilton in de eerste bocht verder.",
+    "url": "https://www.formula1.com/en/latest/article/hamilton-takes-full-responsibility-for-first-lap-collision-with-russell-in.3HQXIqJgGzIARBaBQ6qtWS"
+  },
+  {
+    "year": 2024,
+    "round": 11,
+    "ref": "max_verstappen",
+    "phase": "race",
+    "kind": "contact",
+    "note": "Verstappen liep na de botsing met Norris een lekke band op, maakte een pitstop en reed verder.",
+    "url": "https://www.formula1.com/en/latest/article/must-see-huge-drama-in-austria-as-verstappen-and-norris-collide-while.2O8jvDPthMBPbV8Jd62gLB"
+  },
+  {
+    "year": 2024,
+    "round": 11,
+    "ref": "norris",
+    "phase": "race",
+    "kind": "retired",
+    "note": "Norris staakte de race na de botsing met Verstappen. Hij bleef op basis van zijn gereden afstand geklasseerd.",
+    "url": "https://www.formula1.com/en/latest/article/must-see-huge-drama-in-austria-as-verstappen-and-norris-collide-while.2O8jvDPthMBPbV8Jd62gLB"
+  },
+  {
+    "year": 2024,
+    "round": 20,
+    "ref": "perez",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Pérez meldde schade aan de zijkant van zijn auto na zijn gevecht met Lawson.",
+    "url": "https://www.formula1.com/en/latest/article/i-dont-think-it-was-a-very-clever-move-perez-unhappy-with-lawson-over-battle.h2f9hn7RoSo5SpoXsj4QI"
+  },
+  {
+    "year": 2024,
+    "round": 21,
+    "ref": "max_verstappen",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 2,
+    "note": "De rode vlag na de crash van Stroll beëindigde Q2. De Red Bull-rijders konden hun tijden niet meer verbeteren.",
+    "url": "https://www.formula1.com/it-IT/latest/article/red-bull-drivers-left-frustrated-after-dramatic-q2-exit-in-sao-paulo-as-they.7DNX3DUU11zFmM8LkKE9dl"
+  },
+  {
+    "year": 2024,
+    "round": 21,
+    "ref": "perez",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 2,
+    "note": "De rode vlag na de crash van Stroll beëindigde Q2. De Red Bull-rijders konden hun tijden niet meer verbeteren.",
+    "url": "https://www.formula1.com/it-IT/latest/article/red-bull-drivers-left-frustrated-after-dramatic-q2-exit-in-sao-paulo-as-they.7DNX3DUU11zFmM8LkKE9dl"
+  },
+  {
+    "year": 2026,
+    "round": 21,
+    "ref": "hadjar",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Hadjar verloor in Las Vegas tijd door een gebroken voorvleugel.",
+    "url": "https://www.formula1.com/en/latest/article/hadjar-clueless-on-reason-for-front-wing-failure-as-post-race-penalty-demotes-him-a-place-in-las-vegas-gp.2tF9g5VLiq5P6MtIpiaZ1J"
+  },
+  {
+    "year": 1972,
+    "round": 4,
+    "ref": "gethin",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Gethin miste de chicane en reed tegen de afzetting. De schade aan de neus maakte een einde aan zijn race.",
+    "url": "https://www.statsf1.com/fr/1972/monaco.aspx"
+  },
+  {
+    "year": 1973,
+    "round": 6,
+    "ref": "beltoise",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Beltoise gleed bij het Casino te ver naar buiten en raakte de vangrail. De achterwielophanging brak bij die eerste klap.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1973/35/the-31st-monaco-grand-prix/"
+  },
+  {
+    "year": 1975,
+    "round": 5,
+    "ref": "jarier",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Jarier viel Lauda op de natte baan aan bij Tabac. Hij verloor de controle en raakte in de eerste ronde beide vangrails.",
+    "url": "https://www.statsf1.com/fr/1975/monaco.aspx"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "regazzoni",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Regazzoni ging in de slotfase bij zijn jacht op Scheckter te ver en reed de neus van zijn Ferrari stuk tegen de vangrail.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1976/49/the-34th-monaco-grand-prix-lauda-wins-for-ferrari/"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "hunt",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Tijdens de beslissende kwalificatie liep de versnellingsbak van Hunt drie keer vast. De monteurs moesten de bak telkens openen.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1976/49/the-34th-monaco-grand-prix-lauda-wins-for-ferrari/"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "mass",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Ook Mass kampte in de kwalificatie met een versnellingsbakprobleem bij McLaren.",
+    "url": "https://www.statsf1.com/fr/1976/monaco.aspx"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "nilsson",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "De Lotus van Nilsson sprong steeds uit de tweede versnelling. Hij moest zijn kwalificatieronden zonder die versnelling rijden.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1976/49/the-34th-monaco-grand-prix-lauda-wins-for-ferrari/"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "perkins",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Een wielmoer kwam los en Perkins verloor een voorwiel tijdens de beslissende kwalificatie.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1976/49/the-34th-monaco-grand-prix-lauda-wins-for-ferrari/"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "merzario",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "De achterwielophanging brak in de ongetimede training. De auto van Merzario was voor de laatste kwalificatie niet meer te repareren.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1976/49/the-34th-monaco-grand-prix-lauda-wins-for-ferrari/"
+  },
+  {
+    "year": 1977,
+    "round": 6,
+    "ref": "mario_andretti",
+    "phase": "qualifying",
+    "kind": "external",
+    "stage": 1,
+    "note": "Andretti gleed tijdens de laatste kwalificatie over olie uit de auto van Keegan en raakte de vangrail.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1977/61/monaco-grand-prix-9/"
+  },
+  {
+    "year": 1977,
+    "round": 6,
+    "ref": "stuck",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "De motor van Stuck ging vroeg in de laatste kwalificatie stuk. Hij bleef aangewezen op de tijd van donderdag.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1977/61/monaco-grand-prix-9/"
+  },
+  {
+    "year": 1977,
+    "round": 6,
+    "ref": "keegan",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Olie uit de motor kwam op de achterbanden van Keegan terecht. Het olieverlies hield aan in de laatste kwalificatie.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1977/61/monaco-grand-prix-9/"
+  },
+  {
+    "year": 1978,
+    "round": 5,
+    "ref": "laffite",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Problemen met de tandwielen in de versnellingsbak hinderden Laffite in de kwalificatie.",
+    "url": "https://www.statsf1.com/fr/1978/monaco.aspx"
+  },
+  {
+    "year": 1979,
+    "round": 7,
+    "ref": "jones",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Jones raakte met zijn rechtervoorwiel de vangrail. De stuurstang boog bij de klap en hij moest opgeven.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1979/63/monaco-grand-prix-8/"
+  },
+  {
+    "year": 1979,
+    "round": 7,
+    "ref": "jabouille",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "De transmissie van Jabouille brak. Hij kon in de auto van Arnoux geen goede rijpositie vinden en moest zijn poging opgeven.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1979/63/monaco-grand-prix-8/"
+  },
+  {
+    "year": 1979,
+    "round": 7,
+    "ref": "arnoux",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Een scheur in het uitlaatspruitstuk kostte Arnoux turbodruk in de beslissende kwalificatie.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1979/63/monaco-grand-prix-8/"
+  },
+  {
+    "year": 1981,
+    "round": 6,
+    "ref": "piquet",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Piquet schatte bij Tabac de ruimte verkeerd in toen hij Tambay op een ronde wilde zetten. Hij gleed tegen de vangrail zonder Tambay te raken.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1981/78/monaco-grand-prix-7/"
+  },
+  {
+    "year": 1981,
+    "round": 6,
+    "ref": "jabouille",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Technische problemen belemmerden Jabouille tijdens de kwalificatie. Hij haalde de startopstelling niet.",
+    "url": "https://www.statsf1.com/fr/1981/monaco.aspx"
+  },
+  {
+    "year": 2022,
+    "round": 15,
+    "ref": "hamilton",
+    "phase": "qualifying",
+    "stage": 3,
+    "kind": "lost_attempt",
+    "note": "Na de spin van Pérez maakte de gele vlag een einde aan de laatste snelle ronde in Q3.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-the-netherlands.20BtHJsKtp7QUVaTE2hnhH"
+  },
+  {
+    "year": 2022,
+    "round": 15,
+    "ref": "russell",
+    "phase": "qualifying",
+    "stage": 3,
+    "kind": "lost_attempt",
+    "note": "Na de spin van Pérez maakte de gele vlag een einde aan de laatste snelle ronde in Q3.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-the-netherlands.20BtHJsKtp7QUVaTE2hnhH"
+  },
+  {
+    "year": 2022,
+    "round": 15,
+    "ref": "tsunoda",
+    "phase": "qualifying",
+    "stage": 3,
+    "kind": "lost_attempt",
+    "note": "Na de spin van Pérez maakte de gele vlag een einde aan de laatste snelle ronde in Q3.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-the-netherlands.20BtHJsKtp7QUVaTE2hnhH"
+  },
+  {
+    "year": 2023,
+    "round": 6,
+    "ref": "norris",
+    "phase": "qualifying",
+    "stage": 3,
+    "kind": "lost_attempt",
+    "note": "Norris trof Leclerc in de tunnel en werd op zijn snelle ronde in Q3 gehinderd.",
+    "url": "https://www.formula1.com/es-ES/latest/article/leclerc-hit-with-three-place-grid-penalty-for-impeding-norris-in-monaco.2OJL1fzUqp8U5vQqhXEzG3"
+  },
+  {
+    "year": 2023,
+    "round": 8,
+    "ref": "gasly",
+    "phase": "qualifying",
+    "stage": 1,
+    "kind": "lost_attempt",
+    "note": "Gasly moest voor Sainz uitwijken bij de laatste chicane en verloor zijn slotpoging in Q1.",
+    "url": "https://www.formula1.com/it-IT/latest/article/sainz-handed-three-place-grid-penalty-for-impeding-gasly-in-montreal.54sHU8kH2Rn0ETKlweeQdR"
+  }
+]

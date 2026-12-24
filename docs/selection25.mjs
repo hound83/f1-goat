@@ -1,7 +1,8 @@
 // A session's evidence is selected before the fit. No scores or rank adjustments here.
-import {event23} from './events23.mjs?v=25';
-import {cleanQualifying,disruption} from './qualifying.mjs?v=25';
-import {entrants25} from './entrants25.mjs?v=25';
+import {event23} from './events23.mjs?v=26';
+import {cleanQualifying,disruption} from './qualifying.mjs?v=26';
+import {entrants25} from './entrants25.mjs?v=26';
+import {facts26} from './incidents26.mjs?v=26';
 const key=(y,r,d)=>[y,r,d].join('/');
 export const entrant25=(year,team,ref)=>entrants25[year]?.[team]?.[ref]??team;
 export function register25(data){
@@ -13,6 +14,7 @@ export function register25(data){
   }
   for(const row of data.incidents||[])add({...row,phase:'race'});
   for(const row of data.facts25||[])add(row);
+  for(const row of facts26)add(row);
   return facts;
 }
 const contact=new Set(['contact','victim','disputed']);
@@ -38,6 +40,9 @@ export function selectRace25(e,items=[],withFaults=true){
   const item=first(notes,contact)||spoiled||mechanical||limited||order||(e.incidentApplied&&fault);
   e.reason25=item?.note||(collision?'Onderling contact. Geen beoordeling van de race.':null);
   e.source25=item?.url??null;
+  const cut=notes.filter(x=>x.cut26>0).sort((a,b)=>a.cut26-b.cut26)[0];
+  e.cut26=cut||null;
+  e.order26=!!(order||notes.some(x=>x.kind==='decisive_order'));
 }
 export function selectQ25(e,notes){
   const old=disruption(e);
@@ -79,9 +84,8 @@ export function select25(rows,registry,report,incidents){
   for(const e of rows){
     const order=orders.get(e.entrant);
     if(order&&!e.duelBlocked){
-      e.duelBlocked=true;e.reason25=order.note;e.source25=order.url;
+      e.duelBlocked=true;e.order26=true;e.reason25=order.note;e.source25=order.url;
     }
   }
   for(const e of rows)cleanQualifying(e,rows);
 }
-

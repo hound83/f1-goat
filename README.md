@@ -1,66 +1,38 @@
-# F1 GOAT
+# F1 GOAT 2.6
 
-**[Open de coureursindex op GitHub Pages](https://hound83.github.io/f1-goat/)** · [Seizoenen](https://hound83.github.io/f1-goat/#seizoenen) · [Berekening en beperkingen](docs/methode-25.md)
+**[Open de coureursindex](https://hound83.github.io/f1-goat/?v=2.6#goat)** · [Seizoenen](https://hound83.github.io/f1-goat/?v=2.6#seizoenen) · [Berekening](docs/methode-26.md) · [Wat verandert er sinds 2.5?](research26/vergelijking.md)
 
-Versie 2.5 vervangt 2.4 op de publieke website. Alle 867 coureurs blijven vindbaar. De GOAT-lijst vraagt vijf zeges en standaard vijf bruikbare jaren. De beste seizoenen tellen even zwaar mee. Het filter Modern laat de metingen vanaf 1982 intact.
+De site vergelijkt 867 coureurs en 1.326 geklasseerde seizoenen. De standaardranglijst vraagt vijf overwinningen en vijf bruikbare jaren. De keuze Modern filtert op 1982 en later. Een profiel laat de finishduels, gemeten tempoverschillen, datadekking en gevoeligheid voor één weekend zien.
 
-## Wat is hersteld?
+## Wat is er veranderd?
 
-- De gegevensselectie komt vóór de schatting van de auto. Een technisch probleem, brandstoftekort of gedocumenteerde hinder door een ander in de kwalificatie blokkeert geen raceduel.
-- Het model gebruikt één set regels voor alle coureurs. De aanvullende historische feiten staan met bron in [feiten25.json](docs/feiten25.json).
-- Een herstelde spin krijgt geen aparte aftrek. Gedocumenteerde eigen fouten met uitval verlagen de seizoensprestatie zonder extra finishmeting. De schakelaar in de interface toont de invloed.
-- Het onderlinge duel gebruikt vergelijkbare rondetijden of finishplaatsen. Het tempo tegenover het veld telt de teamgenoot niet opnieuw als apart duel mee.
-- De getoonde bewijskracht loopt tot 100% bij 24 beoordeelde races. De vaste verhouding is 75% race en 25% kwalificatie.
+- Eén formule voor alle gewichten, gevolgd door een vaste cijferschaal.
+- De onafhankelijke inschatting van de teamgenoot houdt rekening met de loopbaanfase.
+- Vergelijkbare ronden vóór een incident kunnen behouden blijven. De schatting voor oudere metingen is op recentere races met weggelaten informatie getoetst.
+- Extra broncontroles en robuuste racegemiddelden. Het [controleverslag](research26/vergelijking.md) laat zien wat de wijzigingen met de resultaten doen en waar de metingen beperkt blijven.
 
-## Lokaal gebruiken
+## Lokaal draaien en controleren
 
-Start een webserver in de projectmap met `python -m http.server 8000 --directory docs` en bezoek [localhost:8000](http://localhost:8000/). De site laadt de meegeleverde gegevens in een webworker. De eerste ranglijst gebruikt een kleine voorvertoning uit dezelfde berekening.
+Start een webserver vanuit de projectmap met `python -m http.server 8000 --directory docs` en open [localhost:8000](http://localhost:8000). De interface gebruikt een webworker. De eerste ranglijst wordt tijdelijk geladen uit dezelfde berekening.
 
-## Opnieuw berekenen en testen
-
-Gebruik Node.js 24. De controles werken zonder externe packages. De gecontroleerde verslagen in context-24 leveren alleen brongegevens. De autogegevens, de 10.000 simulaties per race en de eerste ranglijst worden opnieuw gemaakt door build25. Voer die opdracht zonder --check uit om de drie bestanden te vervangen na een wijziging.
+Gebruik Node.js 24 vanuit de hoofdmap. Er zijn geen externe npm-pakketten nodig.
 
 ```bash
-node tools/metingen25.mjs --check
-node tools/build25.mjs --check
-node tests/site_data.mjs
-node tests/feiten25.mjs
-node tests/qualifying.mjs
-node tests/metingen25.mjs
-node tests/model-25.mjs
-node tests/site25.mjs
-node tests/ranking.mjs
-node tests/evidence25.mjs
-node tests/peers23.mjs
-node tests/events23.mjs
-node tests/context.mjs
-node tests/solo.mjs
+node tools/build26.mjs --check
+node tests/release26.mjs
+node research26/compare.mjs
+node research26/peers.mjs
+node research26/history.mjs
+node research26/robust.mjs
+node tests/scale26.mjs --ablate
 ```
 
-[Herbouw van de rondemetingen](research25/bouw.mjs) gebruikt de TracingInsights-CSV’s. De [invoercontrole](tools/metingen25.mjs) bevat de exacte Git-objecten. De volledige voorbewerkte metingen staan in docs/meting-25.json.gz. Een toets met alleen de eindgegevens controleert de structuur en onderlinge consistentie. Voor een herbouw vanaf de oorspronkelijke CSV’s is de externe dataset nodig.
+Zonder `--check` maakt de eerste opdracht de samengevoegde feiten, autoschattingen, 10.000 simulaties per race en eerste ranglijst opnieuw. De context voor de wedstrijdverslagen komt uit de meegeleverde 2.4-bronversie. De gepubliceerde 2.5-ranglijst blijft beschikbaar voor de vergelijking.
 
-## Publiceren
+De herbouw vanaf de oorspronkelijke CSV-bestanden is optioneel. [Metingen](tools/metingen25.mjs) noemt de exacte Git-objecten. Met de CSV-map als eerste argument controleren `node research25/bouw.mjs <map> --check` en `node tools/partials26.mjs <map> --check --validation` de afgeleide bestanden, inclusief de proef met de twee racehelften. Voor een herbouw van de tijdvensters na wijzigingen aan de incidentgegevens moeten eerst de feiten worden samengevoegd, daarna de tijdvensters opnieuw worden gemaakt en tot slot de site opnieuw worden berekend.
 
-De projectbron staat op main. GitHub Pages toont de inhoud van docs in de hoofdmap van gh-pages. Publiceer dezelfde geteste bestandsversies op beide branches.
+## Bron en publicatie
 
-## Oudere analyses
+De hoofdbranch bevat broncode, documentatie en tests. GitHub Pages gebruikt de bestanden uit docs aan de basis van de branch gh-pages. [Bronnen en licenties](docs/bronnen.md).
 
-De [2.4-revisie](https://github.com/hound83/f1-goat/tree/2a1683f5ac5dab38c1fe405804245269fd4050a3) bevat de bijbehorende historische tests en rapporten. Voer oudere versiegebonden tests uit op hun eigen revisie. De scores in die rapporten zijn inmiddels vervangen.
-
-- [Berekening 2.4](docs/methode-24.md) en [historische validatie](docs/validatie-24.md)
-- [Simulaties met vervangers](research24/simulaties.md) en [verslagdekking](research24/bronnen.md)
-- [Berekening en beperkingen 2.3](docs/methode-23.md)
-- [Veranderingen sinds 2.2 en invloed van de afzonderlijke onderdelen](docs/validatie-23.md)
-- [Winkansen over 1.161 GP’s](docs/terugtest-23.md)
-- [Puntenaandeel in 1.539 teamduels](docs/dueltest-23.md)
-- [Schade en teamorders](docs/incidenten-23.md) en [problemen in de kwalificatie](docs/kwalificatie.md)
-
-### Historische analyses
-
-- [Methode 2.2](docs/methode-22.md) en [resultaten 2.2](docs/validatie-22.md)
-- [Waarom stond Fangio zo laag?](docs/fangio.md)
-- [Strafte 2.0 dominante seizoenen te hard af?](docs/dominantie.md)
-- [Wat verandert er in versie 2.1?](docs/validatie.md)
-
-Zie [de berekening in 2.1](docs/model-uitleg.md), [de WK-simulatie](docs/wk-uitleg.md), [controles met historische voorbeelden](docs/validatie.md) en [bronvermelding en licenties](docs/bronnen.md).
-
+De oudere tests horen bij hun eigen revisie. Zie [versie 2.5](https://github.com/hound83/f1-goat/tree/28d935b0552b05608128fe48239df47680338c9c) en [versie 2.4](https://github.com/hound83/f1-goat/tree/2a1683f5ac5dab38c1fe405804245269fd4050a3).
