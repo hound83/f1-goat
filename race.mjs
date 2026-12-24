@@ -1,15 +1,16 @@
+import {race29,format29} from './scale29.mjs?v=29';
 import {distance28} from './starts28.mjs?v=28';
 import {context28} from './context28.mjs?v=28';
 import {details27} from './insight27.mjs?v=27';
 import {pitLane, raceReport, simulation} from './report24.mjs?v=27';
 import {event23} from './events23.mjs?v=27';
-// Race detail for the v2.8 explorer. All driver navigation is delegated by the shell.
+// Race detail for the v2.9 explorer. All driver navigation is delegated by the shell.
 import {combine, weights} from './ranking.mjs?v=27';
 const h = value => String(value ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
 const ok = Number.isFinite;
 const fmt = (n,dec=2) => ok(n) ? n.toFixed(dec).replace('.',',') : '–';
-const grade = n => ok(n) ? fmt(n/1000) : '–';
+const grade = n => format29(race29(n));
 const pos = n => +n > 0 ? 'P'+(+n) : '–';
 const finish = (t,e) => e?.tookPart28&&t==="W"?"Uit": pos(t) !== '–' ? pos(t) : ({R:'Uit',D:'DSQ',E:'EX',W:'DNS',F:'DNQ',N:'NC'})[t] || '–';
 const usable = arr => Array.isArray(arr) && arr.some(p => +p > 0);
@@ -120,7 +121,7 @@ function analyse(items,idx,event,w,report) {
   }
   if(e.finish&&e.excluded23&&!ev&&!event&&!e.reason25)reasons.push('Deze finish valt buiten de beoordeling omdat de race niet goed te vergelijken is.');
   if(raced(e,w)&&qualified(e,w)){
-    const gap=e.race-e.quali;
+    const gap=race29(e.race)-race29(e.quali);
     if(Math.abs(gap)<400)reasons.push('De race en kwalificatie leverden bijna hetzelfde cijfer op.');
     else {
       const high=gap>0?'De race':'De kwalificatie', low=gap>0?'de kwalificatie':'de race';
@@ -153,7 +154,7 @@ function breakdown(e,w) {
   const total = values.reduce((n,[,v,w])=>n+(ok(v)?w:0),0);
   if(!total)return '<p class="rp-muted">Geen meting met de gekozen weging.</p>';
   return '<div class="rp-bars">'+values.map(([k,v,w])=>'<div><span>'+k+'</span><span class="rp-track">'+
-    (ok(v)?'<i style="width:'+Math.min(100,Math.max(0,v/100))+'%"></i>':'')+'</span><b>'+grade(v)+'</b><small>'+
+    (ok(v)?'<i style="width:'+Math.min(100,Math.max(0,race29(v)/100))+'%"></i>':'')+'</span><b>'+grade(v)+'</b><small>'+
     (ok(v)?fmt(100*w/total,0)+'%':'–')+'</small></div>').join('')+
     '</div><p class="rp-muted">De gewichten gelden vóór de omzetting naar een cijfer. Alleen gemeten onderdelen tellen mee.</p>';
 }

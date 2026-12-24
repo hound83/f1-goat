@@ -1,3 +1,4 @@
+import {season29,format29} from './scale29.mjs?v=29';
 import {lists,weights,combine} from './ranking.mjs?v=27';
 import {seasonal25,weighted26,deduction25} from './calibration26.mjs?v=27';
 import {centre26,raceWidth} from './centre26.mjs?v=27';
@@ -165,9 +166,9 @@ function content(model,ref,modern,n,custom,result){
       <p>Dit laat zien hoe gevoelig de rangorde is voor de gekozen weekenden. De deelnemers en de geschatte sterkte van auto’s en tegenstanders blijven gelijk. Per trekking berekenen we opnieuw de gemiddelden, de bewijskracht en eventuele aftrek voor uitval door eigen fouten. Ontbreken in een trekking alle metingen voor een onderdeel, dan blijft het oorspronkelijke deelcijfer staan.</p>`;
     if(n===5&&d.withinSeven!=null){
       const rank=1+[...result.values()].filter(z=>z.d.withinSeven>d.withinSeven).length;
-      html+=`<p>Moeten de beste vijf binnen zeven actieve jaren vallen, dan wordt het ${fmt(d.withinSeven/1000)} en plek ${rank}.</p>`;
+      html+=`<p>Moeten de beste vijf binnen zeven actieve jaren vallen, dan wordt het ${format29(season29(d.withinSeven))} en plek ${rank}.</p>`;
     }
-    if(d.alternative!=null)html+=`<p>Zonder het beste jaar, met het eerstvolgende bruikbare jaar erbij, wordt het cijfer ${fmt(d.alternative/1000)}.</p>`;
+    if(d.alternative!=null)html+=`<p>Zonder het beste jaar, met het eerstvolgende bruikbare jaar erbij, wordt het cijfer ${format29(season29(d.alternative))}.</p>`;
   }
   if(test){
     const {name,mate,a,b,peers,connected}=test;
