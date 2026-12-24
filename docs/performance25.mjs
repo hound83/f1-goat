@@ -1,3 +1,4 @@
+import {margin28} from './margin28.mjs?v=28';
 // A field-only pace channel, and exactly one duel channel. Fallback to
 // positions only when no eligible paired lap sample exists.
 import {otherThan} from './peers23.mjs?v=27';
@@ -68,7 +69,7 @@ export function duel25(e,mates,medianGap){
     const measured=e.lap25?.[2]===m.ref&&Number.isFinite(e.lap25[1]);
     timed ||= measured;
     // RMS matching on the 1994–2013 training data, frozen before scoring.
-    const delta=measured ? timedDelta(e.lap25[1],medianGap):cap(.76*(e.rField-m.rField),1.85);
+    const delta=measured ? timedDelta(e.lap25[1],medianGap):(margin28(e,m)??cap(.76*(e.rField-m.rField),1.85));
     return (prior==null ? .7:1)*delta+.68*(prior??0);
   });
   e.duelMode25=timed?'tempo':values.length?'finish':null;

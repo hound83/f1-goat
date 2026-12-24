@@ -1,0 +1,522 @@
+{
+  "base": [
+    {
+      "from": 1950,
+      "to": 1981,
+      "valid": 361,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.60672,
+      "p95": 1.14262
+    },
+    {
+      "from": 1982,
+      "to": 1993,
+      "valid": 247,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.50233,
+      "p95": 0.92068
+    },
+    {
+      "from": 1994,
+      "to": 2005,
+      "valid": 241,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.39459,
+      "p95": 0.72483
+    },
+    {
+      "from": 2006,
+      "to": 2017,
+      "valid": 251,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.28099,
+      "p95": 0.48294
+    },
+    {
+      "from": 2018,
+      "to": 2026,
+      "valid": 180,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.24274,
+      "p95": 0.39274
+    },
+    {
+      "from": 1950,
+      "to": 2026,
+      "valid": 1280,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.43158,
+      "p95": 0.90746
+    }
+  ],
+  "finish": [
+    {
+      "from": 1950,
+      "to": 1981,
+      "valid": 361,
+      "finish": 267,
+      "finishGP": 171,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.60758,
+      "p95": 1.12426
+    },
+    {
+      "from": 1982,
+      "to": 1993,
+      "valid": 247,
+      "finish": 151,
+      "finishGP": 110,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.5016,
+      "p95": 0.91904
+    },
+    {
+      "from": 1994,
+      "to": 2005,
+      "valid": 241,
+      "finish": 5,
+      "finishGP": 1,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.39461,
+      "p95": 0.72599
+    },
+    {
+      "from": 2006,
+      "to": 2017,
+      "valid": 251,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.28099,
+      "p95": 0.48294
+    },
+    {
+      "from": 2018,
+      "to": 2026,
+      "valid": 180,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.24276,
+      "p95": 0.39274
+    },
+    {
+      "from": 1950,
+      "to": 2026,
+      "valid": 1280,
+      "finish": 423,
+      "finishGP": 282,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.43168,
+      "p95": 0.91095
+    }
+  ],
+  "qual": [
+    {
+      "from": 1950,
+      "to": 1981,
+      "valid": 361,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 164,
+      "qualGP": 24,
+      "meanMax": 0.60661,
+      "p95": 1.14262
+    },
+    {
+      "from": 1982,
+      "to": 1993,
+      "valid": 247,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 983,
+      "qualGP": 150,
+      "meanMax": 0.50268,
+      "p95": 0.91581
+    },
+    {
+      "from": 1994,
+      "to": 2005,
+      "valid": 241,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 379,
+      "qualGP": 57,
+      "meanMax": 0.39349,
+      "p95": 0.72516
+    },
+    {
+      "from": 2006,
+      "to": 2017,
+      "valid": 251,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 1291,
+      "qualGP": 211,
+      "meanMax": 0.27801,
+      "p95": 0.46661
+    },
+    {
+      "from": 2018,
+      "to": 2026,
+      "valid": 180,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 1046,
+      "qualGP": 184,
+      "meanMax": 0.24106,
+      "p95": 0.39289
+    },
+    {
+      "from": 1950,
+      "to": 2026,
+      "valid": 1280,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 3863,
+      "qualGP": 626,
+      "meanMax": 0.43059,
+      "p95": 0.91059
+    }
+  ],
+  "status": [
+    {
+      "from": 1950,
+      "to": 1981,
+      "valid": 362,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.60563,
+      "p95": 1.14262
+    },
+    {
+      "from": 1982,
+      "to": 1993,
+      "valid": 247,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.50242,
+      "p95": 0.92068
+    },
+    {
+      "from": 1994,
+      "to": 2005,
+      "valid": 241,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.39461,
+      "p95": 0.72483
+    },
+    {
+      "from": 2006,
+      "to": 2017,
+      "valid": 251,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.281,
+      "p95": 0.48294
+    },
+    {
+      "from": 2018,
+      "to": 2026,
+      "valid": 180,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.24272,
+      "p95": 0.39274
+    },
+    {
+      "from": 1950,
+      "to": 2026,
+      "valid": 1281,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 0,
+      "qualGP": 0,
+      "meanMax": 0.43143,
+      "p95": 0.90439
+    }
+  ],
+  "broad": [
+    {
+      "from": 1950,
+      "to": 1981,
+      "valid": 362,
+      "finish": 275,
+      "finishGP": 176,
+      "qual": 164,
+      "qualGP": 24,
+      "meanMax": 0.60622,
+      "p95": 1.12209
+    },
+    {
+      "from": 1982,
+      "to": 1993,
+      "valid": 247,
+      "finish": 166,
+      "finishGP": 122,
+      "qual": 983,
+      "qualGP": 150,
+      "meanMax": 0.50168,
+      "p95": 0.91255
+    },
+    {
+      "from": 1994,
+      "to": 2005,
+      "valid": 241,
+      "finish": 5,
+      "finishGP": 1,
+      "qual": 379,
+      "qualGP": 57,
+      "meanMax": 0.39352,
+      "p95": 0.72516
+    },
+    {
+      "from": 2006,
+      "to": 2017,
+      "valid": 251,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 1292,
+      "qualGP": 211,
+      "meanMax": 0.27804,
+      "p95": 0.46769
+    },
+    {
+      "from": 2018,
+      "to": 2026,
+      "valid": 180,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 1046,
+      "qualGP": 184,
+      "meanMax": 0.24112,
+      "p95": 0.39289
+    },
+    {
+      "from": 1950,
+      "to": 2026,
+      "valid": 1281,
+      "finish": 446,
+      "finishGP": 299,
+      "qual": 3864,
+      "qualGP": 626,
+      "meanMax": 0.43044,
+      "p95": 0.91095
+    }
+  ],
+  "live": [
+    {
+      "from": 1950,
+      "to": 1981,
+      "valid": 362,
+      "finish": 267,
+      "finishGP": 171,
+      "qual": 164,
+      "qualGP": 24,
+      "meanMax": 0.60646,
+      "p95": 1.12209
+    },
+    {
+      "from": 1982,
+      "to": 1993,
+      "valid": 247,
+      "finish": 151,
+      "finishGP": 110,
+      "qual": 983,
+      "qualGP": 150,
+      "meanMax": 0.50186,
+      "p95": 0.91416
+    },
+    {
+      "from": 1994,
+      "to": 2005,
+      "valid": 241,
+      "finish": 5,
+      "finishGP": 1,
+      "qual": 379,
+      "qualGP": 57,
+      "meanMax": 0.39353,
+      "p95": 0.72516
+    },
+    {
+      "from": 2006,
+      "to": 2017,
+      "valid": 251,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 1292,
+      "qualGP": 211,
+      "meanMax": 0.27804,
+      "p95": 0.46769
+    },
+    {
+      "from": 2018,
+      "to": 2026,
+      "valid": 180,
+      "finish": 0,
+      "finishGP": 0,
+      "qual": 1046,
+      "qualGP": 184,
+      "meanMax": 0.24114,
+      "p95": 0.39289
+    },
+    {
+      "from": 1950,
+      "to": 2026,
+      "valid": 1281,
+      "finish": 423,
+      "finishGP": 282,
+      "qual": 3864,
+      "qualGP": 626,
+      "meanMax": 0.43055,
+      "p95": 0.91095
+    }
+  ],
+  "error": {
+    "all": [
+      913,
+      0.27423,
+      0.23469,
+      14.41823
+    ],
+    "late": [
+      73,
+      0.32466,
+      0.34772,
+      -7.10511
+    ],
+    "noLate": [
+      840,
+      0.26985,
+      0.22487,
+      16.66863
+    ],
+    "strict": [
+      265,
+      0.24652,
+      0.17623,
+      28.51069
+    ],
+    "byYear": [
+      [
+        2014,
+        69,
+        0.24967,
+        0.1869,
+        25.13905
+      ],
+      [
+        2015,
+        50,
+        0.25618,
+        0.18576,
+        27.48906
+      ],
+      [
+        2016,
+        71,
+        0.28135,
+        0.23803,
+        15.39649
+      ],
+      [
+        2017,
+        55,
+        0.26968,
+        0.20567,
+        23.7361
+      ],
+      [
+        2018,
+        58,
+        0.28894,
+        0.23541,
+        18.52501
+      ],
+      [
+        2019,
+        57,
+        0.29737,
+        0.27205,
+        8.51538
+      ],
+      [
+        2020,
+        62,
+        0.27324,
+        0.22682,
+        16.98794
+      ],
+      [
+        2021,
+        52,
+        0.301,
+        0.24744,
+        17.79404
+      ],
+      [
+        2022,
+        76,
+        0.29873,
+        0.28439,
+        4.80065
+      ],
+      [
+        2023,
+        93,
+        0.21935,
+        0.19726,
+        10.07349
+      ],
+      [
+        2024,
+        94,
+        0.24071,
+        0.20176,
+        16.18173
+      ],
+      [
+        2025,
+        103,
+        0.28927,
+        0.22793,
+        21.20401
+      ]
+    ]
+  }
+}

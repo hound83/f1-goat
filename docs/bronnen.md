@@ -21,3 +21,11 @@ De racekalender en de bandenstints van [OpenF1](https://openf1.org/docs/#stints)
 De vaste import maakt de analyse herhaalbaar. De losse modules `jolpica.fetch_race`, `bulk.download`, `bulk.populate` en `tyres.verified_stints` zijn hulpmiddelen voor nieuw onderzoek. Ze schrijven geen live wijzigingen in het historische model. Deze API-paden hebben tests met nagebootste antwoorden. De getoonde berekeningen gebruiken daadwerkelijk opgehaalde CSV-bestanden.
 
 Onafhankelijk onderzoeksproject, zonder officiële band met Formula 1 of de FIA.
+
+## Onderzoek voor 2.8
+
+[F1DB](https://github.com/f1db/f1db/tree/93ccdefe40fa5e77d3579d5a1f5535a5dbf080e2/src/data/seasons) van Marcel Overdijk en de F1DB-bijdragers is beschikbaar onder [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). De kwalificaties, vrije trainingen, warm-ups, finish- en startgegevens, straffen, chassistypen en baanvarianten zijn gekoppeld op seizoen, ronde, inschrijver en rijder. Tijden zijn omgerekend naar milliseconden en verschillen naar percentages. [Proef en bronpaden](../research28/proef/LEESMIJ.md) · [Bewerking](../research28/pack.mjs) · [Kwalificatie](../research28/qual.md) · [Training](../research28/auto.md).
+
+De [jaararchieven van TracingInsights](https://github.com/TracingInsights) leveren de gekoppelde weer- en tijdwaarnemingen. De negen vaste revisies en de bewerkingen zijn gedocumenteerd bij de [weerproef](../research28/weer.md). We vermelden de waargenomen regensignalen per actief tijdvak en aantallen wedstrijdmeldingen. De oorspronkelijke verslagteksten en volledige externe archieven blijven bij hun uitgevers.
+
+De proefbestanden zijn onderzoeksgegevens. De [vergelijking](../research28/vergelijking.md) onderscheidt beschikbaarheid, selectie en het werkelijke gebruik. De volledige website en de controleberekeningen zijn vanuit deze repository te herstellen met [de herstelprocedure](../research28/herstel.md).

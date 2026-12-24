@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="nl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#132438"><title>F1 GOAT · Vergelijk 2.7 en 2.8</title>
+<link rel="icon" href="mark.svg"><style>
+*{box-sizing:border-box}body{margin:0;color:#142a3b;background:#f4f6f7;font:17px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}a{color:#075e61;text-underline-offset:.2em}header{background:#132438;color:white}header a{color:white;font-weight:650}main,header>div{max-width:970px;margin:auto;padding:20px}header>div,.toolbar,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}h1,h2{letter-spacing:-.03em;line-height:1.15;margin:12px 0}h1{font-size:clamp(1.82rem,5vw,2.4rem)}h2{font-size:1.35rem}p{margin:.5em 0 1em}.note,small{font-size:.94rem;color:#486172}small{display:block}section{border:1px solid #d5dee4;border-radius:14px;padding:20px;background:white;margin:20px 0}.toolbar>*{flex:1;min-width:132px}input,select,button{background:white;color:inherit;font:inherit;border:1px solid #83949f;border-radius:9px;padding:10px 12px;width:100%;margin-top:5px}label,summary{font-weight:620}summary,button,select{cursor:pointer}summary{color:#096160}button{width:auto;margin:0}button:disabled{opacity:.42;cursor:default}table{width:100%;border-collapse:collapse;text-align:right}th,td{font-weight:430;vertical-align:top;padding:13px 10px;border-bottom:1px solid #dbe3e6}thead th{background:#e8f1f1;font-weight:650}th:first-child{text-align:left}th a{font-weight:660}td{white-space:nowrap}td b{color:#086257}td strong{font-weight:550}.period{margin:15px 0;color:#425568}nav{margin-top:18px}details{margin-top:10px}summary{font-size:1rem}li{margin:10px 0}.diff{display:flex;flex-wrap:wrap;gap:5px 16px}.diff span{display:inline-block}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d5711d;outline-offset:3px}
+@media(max-width:650px){body{font-size:16px}main,header>div{padding:14px}section{padding:14px 12px}.toolbar{gap:9px}.toolbar>*{min-width:110px}.toolbar label:nth-child(2){min-width:100%;order:3}thead{display:none}table,tbody,th,td{display:block}tr{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:12px 0;border-top:1px solid #d5dee4}th,td{padding:0;text-align:left;border:0}th{grid-column:1/-1}td:before{content:attr(data-label);font-size:.9rem;display:block;color:#486172}nav{gap:5px}button{padding:9px}h1{margin-top:16px}}
+</style></head>
+<body><header><div><a href="./?v=2.8#goat">← F1 GOAT</a><a href="./?v=2.8#methode">Uitleg</a></div></header>
+<main><h1>Wat verandert er in 2.8?</h1>
+<p>Vergelijk de cijfers en plaatsen van 2.7 en 2.8 met de standaardweging. Kies een naam voor de toelichting op het nieuwe cijfer. Onder <b>Per wijziging</b> zie je wat elke aanpassing afzonderlijk doet.</p>
+<section><div class="toolbar">
+<label>Ranglijst<select id="type"><option value="s">Seizoenen</option><option value="g">GOAT · beste vijf</option><option value="r">GP-scores</option></select></label>
+<label>Zoeken<input type="search" id="search" placeholder="Coureur of GP"></label>
+<label>Jaar<select id="year"><option value="">Alle jaren</option></select></label>
+<label>Volgorde<select id="sort"><option value="rank">Beste eerst</option><option value="up">Grootste stijging</option><option value="down">Grootste daling</option></select></label></div>
+<div role="status" id="status" class="period">De cijfers worden geladen…</div>
+<table><thead><tr><th scope="col">Coureur</th><th scope="col">Versie 2.7</th><th scope="col">Versie 2.8</th><th scope="col">Verschil</th></tr></thead><tbody id="results"></tbody></table>
+<nav aria-label="Bladeren"><button id="prev" disabled>← Vorige</button><span id="page"></span><button id="next" disabled>Volgende →</button></nav>
+</section>
+<section><h2>Wat telt anders mee?</h2>
+<ul><li>Bij 3.864 kwalificatieduels gebruiken we twee of drie vergelijkbare sessies voor één oordeel. Een onderbroken of afwijkende sessie komt niet automatisch terug.</li>
+<li>Bij 423 teamduels in 282 GP’s geeft de finishmarge meer informatie dan het positieverschil alleen. Dit geldt uitsluitend als er geen geschikt rondetempo is en de inschrijver, het chassistype en de volledige afstand overeenkomen. Voor 418 van de 423 duels ontbreekt een rechtstreekse toets op rondetijden uit dat tijdperk.</li>
+<li>Gereden ronden, starttoelating en officiële klassering zijn apart gecontroleerd. De zes herstelde en acht vervallen starts geven niemand een fictieve finish.</li></ul>
+<p>De referentieauto gebruikt de bestaande schatting. Extra trainingstijden en regensignalen vind je in het racearchief. De tests gaven onvoldoende reden om ze in de score te verwerken.</p>
+<details><summary>Hoe lees ik de verschillen?</summary>
+<p>De plaats geldt voor alle jaren samen. Zoeken en filteren veranderen die plaats niet. De score bepaalt de volgorde vóór afronding. Een streepje betekent dat de prestatie buiten de betreffende ranglijst valt. De GOAT-lijst vereist minimaal vijf zeges en vijf geldige seizoenen.</p>
+<p>Per wijziging begint steeds bij 2.7. Eén verschil kan via de schatting van een teamgenoot of de schaal van het tijdperk ook andere coureurs raken. Tel deze aparte proeven daarom niet bij elkaar op. De ruimere variant laat een eerdere neutralisatie toe. De gepubliceerde selectie weert alle bekende neutralisaties uit de finishmarges.</p>
+<p>Bij een seizoen tonen we daarnaast de grootste cijferverandering wanneer je één weekend weglaat. De autoschatting en vergelijking met de andere rijders staan in die test vast.</p></details>
+<p><a href="https://github.com/hound83/f1-goat/blob/main/research28/vergelijking.md">Onderzoek en bronnen</a> · <a href="./bronnen27.html">Bronnen per GP</a></p></section>
+</main><script type="module" src="controle28.mjs?v=28"></script></body></html>

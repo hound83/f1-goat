@@ -1,0 +1,164 @@
+[
+ {
+  "name": "Apex Attribution",
+  "url": "https://bolt-chaos.github.io/apex-attribution/",
+  "group": "Methode",
+  "source": "GitHub",
+  "advice": "Splits auto en rijder. Neem hun toets op latere seizoenen en de rijderswissel als controlevragen over. Hun raceschatting is te onzeker als ijkpunt voor een individuele coureur.",
+  "link": "https://github.com/bolt-chaos/apex-attribution/tree/main/outputs"
+ },
+ {
+  "name": "BonoMyWordsAreGone",
+  "url": "https://bonomywordsaregone.com/",
+  "group": "Overslaan",
+  "source": "Website",
+  "advice": "Dagelijkse puzzels. Geen aanvullende tijdmetingen gevonden."
+ },
+ {
+  "name": "F1+",
+  "url": "https://formula1.plus/",
+  "group": "Onbevestigd",
+  "source": "Laadscherm",
+  "advice": "Voorspellingen en live-informatie volgens de projectbeschrijving. Herkomst en historie bleven onduidelijk."
+ },
+ {
+  "name": "F1nally",
+  "url": "https://apps.apple.com/us/app/f1nally/id1618275556",
+  "group": "Overslaan",
+  "source": "App Store",
+  "advice": "Kalender en uitslagen op mobiel. Handig als voorbeeld van een compacte dagindeling."
+ },
+ {
+  "name": "F1-Kalender",
+  "url": "https://f1-kalender.nl/",
+  "group": "Overslaan",
+  "source": "Website",
+  "advice": "De aangetroffen kalender toonde 2023. Een kalender geeft geen betrouwbare historische baancondities."
+ },
+ {
+  "name": "F1·versus",
+  "url": "https://f1-versus.com/",
+  "group": "Methode",
+  "source": "Website",
+  "advice": "Vergelijk het effect van een eigen formule en drie opeenvolgende piekjaren. Houd dit los van de standaardranglijst. De negen statistieken isoleren het auto-effect onvoldoende."
+ },
+ {
+  "name": "F1 GraphQL API",
+  "url": "https://f1-graphql.davideladisa.it/",
+  "group": "Techniek",
+  "source": "GitHub",
+  "advice": "Voorbeeld van een opvraagbare F1DB-database. Een tweede route naar dezelfde dataset levert geen onafhankelijk bewijs.",
+  "link": "https://github.com/FrancoStino/F1-GraphQL-API"
+ },
+ {
+  "name": "F1 Points Tracker",
+  "url": "https://kprinsloo-sports.github.io/f1-points-tracker/",
+  "group": "Methode",
+  "source": "GitHub",
+  "advice": "Geschikt als controle van het WK-verloop en punten na elke ronde. Gebruik de combinatie F1DB en Jolpica om verschillen in telling te vinden.",
+  "link": "https://github.com/kprinsloo-sports/f1-points-tracker"
+ },
+ {
+  "name": "F1 Speed",
+  "url": "https://f1speed.one/",
+  "group": "Bronspoor",
+  "source": "Website",
+  "advice": "Verwijst naar OpenF1 naast F1DB. Vergelijk moderne sessies rechtstreeks met het oorspronkelijke timingbestand, inclusief tijdzone en meetmoment.",
+  "link": "https://openf1.org/"
+ },
+ {
+  "name": "fastestlap.io",
+  "url": "https://fastestlap.io/",
+  "group": "Techniek",
+  "source": "Alternatief adres",
+  "advice": "Historische statistiek en navigatie per race. Gegevens uit F1DB blijven dezelfde telling.",
+  "link": "https://www.fastestlap.io/"
+ },
+ {
+  "name": "FlatSpot.Club",
+  "url": "https://flatspot.club/",
+  "group": "Bronspoor",
+  "source": "Over-pagina",
+  "advice": "Gebruik de bronverwijzingen om oudere wedstrijden gericht na te lopen. Bewaar de oorspronkelijke publicatie en herkomst.",
+  "link": "https://www.flatspot.club/about/"
+ },
+ {
+  "name": "formula-rossa",
+  "url": "https://formula-rossa.it/",
+  "group": "Bronspoor",
+  "source": "Website",
+  "advice": "Italiaanse invalshoek op Ferrari. Bruikbaar als ingang voor tegenstrijdige historische uitslagen. Geen extra complete tijdreeks aangetoond."
+ },
+ {
+  "name": "GRIDBRIEF",
+  "url": "https://gridbrief.net/",
+  "group": "Onbevestigd",
+  "source": "Projectbeschrijving",
+  "advice": "De hoofdpagina leverde geen bruikbare inhoud op. Weekendinformatie is onvoldoende om een oud incident te bevestigen."
+ },
+ {
+  "name": "GridUP",
+  "url": "https://play.google.com/store/apps/details?id=com.gridup.app",
+  "group": "Overslaan",
+  "source": "Google Play",
+  "advice": "Titelkansen en scenario’s zijn geschikt om een uitslag uit te leggen. Ze leveren geen extra meting van racetempo."
+ },
+ {
+  "name": "Gridvex",
+  "url": "https://gridvex.app/",
+  "group": "Bronspoor",
+  "source": "Website",
+  "advice": "Zoek per weekend naar resultaten en verwijzingen naar verslagen. Controleer de oorspronkelijke bron voordat een incident meetelt."
+ },
+ {
+  "name": "Gridvex API",
+  "url": "https://api.gridvex.app/docs/api",
+  "group": "Onbevestigd",
+  "source": "Documentatiescherm",
+  "advice": "De inhoud van de technische documentatie was niet volledig uitleesbaar. Geen nieuwe velden of historische dekking meegerekend."
+ },
+ {
+  "name": "nitropex",
+  "url": "https://nitropex.es/",
+  "group": "Bronspoor",
+  "source": "Website",
+  "advice": "Spaanstalige racepagina’s bieden extra zoektermen en een ingang naar archieven. Een nieuwe taal zegt weinig over de onafhankelijkheid van een uitslag."
+ },
+ {
+  "name": "OvertakeGP",
+  "url": "https://play.google.com/store/apps/details?id=com.kkgosu.overtakegp",
+  "group": "Methode",
+  "source": "Google Play",
+  "advice": "Vergelijking tussen twee coureurs als voorbeeld voor de interface. Toon hoeveel duels afvallen en waarom."
+ },
+ {
+  "name": "Pole Position Fantasy League",
+  "url": "https://polepositionfantasyleague.com/",
+  "group": "Overslaan",
+  "source": "Website",
+  "advice": "Fantasyspel met eigen puntentelling. Geen aanvullende gegevens over de gereden wedstrijd vastgesteld."
+ },
+ {
+  "name": "RaceDataHub",
+  "url": "http://www.racedatahub.com/",
+  "group": "Techniek",
+  "source": "Alternatief adres",
+  "advice": "Controleer de presentatie van uitslagen en standen. De pagina verwijst ook naar F1DB.",
+  "link": "https://racedatahub.com/"
+ },
+ {
+  "name": "RacingHub API",
+  "url": "https://racinghub.net/api/v1/docs",
+  "group": "Techniek",
+  "source": "API-documentatie",
+  "advice": "Interessant voor het opvragen van ronden en seizoenen. Controleer per tabel de oorspronkelijke bron en dekking vóór import.",
+  "link": "https://github.com/rodas96/racinghub-api"
+ },
+ {
+  "name": "Scorewit F1",
+  "url": "https://www.scorewit.com/f1",
+  "group": "Overslaan",
+  "source": "Website",
+  "advice": "Quiz en afgeleide statistieken. Geen extra bewijs van schade, teamorders of tijdverlies."
+ }
+]
