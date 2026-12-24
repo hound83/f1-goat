@@ -306,6 +306,6 @@ export function peerPanel(model,ref,year){
   return '<details class="fold"><summary>Hoe sterk was de teamgenoot?</summary>'+
     summary+'<p>Voor het niveau van de teamgenoot laten we alle onderlinge duels weg, ook in andere seizoenen. We wegen de omliggende negen jaar aan beide kanten mee. Nabije jaren tellen zwaarder. We houden ook rekening met de ervaring die de teamgenoot toen had en met een eventuele terugkeer na een pauze.</p>'+
     (others?'<details class="fold"><summary>'+name(ref)+' tegen andere teamgenoten bij '+esc([...teams].join(' en '))+'</summary>'+others+'</details>':'')+
-    '<p>Alleen vergelijkbare finishes en de laatste gedeelde geldige kwalificatiesessie. Het percentage is het mediane tijdverschil. In het overzicht met andere teamgenoten geldt het verschil steeds voor '+name(ref)+'. Een ander seizoen kan een andere auto betekenen.</p></details>';
+    '<p>Alleen vergelijkbare finishes en geldige tijden uit dezelfde kwalificatiesessies. Per weekend telt één onderling verschil. Het percentage is het mediane tijdverschil. In het overzicht met andere teamgenoten geldt het verschil steeds voor '+name(ref)+'. Een ander seizoen kan een andere auto betekenen.</p></details>';
 }
 

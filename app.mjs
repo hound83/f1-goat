@@ -1,13 +1,14 @@
-import {support27} from './insight27.mjs?v=27';
-import {soloPanel,soloHighlights} from './solo.mjs?v=27';
-import {peerPanel} from './peers23.mjs?v=27';
-import {seasonNotes} from './events23.mjs?v=27';
-import {seasonContext} from './context.mjs?v=27';
-import {evidencePanel,seasonSensitivity26} from './evidence.mjs?v=27';
-import {components,weights,group,combine,lists,strongest} from './ranking.mjs?v=27';
-import {renderWK,standing} from './wk.mjs?v=27';
-import {renderForm} from './form.mjs?v=27';
-import {renderRace,initRace} from './race.mjs?v=27';
+import {summary28} from './context28.mjs?v=28';
+import {support27} from './insight27.mjs?v=28';
+import {soloPanel,soloHighlights} from './solo.mjs?v=28';
+import {peerPanel} from './peers23.mjs?v=28';
+import {seasonNotes} from './events23.mjs?v=28';
+import {seasonContext} from './context.mjs?v=28';
+import {evidencePanel,seasonSensitivity26} from './evidence.mjs?v=28';
+import {components,weights,group,combine,lists,strongest} from './ranking.mjs?v=28';
+import {renderWK,standing} from './wk.mjs?v=28';
+import {renderForm} from './form.mjs?v=28';
+import {renderRace,initRace} from './race.mjs?v=28';
 
 const $=q=>document.querySelector(q), root=$('#content'),search=$('#quick'), matches=$('#matches');
 const fmt=(n,d=0)=>n==null?'—':Number(n).toLocaleString('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -94,12 +95,12 @@ async function loadJSON(file){
   return new Response(stream).json();
 }
 async function init(){
-  const early=loadJSON('start-27.json.gz').catch(()=>null);
+  const early=loadJSON('start-28.json.gz').catch(()=>null);
   const [snapshot,notes,context24]=await Promise.all([loadJSON('archive-27.json.gz'),loadJSON('incidenten.json'),loadJSON('context-27.json.gz')]);
   data={...snapshot,incidents:notes,context24};
   drivers=new Map(data.drivers.map(d=>[d.ref,d.ref==='fangio'?{...d,name:'Juan Manuel Fangio'}:d]));
   races=new Map(data.races.map(r=>[rkey(r),r]));
-  worker=new Worker(new URL('./worker.mjs?v=27',import.meta.url),{type:'module'});
+  worker=new Worker(new URL('./worker.mjs?v=28',import.meta.url),{type:'module'});
   worker.onerror=()=>fail(new Error('Het rekenmodel kon niet starten. Gebruik een actuele browser.'));
   worker.onmessage=({data:reply})=>{
     if(reply.error)return fail(new Error(reply.error));
@@ -230,7 +231,7 @@ function ranking(){
     tab==='seizoenen'?'Kies een jaar of tik op een coureur voor het verhaal achter de score.':kind==='weekend'?'Race en kwalificatie samen, volgens je eigen weging. Alleen complete weekenden tellen mee.':kind==='quali'?'Alleen de kwalificatie telt mee.':kind==='pace'||kind==='control'?'Kies een coureur om de race te bekijken.':'Alleen de race telt. Kies een GP voor het verloop, de simulaties en het verslag.';
   const foot=all?`<p class="footnote">Bij ${board.all.filter(d=>d.neutral).length} coureurs zonder meting tonen we de startwaarde 5,50.</p>`:
     goat?`<p class="footnote">${short?'Deze resultaten staan los van de GOAT-lijst.':length?'Klik op een naam om te zien welke jaren meetellen.':'Alle gemeten jaren tellen mee.'} <a href="#methode">Hoe werkt de rating?</a></p>`:'';
-  return `<div class="intro"><div><div class="tag">Formule 1 &nbsp; / &nbsp; ${modern?1982:1950}–2026</div><h1>${title}</h1><p>${intro}</p></div>
+  return `<div class="intro"><div><div class="tag">Formule 1 &nbsp; / &nbsp; ${modern?1982:1950}–2026</div><h1>${title}</h1><p>${intro}</p><a class="footnote" href="./controle28.html">Vergelijk met versie 2.7 →</a></div>
     <div class="boardopts">${tabs()}${goat&&!short?nSelect():''}${gear()}</div></div>
     <section class="surface listing">${controls()}<div id="list">${table()}</div></section>${foot}`;
 }
@@ -382,7 +383,7 @@ function seasonStory(yr,events,d){
 }
 function racesOf(yr,events){
   const rows=[...group(events,key).values()].map(g=>g.slice().sort((x,y)=>(x.pos??999)-(y.pos??999))[0]);
-  const finish=e=>e.shared&&e.pos?'Gedeeld · P'+e.pos:e.finish?'P'+e.pos:!e.start?'Geen start':e.pos?'P'+e.pos+' · uitval':'Uitval';
+  const finish=e=>e.shared&&e.pos?'Gedeeld · P'+e.pos:e.finish?'P'+e.pos:e.tookPart28&&!e.start?'Niet toegelaten':e.status==='D'||e.tookPart28&&e.status==='E'?'Uitgesloten':!e.start?'Geen start':e.pos?'P'+e.pos+' · uitval':'Uitval';
   const details=rows.map(e=>{
     const [rw,qw]=activeWeights();
     const detail=combine(e,activeWeights())==null?'':e.race==null||!rw?'kwalificatie':e.quali==null||!qw?'race':'';
@@ -544,7 +545,7 @@ function profile(){
     ${selectionEffects(seasonEvents,highlight)}${seasonNotes(d.ref,season)}</details>`;
   const reliability=`<details class="fold"><summary>Hoe betrouwbaar is deze vergelijking?</summary>
     ${range?`<p>We laten steeds één weekend weg en berekenen de positie opnieuw. ${range.lo===range.hi?`${h(shortName(d))} komt dan telkens op plek ${fmt(range.lo)}.`:`De uitkomsten lopen van plek ${fmt(range.lo)} tot en met ${fmt(range.hi)}.`} De toelating, schattingen voor auto en teamgenoten, referentiewaarden en scores van anderen blijven gelijk.</p>`:'<p>Voor dit seizoen ontbreekt een vergelijkbare rangpositie na het weglaten van één weekend.</p>'}
-    ${support27(yr,seasonEvents,drivers)}
+    ${support27(yr,seasonEvents,drivers)}${summary28(seasonEvents)}
     ${evidence}
     <p>Er zijn ${plural(yr.nQuali,'bruikbaar kwalificatieduel','bruikbare kwalificatieduels')} en ${plural(yr.nPace,'tempometing tegenover het veld','tempometingen tegenover het veld')}. ${yr.nPace<yr.nRace?'Bij ontbrekende rondetijden moeten we meer afleiden uit de uitslag. ':''}Ook bij volledig gewicht blijft het cijfer een schatting. Het bereik laat alleen zien hoe gevoelig de rang is voor de gekozen weekenden.</p>
     ${evidencePanel(model,d.ref,modern,length,custom,d.ok)}</details>`;
@@ -585,15 +586,16 @@ function archive(){
 }
 
 function method(){
-  return `${back()}<div class="intro"><div><div class="tag">Methode &nbsp; / &nbsp; 2.7</div><h1>Wat vertelt het cijfer?</h1></div></div>
+  return `${back()}<div class="intro"><div><div class="tag">Methode &nbsp; / &nbsp; 2.8</div><h1>Wat vertelt het cijfer?</h1></div></div>
   <article class="surface pad article">
+    <p><a href="./controle28.html">Bekijk de verschillen per coureur, seizoen en GP ten opzichte van 2.7</a></p>
     <h2>Hoeveel haalt een coureur uit de auto?</h2>
     <p>Een coureur kan ook in de snelste auto uitzonderlijk presteren. Kijk naar de uitslagen van beide rijders, hun onderlinge verschillen en hoe sterk de tegenstanders waren. De race telt standaard voor 75% en de kwalificatie voor 25%.</p>
     <p>Modern laat de seizoenen vóór 1982 weg. Vallen alle jaren van een coureur binnen beide selecties, dan blijven zijn cijfer en zijn beste jaren gelijk. Zijn plaats kan veranderen als er andere coureurs meedoen.</p>
     <h2>Wat meet de racescore?</h2>
     <p>Bij <a href="#prestaties?type=drive">Beste races</a> telt alleen de race. De <a href="#prestaties?type=quali">kwalificaties</a> en <a href="#prestaties?type=weekend">hele weekenden</a> hebben een eigen lijst.</p>
     <p>Het grootste gewicht krijgt de uitslag ten opzichte van de verwachting voor de auto (30). Dan volgen het tempo tegenover het veld (25), de vergelijking met de teamgenoot (15) en de opmars (maximaal 15). Dit zijn onderlinge verhoudingen. Hoe meer ronden iemand aan de leiding rijdt, hoe minder de opmars meetelt. Ook een pitstop kan een positiewisseling verklaren.</p>
-    <p>Bij het teamduel vergelijken we de rondetijden op dezelfde ronden. Bij schade of uitval vergelijken we waar mogelijk de eerdere ronden. We laten minstens drie ronden vóór de verstoring weg. Een uitvaller krijgt geen fictieve finish. Zijn er geen vergelijkbare rondetijden en zijn beide rijders gefinisht, dan kunnen de finishplaatsen meetellen. Het tempo tegenover het veld krijgt geen tweede teamvergelijking. Bij een onbruikbaar duel tellen de andere onderdelen relatief zwaarder mee.</p>
+    <p>Bij het teamduel vergelijken we de rondetijden op dezelfde ronden. Bij schade of uitval vergelijken we waar mogelijk de eerdere ronden. We laten minstens drie ronden vóór de verstoring weg. Een uitvaller krijgt geen fictieve finish. Zijn er geen vergelijkbare rondetijden en zijn beide rijders gefinisht, dan kan bij gelijk chassistype en volledige afstand de tijd tussen de twee auto’s meetellen. Bij een onbetrouwbare marge gebruiken we de finishplaatsen, mits het duel zelf geldig is. Het tempo tegenover het veld krijgt geen tweede teamvergelijking. Bij een onbruikbaar duel tellen de andere onderdelen relatief zwaarder mee.</p>
     <p>We schatten de sterkte van de teamgenoot via diens prestaties met andere rijders. We laten alle rechtstreekse duels tussen het onderzochte duo buiten die schatting. Nabije seizoenen wegen zwaarder. Een gezamenlijke ervaringscurve houdt rekening met de loopbaanfase en een terugkeer na een pauze. Die curve kan voor een individuele coureur afwijken.</p>
     <p>Voor sommige races kennen we de finishplaatsen van beide teamgenoten, maar ontbreken de positiewisselingen. Dan schatten we hoeveel verschil die ontbrekende gegevens kunnen maken. Daarvoor hebben we recentere races opnieuw beoordeeld met dezelfde beperkte informatie. Zo’n correctie blijft een benadering.</p>
     <h2>Welke gegevens zijn vergelijkbaar?</h2>
@@ -604,9 +606,10 @@ function method(){
     <p>Een gemiddelde en een sterke coureur nemen om de beurt dezelfde auto over. De sterke vervanger staat op de grens van de beste 10% van het veld in dat jaar. We simuleren per race 10.000 uitslagen, waar mogelijk vanaf de echte startplek. De verwachte finishplaats helpt om de werkelijke uitslag te beoordelen.</p>
     <p>Dit is een terugblik met de finishers al bekend. De simulatie voorspelt geen uitval, regen of pitstops. De verslagen helpen zulke gebeurtenissen te begrijpen. Zoekwoorden leveren geen punten op. Bij gedocumenteerde uitzonderingen kan een onvergelijkbaar duel vervallen.</p>
     <h2>Van race naar seizoen</h2>
+    <p>Bij twee of drie vergelijkbare kwalificatiesessies telt het gemiddelde onderlinge tijdsverschil één keer. Bij verstoringen of sterk wisselende omstandigheden houden we de eerder geselecteerde geldige vergelijking aan. Een gridstraf wijzigt de kwalificatietijd niet.</p>
     <p>Per seizoen bepalen we de middelste raceprestatie, de mediaan. Bij het middelen tellen grote afwijkingen daarvan geleidelijk minder zwaar, aan beide kanten. Elke bruikbare race blijft meetellen. Voor de kwalificatie gebruiken we het gewone gemiddelde.</p><p>Een klein aantal metingen geeft minder zekerheid, dus het geschatte niveau blijft dan dichter bij het gemiddelde. Drie beoordeelde races geven 65% van de bewijskracht van 24 races, achttien races al 97,5%. Ook bij 100% blijft de uitkomst een schatting.</p>
     <p>Bij elke weging combineren we eerst de onderliggende prestaties. Daarna zetten we het resultaat om naar een cijfer van 1 tot 10 op een vaste schaal. Het midden is 5,50. Eén gestandaardiseerde eenheid boven het midden geeft ongeveer 8,57 en twee eenheden ongeveer 9,80. Het verschil in prestatie bepaalt het cijfer. Het is geen kans of rangnummer.</p><p>De punten in de simulatie, het aandeel in de teampunten en de proef met één auto zijn aparte vergelijkingen. Er is geen vaste bonus voor een kampioenschap of een lage winkans.</p>
-    <div class="doclinks">${doc('methode-27.md','Berekening 2.7')}<a href='https://github.com/hound83/f1-goat/blob/main/research27/vergelijking.md'>Wat veranderde er sinds 2.6? ↗</a><a href="https://github.com/hound83/f1-goat/blob/main/research27/bronnen.md">Verslagen en rondetijden ↗</a><a href="./bronnen27.html">Broncontrole per GP</a></div>
+    <div class="doclinks">${doc('methode-28.md','Berekening 2.8')}<a href='https://github.com/hound83/f1-goat/blob/main/research28/vergelijking.md'>Wat veranderde er sinds 2.7? ↗</a><a href="https://github.com/hound83/f1-goat/blob/main/research27/bronnen.md">Verslagen en rondetijden ↗</a><a href="./bronnen27.html">Broncontrole per GP</a></div>
     <h2>Wie komt op de lijst?</h2>
     <p>Alle <a href="#alle">867 coureurs</a> hebben een profiel. Bij de ${allBase.all.filter(d=>d.neutral).length} profielen zonder meting tonen we een startwaarde van 5,50. Voor de GOAT-lijst vragen we vijf zeges en vijf bruikbare seizoenen. Per seizoen zijn starts in minstens twee derde van de GP’s, drie meetbare finishes en drie gemeten kwalificatieduels nodig. De Indianapolis 500 heeft een eigen referentiegroep en valt buiten de selectie.</p>
     <p>Bij de beste vijf, tien of vijftien seizoenen nemen we het gemiddelde. Ze mogen verspreid liggen. De coureur moet minstens zoveel bruikbare jaren hebben. Hele carrière gebruikt alle gemeten jaren, naar rato van de dekking. Korte carrières met drie of vier bruikbare jaren tonen we apart over de beste drie.</p>

@@ -1,7 +1,9 @@
+import {distance28} from './starts28.mjs?v=28';
+import {context28} from './context28.mjs?v=28';
 import {details27} from './insight27.mjs?v=27';
 import {pitLane, raceReport, simulation} from './report24.mjs?v=27';
 import {event23} from './events23.mjs?v=27';
-// Race detail for the v2.7 explorer. All driver navigation is delegated by the shell.
+// Race detail for the v2.8 explorer. All driver navigation is delegated by the shell.
 import {combine, weights} from './ranking.mjs?v=27';
 const h = value => String(value ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
@@ -9,7 +11,7 @@ const ok = Number.isFinite;
 const fmt = (n,dec=2) => ok(n) ? n.toFixed(dec).replace('.',',') : '–';
 const grade = n => ok(n) ? fmt(n/1000) : '–';
 const pos = n => +n > 0 ? 'P'+(+n) : '–';
-const finish = t => pos(t) !== '–' ? pos(t) : ({R:'Uit',D:'DSQ',E:'EX',W:'DNS',F:'DNQ',N:'NC'})[t] || '–';
+const finish = (t,e) => e?.tookPart28&&t==="W"?"Uit": pos(t) !== '–' ? pos(t) : ({R:'Uit',D:'DSQ',E:'EX',W:'DNS',F:'DNQ',N:'NC'})[t] || '–';
 const usable = arr => Array.isArray(arr) && arr.some(p => +p > 0);
 const pad2 = n => String(n).padStart(2,'0');
 function source(url, label='Bron') {
@@ -50,7 +52,7 @@ const outcome = t => pos(t) !== '–' ? pos(t) : ({
   R:'Uitgevallen', D:'Gediskwalificeerd', E:'Uitgesloten', W:'Niet gestart',
   F:'Niet gekwalificeerd', N:'Niet geklasseerd'
 })[t] || 'Geen uitslag';
-const grid = (r,e) => r[3]===0 && e.start ? 'Pitstraat' : pos(r[3]);
+const grid = (r,e) => ['pre','reserve'].includes(e.entry28)?'-':r[3]===0 && e.start ? 'Pitstraat' : pos(r[3]);
 const qualified = (e,w) => ok(e.quali) && w[1]>0;
 const raced = (e,w) => ok(e.race) && w[0]>0;
 const measuredLabel = (e,w) => !ok(combine(e,w)) || (raced(e,w) && qualified(e,w)) ? '' : '<small>'+(raced(e,w)?'Race':'Kwalificatie')+'</small>';
@@ -59,6 +61,9 @@ const marks = (e,w) => !ok(combine(e,w)) ? 'Geen cijfer' :
 const member = x => `<button type="button" data-select="${h(x.entry.ref)}">${h(x.row[0])}</button>`;
 function heading(e,r,shared,report) {
   if(shared)return e.pos===1?'Gedeelde overwinning':'Gedeelde auto of dubbele deelname';
+  if(e.entry28==='reserve')return 'Geen geldige starttoelating';
+  if(e.entry28==='pre')return 'Uitgesloten vóór de start';
+  if(e.tookPart28&&e.status==="W")return "Teruggetrokken na de start";
   if(!e.finish)return e.pos ? `Geklasseerd op ${pos(e.pos)}` : outcome(e.status);
   if(pitLane(report,e.ref))return `Vanuit de pitstraat naar ${pos(e.pos)}`;
   if(e.pos===1)return r[3]===1?'Gewonnen vanaf pole':r[3]>1?`Gewonnen vanaf ${pos(r[3])}`:'De race gewonnen';
@@ -83,7 +88,8 @@ function analyse(items,idx,event,w,report) {
     if(duplicate.length>1)reasons.push(`De uitslag vermeldt ${duplicate.map(x=>`auto #${h(x.row[2])} (${h(outcome(x.row[4]))})`).join(' en ')}.`);
     reasons.push('Het aandeel van elke coureur is onzeker. De race krijgt daarom geen individueel cijfer.');
   } else if(!e.finish) {
-    if(!e.start)reasons.push(e.status==null?'Er is alleen een kwalificatie geregistreerd.':'Er is geen racestart geregistreerd.');
+    if(e.tookPart28&&!e.start)reasons.push("Geen toegelaten start.");
+    else if(!e.start)reasons.push(e.status==null?'Er is alleen een kwalificatie geregistreerd.':'Er is geen racestart geregistreerd.');
     else if(e.incidentApplied)reasons.push('De race krijgt geen finishcijfer.');
     else if(e.reason25||event?.note)reasons.push('Deze uitval geeft geen aparte aftrek.');
     else if(e.pos)reasons.push('Een plek in de uitslag is hier geen bevestigde finish. De race telt daardoor niet mee in het cijfer.');
@@ -105,6 +111,7 @@ function analyse(items,idx,event,w,report) {
         const speed=ok(e.gap26)?(Math.abs(e.gap26)<.005?'vrijwel even snel':`${fmt(Math.abs(e.gap26))}% ${e.gap26>0?'sneller':'langzamer'}`):null;
         reasons.push(speed?`Op vergelijkbare ronden was ${h(r[0])} ${speed} ${Math.abs(e.gap26)<.005?'als':'dan'} de teamgenoot.`:'Voor het teamduel tellen de rondetijden op vergelijkbare ronden.');
       }
+      else if(e.finish28?.length)reasons.push('Een gecontroleerde finishmarge vervangt het verschil in plaatsen waar beide tijden bekend zijn.');
       else if(e.duelMode25==='finish')reasons.push('Voor het teamduel tellen de finishplaatsen. Er zijn te weinig vergelijkbare rondetijden.');
       const team=items.filter(x=>x.entry.team===e.team&&!x.entry.shared);
       if(team.length===2 && e.year>=1982)reasons.push(`Teamgenoot ${member(other)} eindigde op ${pos(peer.pos)}.`);
@@ -188,16 +195,16 @@ function vegasInfo(){
 }
 function raceTable(items,idx,w,report) {
   return '<div class="rp-scroll"><table class="rp-results"><thead><tr><th>Finish</th><th>Coureur</th><th class="rp-wide">Kwali</th><th>Start</th><th class="rp-wide">Ronden</th><th>Cijfer</th></tr></thead><tbody>'+
-    items.map(({row:r,entry:e},i)=>'<tr'+(idx===i?' class="rp-current"':'')+'><td>'+finish(r[4])+'</td>'+
+    items.map(({row:r,entry:e},i)=>'<tr'+(idx===i?' class="rp-current"':'')+'><td>'+finish(r[4],e)+'</td>'+
       '<td><button type="button" data-select="'+h(e.ref)+'"'+(idx===i?' aria-current="true"':'')+'>'+h(r[0])+'</button><small>'+h(r[1])+(r[2]!=null?' · #'+h(r[2]):'')+'</small></td>'+
       '<td class="rp-wide">'+pos(r[6])+'</td><td>'+(pitLane(report,e.ref)||r[3]===0&&e.start?'Pit':pos(r[3]))+'</td>'+
-      '<td class="rp-wide">'+h(r[5]??'–')+'</td><td>'+ grade(combine(e,w))+measuredLabel(e,w)+'</td></tr>').join('')+
+      '<td class="rp-wide">'+h(distance28(e)??r[5]??'–')+'</td><td>'+ grade(combine(e,w))+measuredLabel(e,w)+'</td></tr>').join('')+
     '</tbody></table></div>';
 }
 
 function details(items,idx,times,w,report) {
   const {row:r,entry:e}=items[idx];
-  const fields=[['Kwalificatie',pos(r[6])],['Start',pitLane(report,e.ref)?'Pitstraat':grid(r,e)],['Uitslag',finish(r[4])],['Ronden',r[5]??'–']];
+  const fields=[['Kwalificatie',pos(r[6])],['Start',pitLane(report,e.ref)?'Pitstraat':grid(r,e)],['Uitslag',finish(r[4],e)],['Ronden',distance28(e)??r[5]??'–']];
   const estimate=e.carN>0&&ok(e.car)&&!e.shared&&e.start&&(e.fieldSize??items.filter(x=>x.entry.finish).length)>1;
   const chance=ok(e.win)?(e.win>0&&e.win<.001?'&lt; 0,1':fmt(e.win*100,1))+'%':'';
   const car=estimate?
@@ -205,7 +212,7 @@ function details(items,idx,times,w,report) {
      <p class="rp-muted">Deze aparte schatting gebruikt ${h(e.carN)} andere ${e.carN===1?'GP':'GP’s'} van deze constructeur en vergelijkt alleen met de finishers. Het model kent het exacte potentieel van deze auto op dit circuit niet.</p>`:
     `<p>De aparte schatting zonder startpositie ontbreekt voor deze deelname.</p>`;
   const terms=e.terms24;
-  const duel=e.duelMode25==='partial'?'teamduel op ronden vóór de verstoring':e.duelMode25==='tempo'?'teamduel op rondetijden':'teamduel op finishplaatsen';
+  const duel=e.duelMode25==='partial'?'teamduel op ronden vóór de verstoring':e.duelMode25==='tempo'?'teamduel op rondetijden':e.finish28?.length?'teamduel met finishmarge':'teamduel op finishplaatsen';
   const context=['uitslag tegenover de verwachting','tempo tegenover het veld',duel,'opmars']
     .filter((label,i)=>terms?.[i]!=null&&(i!==3||e.control24!==1));
   return `<details class="rp-panel rp-detail">
@@ -217,7 +224,7 @@ function details(items,idx,times,w,report) {
     <dl class="rp-facts">${fields.map(([k,v])=>`<div><dt>${k}</dt><dd>${h(v)}</dd></div>`).join('')}</dl>
     ${times.length?`<p class="rp-muted">${times.join(' &nbsp; · &nbsp; ')}</p>`:''}
     ${timing(r)}
-    ${e.sparse26?'<p class="rp-muted">Voor het teamduel zijn finishplaatsen bekend, maar ontbreken positiewisselingen. De schatting is deels afgeleid uit races die we met dezelfde beperkte gegevens opnieuw hebben beoordeeld.</p>':''}
+    ${e.sparse26?'<p class="rp-muted">Voor het teamduel is de uitslag bekend, maar ontbreken positiewisselingen. De schatting is deels afgeleid uit races die we met dezelfde beperkte gegevens opnieuw hebben beoordeeld.</p>':''}
     ${context.length?`<p class="rp-muted"><b>In de racebeoordeling</b> · ${context.join(' · ')}. ${context.includes('opmars')?'De opmars telt minder zwaar naarmate de coureur langer op kop reed.':''}</p>`:''}
   </details>`;
 }
@@ -247,6 +254,7 @@ export function renderRace(data,race,entries,ref,modern,custom=null){
     </select></div>
     ${analyse(items,idx,event,w,report)}
     ${details(items,idx,times,w,report)}
+    ${context28(e,items)}
     ${details27(e)}
     ${raceReport(report,e.ref)}
     ${makePlot(items,idx,vegas)}

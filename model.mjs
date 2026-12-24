@@ -1,3 +1,5 @@
+import {status28} from './starts28.mjs?v=28';
+import {qualGap28} from './qual28.mjs?v=28';
 import {applyPace27} from './pace27.mjs?v=27';
 import {entrant27,chassis27} from './entrants27.mjs?v=27';
 // F1 GOAT 2.6. Selection precedes all fitted comparisons.
@@ -5,7 +7,7 @@ import {predict,unpackFit,packFit} from './fit.mjs?v=27';
 import {register25,select25} from './selection25.mjs?v=27';
 import {independentPeers,otherThan} from './peers23.mjs?v=27';
 import {qualifyingBaseline} from './performance23.mjs?v=27';
-import {attach25,summary25,paceScales25,duel25} from './performance25.mjs?v=27';
+import {attach25,summary25,paceScales25,duel25} from './performance25.mjs?v=28';
 import {seasonal25,indexScore,grades25} from './calibration26.mjs?v=27';
 import {centre26,raceWidth,adjustSparse26} from './centre26.mjs?v=27';
 export {indexScore};
@@ -99,7 +101,8 @@ function distribution(strength, rivals, chances, rank, year) {
   return {win,expected,modern,points:points.length?expectedPoints:null};
 }
 
-export function prepare(data,incidents) {
+export function prepare(data,incidents,options={}) {
+  const active=!!data.version28;
   const names=new Map(data.drivers.map(d=>[d.name,d.ref]));
   const facts=register25(data);
   const events=[], all=[], diffs=new Map();
@@ -109,10 +112,12 @@ export function prepare(data,incidents) {
       const [driver,team,number,,status]=r;
       const ref=names.get(driver);
       if(!ref) throw new Error('Onbekende coureur '+driver);
-      const start=status!=null && !['W','E','F'].includes(status);
+      const entry28=active&&options.start28!==false?status28(year,round,ref,r):null;
+      const tookPart28=!!(entry28&&r[5]>0);
+      const start=entry28?['withdrawn','excluded'].includes(entry28):status!=null&&!['W','E','F'].includes(status);
       const pos=+status>0 ? +status : null;
       const finish=!!(pos && r[11]?.[0]>=2);
-      return {ref,year,round,idx,name:driver,team,number,status,start,finish,pos,indy,
+      return {entry28,tookPart28,useFinish28:active&&(options.finish28??true),ref,year,round,idx,name:driver,team,number,status,start,finish,pos,indy,
         entrant:entrant27(year,round,team,ref),chassis:chassis27(year,round,team,ref),
         r,times:r.slice(7,10).map(seconds),qopp:[],era};
     });
@@ -157,7 +162,8 @@ export function prepare(data,incidents) {
       for(let i=0;i<mates.length;i++) for(let j=i+1;j<mates.length;j++) {
         const a=mates[i],b=mates[j];
         if(a.shared||b.shared||a.ref===b.ref)continue;
-        const q=gap(a,b);
+        const initial=gap(a,b);
+        const q=active&&options.qual28!==false?qualGap28(a,b,initial):initial;
         if(q!=null) {
           diffs.get(era).push(Math.abs(q));
           a.qopp.push([b,q]); b.qopp.push([a,-q]);
@@ -378,14 +384,15 @@ const expose = e => {
     spinApplied,teammate,duel,hasQ,car,win,carRank,carN,weak,neutral,race,quali,pace,control,score,modern}=e;
   return {ref,year,round,idx,name,team,number,status,start,finish,pos,indy,shared,fieldSize,finishRank,incident,incidentApplied,
     spinApplied,teammate,duel,duelFiltered:e.duelFiltered,otherLevel:e.otherLevel,otherQ:e.otherQ,otherN:e.otherN,peerGap:e.peerGap,excluded23:e.excluded23,duelBlocked:e.duelBlocked,expected23:e.expected23,mateExpected23:e.mateExpected23,points23:e.points23,hasQ,entrant:e.entrant,chassis:e.chassis,mateChassis:e.mateChassis,support27mate:e.support27mate,coverage27:e.coverage27,strategic27:e.strategic27,qualNote:e.qualNote,qualSource:e.qualSource,levelDelta:e.levelDelta,
-    partial26:e.partial26??null,gap26:e.partial26?.gap??(e.duelMode25==='tempo'?e.lap25?.[1]??null:null),sparse26:!!e.sparse26,
+    entry28:e.entry28??undefined,tookPart28:e.tookPart28||undefined,qual28:e.qual28,finish28:e.finish28,partial26:e.partial26??null,gap26:e.partial26?.gap??(e.duelMode25==='tempo'?e.lap25?.[1]??null:null),sparse26:!!e.sparse26,
     reason25:e.reason25,source25:e.source25,second27:e.second27,duelMode25:e.duelMode25,pre25:e.pre25,contact25:e.contact25,
     terms24:e.terms24,recovery24:e.recovery24,start24:e.start24,control24:e.control24,win75:e.win75,win90:e.win90,winPair:e.winPair,teamWin:e.teamWin,expectedPoints:e.expectedPoints,qualProxy:e.proxy!=null,car,win,carRank,carN,weak,neutral,race,quali,pace,control,score,modern};
 };
 export function compute(data, incidents=true, options={}) {
   const {seasonScale='partial'}=options;
-  const ctx=prepare(data,incidents);
-  unpackFit(ctx,data.fit??packFit(predict(ctx)));
+  const ctx=prepare(data,incidents,options);
+  // The separate car control uses the validated original inputs, including when rebuilding offline.
+  unpackFit(ctx,data.fit??packFit(predict(data.version28?prepare({...data,version28:false},true):ctx)));
   independentPeers(ctx,{career:options.career??true,limit:options.limit??30});
   qualifyingBaseline(ctx);
   evaluate(ctx);
