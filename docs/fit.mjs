@@ -139,7 +139,7 @@ export function predict(ctx,options={}){
     }
     const scales=new Map([...diffs].map(([y,d])=>[y,d.length?Math.max(.15,percentile(d.sort((a,b)=>a-b),.5)):.6]));
     const {x,counts}=fit(events,ix,f,scales,options);
-    localForm(events,f,scales,ctx.all);
+    localForm(events,f,scales,ctx.all,options);
     const mix=options.mix??.5;
     const strength=e=>mix*(x[e.di]+x[e.yi])+(1-mix)*1.55*e.anchor;
     for(const e of ctx.all)if(e.start){
@@ -196,7 +196,7 @@ function fitNetwork(rows,edges) {
   for(const e of rows) e.anchor=cap(values[e.id]+values[e.seat],1.9);
 }
 const avg=mean;
-function localForm(events,fold,scales,all) {
+function localForm(events,fold,scales,all,options={}) {
   const edges=[];
   for(const g of events)if(g.fold!==fold)for(const [a,b,q,w] of g.pairs){
     if(q!=null)edges.push([a,b,cap(.78*q/scales.get(g.era),2.4),w]);
@@ -208,13 +208,22 @@ function localForm(events,fold,scales,all) {
     const key=g.era+'/'+team, seq=g.era==='Indy'?g.year:g.round;
     if(!history.has(key)) history.set(key,[]);
     let value=0,n=0;
+    const drivers=[];
     for(const e of rows) {
+      let raw=0,coverage=0;
       // Evaluate context only from other GPs. Minimise bias from missing
       // teammates or a driver who regularly beats a weaker partner.
       for(const [x,w] of [[e.excluded23?null:e.rField,.47],[e.qField,.41],[e.duelBlocked?null:e.pField,.12]]) {
         if(x==null||e.shared)continue;
         value+=w*(cap(x,3.0)-e.anchor); n+=w;
+        if(options.balanced){raw+=w*(cap(x,3.0)-e.anchor);coverage+=w}
       }
+      if(coverage)drivers.push([raw/coverage,coverage]);
+    }
+    // Alternative for validation. Pool drivers with partly comparable information
+    // more evenly. Still discount weekends with just one contributing car.
+    if(options.balanced&&drivers.length>1){
+      value=n*sum(drivers.map(([v,c])=>v*Math.sqrt(c)))/sum(drivers.map(([,c])=>Math.sqrt(c)));
     }
     history.get(key).push({rows,seq,fold:g.fold,metric:n ? value/n:null,confidence:Math.min(1,n/1.5)});
   }
@@ -223,10 +232,10 @@ function localForm(events,fold,scales,all) {
     let v=0, w=0;
     for(const b of pool) {
       if(b.fold===fold||b.metric==null) continue;
-      const weight=b.confidence*Math.exp(-Math.abs(b.seq-a.seq)/4);
+      const weight=b.confidence*Math.exp(-Math.abs(b.seq-a.seq)/(options.decay??4));
       v+=b.metric*weight; w+=weight;
     }
-    const power=cap(v/(w+.68),2.65);
+    const power=cap(v/(w+.68*(options.decay??4)/4),2.65);
     for(const e of a.rows) {
       e.localPower=(e.year<1982?1.2:1.55)*power;
     }

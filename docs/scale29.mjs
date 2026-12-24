@@ -22,7 +22,7 @@ function coordinate(value){
   }
   return ((lo+hi)/2-5000)*.0006;
 }
-function map(value,knots){
+export function map(value,knots){
   const x=coordinate(value);
   let i=1;
   while(i<knots.length-1&&x>knots[i][0])i++;

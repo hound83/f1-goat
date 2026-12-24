@@ -1,8 +1,8 @@
-import {compute} from './model.mjs?v=28';
+import {compute30 as compute} from './model30.mjs?v=30';
 let data,inputs;
 async function read(path){
   const response=await fetch(new URL(path,import.meta.url));
-  if(!response.ok)throw Error('Gegevens voor 2.8 ontbreken: '+path);
+  if(!response.ok)throw Error('Gegevens voor 3.0 ontbreken bij '+path);
   const bytes=await response.arrayBuffer();
   if(new Uint8Array(bytes)[0]!==31)return JSON.parse(new TextDecoder().decode(bytes));
   return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
