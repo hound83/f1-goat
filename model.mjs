@@ -1,11 +1,13 @@
+import {applyPace27} from './pace27.mjs?v=27';
+import {entrant27,chassis27} from './entrants27.mjs?v=27';
 // F1 GOAT 2.6. Selection precedes all fitted comparisons.
-import {predict,unpackFit,packFit} from './fit.mjs?v=26';
-import {register25,select25,entrant25} from './selection25.mjs?v=26';
-import {independentPeers,otherThan} from './peers23.mjs?v=26';
-import {qualifyingBaseline} from './performance23.mjs?v=26';
-import {attach25,summary25,paceScales25,duel25} from './performance25.mjs?v=26';
-import {seasonal25,indexScore,grades25} from './calibration26.mjs?v=26';
-import {centre26,raceWidth,adjustSparse26} from './centre26.mjs?v=26';
+import {predict,unpackFit,packFit} from './fit.mjs?v=27';
+import {register25,select25} from './selection25.mjs?v=27';
+import {independentPeers,otherThan} from './peers23.mjs?v=27';
+import {qualifyingBaseline} from './performance23.mjs?v=27';
+import {attach25,summary25,paceScales25,duel25} from './performance25.mjs?v=27';
+import {seasonal25,indexScore,grades25} from './calibration26.mjs?v=27';
+import {centre26,raceWidth,adjustSparse26} from './centre26.mjs?v=27';
 export {indexScore};
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const cap = (x, a) => clamp(x, -a, a);
@@ -111,7 +113,7 @@ export function prepare(data,incidents) {
       const pos=+status>0 ? +status : null;
       const finish=!!(pos && r[11]?.[0]>=2);
       return {ref,year,round,idx,name:driver,team,number,status,start,finish,pos,indy,
-        entrant:entrant25(year,team,ref),
+        entrant:entrant27(year,round,team,ref),chassis:chassis27(year,round,team,ref),
         r,times:r.slice(7,10).map(seconds),qopp:[],era};
     });
     const packet=data.context24?.[year+'-'+round];
@@ -176,6 +178,7 @@ export function prepare(data,incidents) {
       if(laps25)e.p12=e.p13=e.lap25?.[0]??null;
       e.pField=!e.paceBlocked25&&e.p12!=null&&e.p13!=null?(e.p12+e.p13)/2:null;
     }
+    applyPace27(rows,year,round);
     events.push({year,round,era,rows,teams,pairs,finishCars,track:data.races[events.length][4]});
     all.push(...rows);
   }
@@ -248,6 +251,11 @@ function evaluate(ctx) {
       const dr=duel25(e,peers,medians.get(e.year));
       e.duelFiltered=e.duel!=null&&dr==null;
       e.duel23=dr;
+      if(e.peers.length===1){
+        const mate=e.peers[0];
+        e.support27mate=mate.support27;
+        e.mateChassis=mate.chassis;
+      }
       const dq=avg(e.qopp.map(([o,q])=>2.4*Math.tanh(.78*q/(scale*2.4))+(otherThan(o,e.ref,'otherQ')??0)));
       const duelShare=e.qualNote&&!e.ignoreQRank ? .45 : .76;
       e.q0=dq==null?(e.qField==null?e.proxy:.45*(e.qField-e.qCar)):
@@ -369,16 +377,16 @@ const expose = e => {
   const {ref,year,round,idx,name,team,number,status,start,finish,pos,indy,shared,fieldSize,finishRank,incident,incidentApplied,
     spinApplied,teammate,duel,hasQ,car,win,carRank,carN,weak,neutral,race,quali,pace,control,score,modern}=e;
   return {ref,year,round,idx,name,team,number,status,start,finish,pos,indy,shared,fieldSize,finishRank,incident,incidentApplied,
-    spinApplied,teammate,duel,duelFiltered:e.duelFiltered,otherLevel:e.otherLevel,otherQ:e.otherQ,otherN:e.otherN,peerGap:e.peerGap,excluded23:e.excluded23,duelBlocked:e.duelBlocked,expected23:e.expected23,mateExpected23:e.mateExpected23,points23:e.points23,hasQ,entrant:e.entrant,qualNote:e.qualNote,qualSource:e.qualSource,levelDelta:e.levelDelta,
+    spinApplied,teammate,duel,duelFiltered:e.duelFiltered,otherLevel:e.otherLevel,otherQ:e.otherQ,otherN:e.otherN,peerGap:e.peerGap,excluded23:e.excluded23,duelBlocked:e.duelBlocked,expected23:e.expected23,mateExpected23:e.mateExpected23,points23:e.points23,hasQ,entrant:e.entrant,chassis:e.chassis,mateChassis:e.mateChassis,support27mate:e.support27mate,coverage27:e.coverage27,strategic27:e.strategic27,qualNote:e.qualNote,qualSource:e.qualSource,levelDelta:e.levelDelta,
     partial26:e.partial26??null,gap26:e.partial26?.gap??(e.duelMode25==='tempo'?e.lap25?.[1]??null:null),sparse26:!!e.sparse26,
-    reason25:e.reason25,source25:e.source25,duelMode25:e.duelMode25,pre25:e.pre25,contact25:e.contact25,
+    reason25:e.reason25,source25:e.source25,second27:e.second27,duelMode25:e.duelMode25,pre25:e.pre25,contact25:e.contact25,
     terms24:e.terms24,recovery24:e.recovery24,start24:e.start24,control24:e.control24,win75:e.win75,win90:e.win90,winPair:e.winPair,teamWin:e.teamWin,expectedPoints:e.expectedPoints,qualProxy:e.proxy!=null,car,win,carRank,carN,weak,neutral,race,quali,pace,control,score,modern};
 };
 export function compute(data, incidents=true, options={}) {
   const {seasonScale='partial'}=options;
   const ctx=prepare(data,incidents);
   unpackFit(ctx,data.fit??packFit(predict(ctx)));
-  independentPeers(ctx,{career:options.career??true});
+  independentPeers(ctx,{career:options.career??true,limit:options.limit??30});
   qualifyingBaseline(ctx);
   evaluate(ctx);
   attach25(ctx,data.context24);

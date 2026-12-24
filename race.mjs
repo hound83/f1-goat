@@ -1,7 +1,8 @@
-import {pitLane, raceReport, simulation} from './report24.mjs?v=26';
-import {event23} from './events23.mjs?v=26';
-// Race detail for the v2.6 explorer. All driver navigation is delegated by the shell.
-import {combine, weights} from './ranking.mjs?v=26';
+import {details27} from './insight27.mjs?v=27';
+import {pitLane, raceReport, simulation} from './report24.mjs?v=27';
+import {event23} from './events23.mjs?v=27';
+// Race detail for the v2.7 explorer. All driver navigation is delegated by the shell.
+import {combine, weights} from './ranking.mjs?v=27';
 const h = value => String(value ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
 const ok = Number.isFinite;
@@ -24,7 +25,7 @@ function incidentInfo(event, e) {
   const effect=e.incidentApplied?'Deze eigen fout leidde tot uitval. De aftrek telt alleen in het seizoen.':
     e.excluded23?(/geen beoordeling|geen racecijfer/i.test(fact)?'':'De race valt buiten de beoordeling.'):
     e.duelBlocked?'Het onderlinge raceduel vervalt.':'';
-  return '<aside class="rp-note"><b>Race</b> '+h(fact)+' '+h(effect)+' '+source(e.source25||event?.url)+'</aside>';
+  return '<aside class="rp-note"><b>Race</b> '+h(fact)+' '+h(effect)+' '+source(e.source25||event?.url)+(e.second27?' · '+source(e.second27,'Tweede bron'):'')+'</aside>';
 }
 
 function partialInfo(e,items){
@@ -246,6 +247,7 @@ export function renderRace(data,race,entries,ref,modern,custom=null){
     </select></div>
     ${analyse(items,idx,event,w,report)}
     ${details(items,idx,times,w,report)}
+    ${details27(e)}
     ${raceReport(report,e.ref)}
     ${makePlot(items,idx,vegas)}
     <details class="rp-panel rp-detail">

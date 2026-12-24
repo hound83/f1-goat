@@ -1,8 +1,8 @@
 // A session's evidence is selected before the fit. No scores or rank adjustments here.
-import {event23} from './events23.mjs?v=26';
-import {cleanQualifying,disruption} from './qualifying.mjs?v=26';
-import {entrants25} from './entrants25.mjs?v=26';
-import {facts26} from './incidents26.mjs?v=26';
+import {event23} from './events23.mjs?v=27';
+import {cleanQualifying,disruption} from './qualifying.mjs?v=27';
+import {entrants25} from './entrants25.mjs?v=27';
+import {facts26} from './incidents26.mjs?v=27';
 const key=(y,r,d)=>[y,r,d].join('/');
 export const entrant25=(year,team,ref)=>entrants25[year]?.[team]?.[ref]??team;
 export function register25(data){
@@ -37,9 +37,9 @@ export function selectRace25(e,items=[],withFaults=true){
   // A spin, a DNF, or the bare word "Accident" is insufficient to establish responsibility.
   e.incidentApplied=!!(withFaults&&fault&&e.start&&!e.finish&&!e.shared&&!e.excluded23);
   e.spinApplied=false;
-  const item=first(notes,contact)||spoiled||mechanical||limited||order||(e.incidentApplied&&fault);
+  const item=first(notes,contact)||spoiled||mechanical||limited||order||(e.incidentApplied&&fault)||notes.find(x=>x.kind==='repaired'||x.kind==='unresolved');
   e.reason25=item?.note||(collision?'Onderling contact. Geen beoordeling van de race.':null);
-  e.source25=item?.url??null;
+  e.source25=item?.url??null; e.second27=item?.second??null;
   const cut=notes.filter(x=>x.cut26>0).sort((a,b)=>a.cut26-b.cut26)[0];
   e.cut26=cut||null;
   e.order26=!!(order||notes.some(x=>x.kind==='decisive_order'));

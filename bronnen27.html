@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="nl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broncontrole per seizoen en GP · F1 GOAT</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css?v=27">
+<style>
+body{font-size:1.04rem;line-height:1.55}main.wrap{max-width:950px;padding-bottom:4rem}
+h1{font-size:clamp(1.65rem,5vw,2.4rem);line-height:1.14}h2{font-size:1.38rem}
+p{max-width:72ch}.navlinks,.fields{display:flex;flex-wrap:wrap;gap:.8rem 1.25rem;align-items:end;margin:1.4rem 0}
+label{display:grid;gap:.4rem;font-weight:650;min-width:0}select{width:100%;font-size:1rem;height:3rem;padding:.5rem 1.7rem .5rem .65rem}
+#block{padding:1rem 1.25rem;background:#fff;border:1px solid var(--line);border-radius:16px}
+#block p,#block h2{margin:.5rem 0}#list{list-style:none;padding:0}
+#list li{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;align-items:center;padding:1rem .5rem;border-top:1px solid var(--line);gap:.45rem;overflow-wrap:anywhere}
+a{color:var(--blue);text-decoration:underline;text-underline-offset:.15em}
+.sub{color:var(--muted);font-size:.96rem}#links{display:flex;gap:.6rem 1rem;flex-wrap:wrap;margin-top:.7rem}
+@media(max-width:630px){#list li{grid-template-columns:1fr;gap:.15rem}.fields label{width:100%}.fields{gap:.65rem}}
+</style></head>
+<body><main class="wrap"><nav class="navlinks"><a href="./?v=2.7#goat">← F1 GOAT</a><a href="https://github.com/hound83/f1-goat/blob/main/research27/bronnen.md">Onderzoeksverslag</a></nav>
+<h1>Broncontrole per seizoen en GP</h1>
+<p>Welke verwijzingen konden we volgen? Kies uit 77 seizoenen en 1.172 wedstrijden op de Engelstalige Wikipedia. Sommige bronnen komen meer dan één keer voor.</p>
+<div class="fields">
+<label>Seizoen<select id="year"></select></label>
+<label>Artikel<select id="article"></select></label>
+<label>Toon<select id="filter"><option value="">Alle vermeldingen</option><option value="Dd">Direct gevonden</option><option value="Tt">Mogelijke titelmatch</option><option value="XSN">Nog open</option></select></label>
+</div>
+<section id="block" aria-live="polite"><h2 id="title">Gegevens ophalen…</h2><p id="desc"></p><div id="links"></div></section>
+<p class="sub">We controleerden automatisch of de bron tekst opleverde. Ook een fragment of een archiefversie kan meetellen. Bij een titelmatch kan het om een andere publicatie gaan. De volgorde volgt de uitgelezen vermeldingen per rubriek. De nummers kunnen afwijken van de voetnoten.</p>
+<ol id="list"></ol></main>
+<script type="module" src="bronnen27.mjs?v=27"></script></body></html>

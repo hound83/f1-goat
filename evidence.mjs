@@ -1,6 +1,6 @@
-import {lists,weights,combine} from './ranking.mjs?v=26';
-import {seasonal25,weighted26,deduction25} from './calibration26.mjs?v=26';
-import {centre26,raceWidth} from './centre26.mjs?v=26';
+import {lists,weights,combine} from './ranking.mjs?v=27';
+import {seasonal25,weighted26,deduction25} from './calibration26.mjs?v=27';
+import {centre26,raceWidth} from './centre26.mjs?v=27';
 const cache=new WeakMap();
 const fmt=(x,k=2)=>x.toLocaleString('nl-NL',{minimumFractionDigits:k,maximumFractionDigits:k});
 const h=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');

@@ -1,4 +1,4 @@
-import {weighted26} from './calibration26.mjs?v=26';
+import {weighted26} from './calibration26.mjs?v=27';
 export const components=['race','quali','pace','control'];
 export const weights=()=>[75,25,0,0];
 const sum=a=>a.reduce((s,v)=>s+v,0);

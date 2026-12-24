@@ -364,3 +364,5 @@ p.selection-note{color:var(--muted);font-size:16px;line-height:1.4;margin:0 0 12
   .season-facts{column-gap:9px}
   .season-facts strong,.season-choice span,.season-result span{font-size:16px}
 }
+
+.support27{padding:1em 1.15em;margin:1.2em 0;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);border-radius:12px;line-height:1.55}.support27 h3{margin:0;font-size:1.08rem}.support27 p{margin:.65em 0 0}.support27 p.footnote{font-size:.96rem}

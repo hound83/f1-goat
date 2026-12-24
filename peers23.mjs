@@ -44,7 +44,7 @@ function estimator(size,links,weight){
     }
     out.set(index,x);return x;
   }
-  return (i,j,w,b)=>{
+  const estimate=(i,j,w,b)=>{
     if(i==null||d[i]-w<4+1e-8)return null;
     const r=row(i);
     let s=0,h=0;
@@ -54,6 +54,8 @@ function estimator(size,links,weight){
     for(let k=0;k<size;k++)h+=t[k]*b[k];
     return s+w*(r[i]-r[j])*(s-h)/(1-w*(r[i]+t[j]-2*r[j]));
   };
+  estimate.row=row;
+  return estimate;
 }
 
 // Separate the move along a career from persistent differences between drivers.
@@ -90,7 +92,7 @@ export function experienceByYear(byYear){
   return years;
 }
 
-function fitYear(y,seasons,requested,levels){
+function fitYear(y,seasons,requested,levels,limit,future){
   const ids=new Map(),id=ref=>{
     if(!ids.has(ref))ids.set(ref,ids.size);
     return ids.get(ref);
@@ -98,7 +100,7 @@ function fitYear(y,seasons,requested,levels){
   const links=new Map(),blocks=[];
   for(const [year,rows] of seasons){
     if(Math.abs(y-year)>9)continue;
-    const decay=2**(-Math.abs(y-year)/3);
+    const decay=2**(-Math.abs(y-year)/3)*(year>y?future:1);
     const level=levels?.get(year);
     const block={obs:[],keys:new Set(),scale:seasonScale(rows,null)};
     blocks.push(block);
@@ -115,6 +117,18 @@ function fitYear(y,seasons,requested,levels){
       block.obs.push({...z,a,b,w,diff,r:z.r==null?null:z.r-diff});
     }
   }
+  // Dependence within pairs. Downweight repeated observations jointly.
+  // Compute one factor per partnership before removing the target pairing.
+  for(const edge of links.values()){
+    const factor=(1+24/limit)/(1+edge.w/limit);
+    edge.factor=factor;edge.q*=factor;edge.w*=factor;
+  }
+  for(const block of blocks)for(const z of block.obs)z.w*=links.get(z.k).factor;
+  const neighbours=new Map();
+  for(const [k,e] of links)for(const [i,j] of [[e.a,e.b],[e.b,e.a]]){
+    if(!neighbours.has(i))neighbours.set(i,[]);
+    neighbours.get(i).push({k,w:e.w,ref:k.split('/').find(x=>ids.get(x)===j)});
+  }
   const size=ids.size,n=new Float64Array(size);
   for(const {a,b,n:count} of links.values()){n[a]+=count;n[b]+=count;}
   const both=estimator(size,links,'w'),qual=estimator(size,links,'q');
@@ -123,12 +137,15 @@ function fitYear(y,seasons,requested,levels){
   for(const block of blocks)for(const z of block.obs){
     z.value=z.q==null?0:z.w*(clamp(.78*z.q/block.scale,2.4)-z.diff);
     const value=z.value+z.w*(z.r??0);
+    const edge=links.get(z.k);
+    edge.rhs=(edge.rhs??0)+(z.a===edge.a?value:-value);
     base[z.a]+=value;base[z.b]-=value;
     baseQ[z.a]+=z.value;baseQ[z.b]-=z.value;
   }
   const results=new Map();
   for(const k of requested){
     const edge=links.get(k)??{n:0,w:0,q:0};
+    const changes=new Map();
     b.set(base);qb.set(baseQ);
     // Recompute the lap-time spread too, so no scale factor is learned
     // from the very comparison we seek to hold out.
@@ -137,6 +154,8 @@ function fitYear(y,seasons,requested,levels){
       for(const z of block.obs){
         const q=z.k===k||z.q==null?0:z.w*(clamp(.78*z.q/scale,2.4)-z.diff);
         const delta=q-z.value, diff=delta-(z.k===k?z.w*(z.r??0):0);
+        const p=links.get(z.k);
+        changes.set(z.k,(changes.get(z.k)??0)+(z.a===p.a?diff:-diff));
         b[z.a]+=diff;b[z.b]-=diff;
         qb[z.a]+=delta;qb[z.b]-=delta;
       }
@@ -148,7 +167,32 @@ function fitYear(y,seasons,requested,levels){
       const shift=levels?.get(y)?.get(ref)??0;
       const level=v=>v==null?null:v+shift;
       const otherLevel=level(both(i,j,edge.w,b)),otherQ=level(qual(i,j,edge.q,qb));
-      out.set(ref,{otherLevel,otherQ,otherN:i==null?0:Math.max(0,Math.round(n[i]-edge.n))});
+      const peers=(neighbours.get(i)||[]).filter(x=>x.k!==k).sort((a,b)=>b.w-a.w||a.ref.localeCompare(b.ref,'en'));
+      const support27=!peers.length?null:[peers[0].ref,peers.length,Math.round(100*peers[0].w/peers.reduce((v,p)=>v+p.w,0))];
+      // Test each of this driver's OTHER links after dropping the target pair.
+      // Keep the remaining spread and the experience curve fixed. A second
+      // rank-one deletion removes the entire link from both matrix and RHS.
+      if(peers.length>1&&otherLevel!=null){
+        const ri=both.row(i),rj=edge.w?both.row(j):null;
+        const alpha=edge.w?edge.w/(1-edge.w*(ri[i]+rj[j]-2*ri[j])):0;
+        const xi=otherLevel-shift;
+        let worst=0,who=null;
+        for(const peer of peers){
+          const p=links.get(peer.k),h=ids.get(peer.ref),rh=both.row(h);
+          let xh=0;
+          for(let l=0;l<size;l++)xh+=rh[l]*b[l];
+          if(edge.w)xh+=edge.w*(rh[i]-rh[j])*(xi-(both(j,i,edge.w,b)??0));
+          // If j has no other link, its regularized residual level is zero.
+          const di=edge.w?ri[i]-ri[j]:0,dh=edge.w?rh[i]-rh[j]:0;
+          const c=ri[i]-ri[h]+alpha*di*(di-dh);
+          const v=ri[i]+rh[h]-2*ri[h]+alpha*(di-dh)**2;
+          const u=(p.rhs+(changes.get(peer.k)??0))*(i===p.a?1:-1);
+          const delta=c*(p.w*(xi-xh)-u)/(1-p.w*v);
+          if(Math.abs(delta)>Math.abs(worst)){worst=delta;who=peer.ref;}
+        }
+        if(who)support27.push(who,Math.round(1000*worst)/1000);
+      }
+      out.set(ref,{otherLevel,otherQ,support27,otherN:i==null?0:Math.max(0,Math.round(n[i]-edge.n))});
     }
     results.set(k,out);
   }
@@ -156,11 +200,11 @@ function fitYear(y,seasons,requested,levels){
 }
 
 // The baseline switch is only used by research26/peers.mjs.
-export function independentPeers(ctx,{career=true}={}){
+export function independentPeers(ctx,{career=true,limit=Infinity,future=1}={}){
   const seasons=new Map(),wanted=new Map(),byYear=new Map();
   for(const e of ctx.all){
     e.otherLevel=e.otherQ=e.peerGap=null;
-    e.otherN=0;e.peerEstimates=null;
+    e.support27=null;e.otherN=0;e.peerEstimates=null;
     if(e.indy)continue;
     if(!byYear.has(e.year))byYear.set(e.year,[]);
     byYear.get(e.year).push(e);
@@ -179,7 +223,7 @@ export function independentPeers(ctx,{career=true}={}){
   }
   const levels=career?experienceByYear(byYear):null;
   for(const [y,rows] of byYear){
-    const results=fitYear(y,seasons,wanted.get(y),levels);
+    const results=fitYear(y,seasons,wanted.get(y),levels,limit,future);
     for(const e of rows){
       if(!e.peers.length)continue;
       if(e.peers.length>1)e.peerEstimates=new Map();
