@@ -1,4 +1,4 @@
-import {season29,format29} from './scale29.mjs?v=29';
+import {season29,format29} from './scale30.mjs?v=30';
 import {lists,weights,combine} from './ranking.mjs?v=27';
 import {seasonal25,weighted26,deduction25} from './calibration26.mjs?v=27';
 import {centre26,raceWidth} from './centre26.mjs?v=27';

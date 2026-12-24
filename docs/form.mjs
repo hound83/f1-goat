@@ -1,4 +1,4 @@
-import {race29} from './scale29.mjs?v=29';
+import {race29} from './scale30.mjs?v=30';
 // Descriptive form and car-context comparisons. They never add points to a rating.
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const num = Number.isFinite;

@@ -1,4 +1,12 @@
-# F1 GOAT 2.9
+# F1 GOAT 3.0
+
+**[Open de Top 50](https://hound83.github.io/f1-goat/?v=3.0#goat)** · [Versies vergelijken](https://hound83.github.io/f1-goat/?v=3.0#analyse) · [Teamgenoten](https://hound83.github.io/f1-goat/?v=3.0#netwerk) · [Backtests](https://hound83.github.io/f1-goat/?v=3.0#toets) · [Simulator](https://hound83.github.io/f1-goat/?v=3.0#simulator)
+
+De [methode van 3.0](docs/methode-30.md) scheidt de netwerken voor race en kwalificatie, leert de loopbaancurve uit terugkerende duo’s en herziet het veldtempo en de opmars tijdens een race. In het Lab kun je een vergelijking weglaten, een seizoen opnieuw berekenen en coureurs in elkaars auto laten rijden. De terugtest laat geen overtuigende winst in voorspelkracht zien. De simulaties hebben geen invloed op de ranglijst.
+
+Serveer `docs` via een webserver. Voor de controles met Node.js 24 gebruik je `node tests/release30.mjs` en `node tools/manifest30.mjs`. Het [meetprotocol](docs/methode-30.md) beschrijft de herberekening. De eerdere controles en bestandslijsten horen bij [de bevroren versie 2.9](https://github.com/hound83/f1-goat/tree/fe16256f7f205d97dc0773c4dadfcef23ed0ddf5).
+
+## Archief van versie 2.9
 
 **[Open de coureursindex](https://hound83.github.io/f1-goat/?v=2.9#goat)** · [Vergelijk 2.7 en 2.8](https://hound83.github.io/f1-goat/controle28.html) · [Schaal en controles](docs/methode-29.md) · [Proef met racescores](research29/races.md)
 

@@ -1,10 +1,11 @@
-import {race29,format29} from './scale29.mjs?v=29';
+import {drivePanel30} from './drive30.mjs?v=30';
+import {race29,format29} from './scale30.mjs?v=30';
 import {distance28} from './starts28.mjs?v=28';
 import {context28} from './context28.mjs?v=28';
 import {details27} from './insight27.mjs?v=27';
 import {pitLane, raceReport, simulation} from './report24.mjs?v=27';
 import {event23} from './events23.mjs?v=27';
-// Race detail for the v2.9 explorer. All driver navigation is delegated by the shell.
+// Race detail for the v3.0 explorer. All driver navigation is delegated by the shell.
 import {combine, weights} from './ranking.mjs?v=27';
 const h = value => String(value ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
@@ -218,6 +219,7 @@ function details(items,idx,times,w,report) {
     .filter((label,i)=>terms?.[i]!=null&&(i!==3||e.control24!==1));
   return `<details class="rp-panel rp-detail">
     <summary>Hoe ontstaat het cijfer?</summary>
+    ${e.drive30?drivePanel30(e):""}
     <div class="rp-split">
       <section><h3>Dit telt mee</h3>${breakdown(e,w)}</section>
       <section><h3>Zonder startpositie</h3>${car}</section>

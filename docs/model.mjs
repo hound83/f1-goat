@@ -383,6 +383,7 @@ const expose = e => {
   const {ref,year,round,idx,name,team,number,status,start,finish,pos,indy,shared,fieldSize,finishRank,incident,incidentApplied,
     spinApplied,teammate,duel,hasQ,car,win,carRank,carN,weak,neutral,race,quali,pace,control,score,modern}=e;
   return {ref,year,round,idx,name,team,number,status,start,finish,pos,indy,shared,fieldSize,finishRank,incident,incidentApplied,
+    power:e.power,drive30:e.drive30,peerForm30:e.peerForm30,otherQN:e.otherQN,
     spinApplied,teammate,duel,duelFiltered:e.duelFiltered,otherLevel:e.otherLevel,otherQ:e.otherQ,otherN:e.otherN,peerGap:e.peerGap,excluded23:e.excluded23,duelBlocked:e.duelBlocked,expected23:e.expected23,mateExpected23:e.mateExpected23,points23:e.points23,hasQ,entrant:e.entrant,chassis:e.chassis,mateChassis:e.mateChassis,support27mate:e.support27mate,coverage27:e.coverage27,strategic27:e.strategic27,qualNote:e.qualNote,qualSource:e.qualSource,levelDelta:e.levelDelta,
     entry28:e.entry28??undefined,tookPart28:e.tookPart28||undefined,qual28:e.qual28,finish28:e.finish28,partial26:e.partial26??null,gap26:e.partial26?.gap??(e.duelMode25==='tempo'?e.lap25?.[1]??null:null),sparse26:!!e.sparse26,
     reason25:e.reason25,source25:e.source25,second27:e.second27,duelMode25:e.duelMode25,pre25:e.pre25,contact25:e.contact25,
@@ -393,11 +394,12 @@ export function compute(data, incidents=true, options={}) {
   const ctx=prepare(data,incidents,options);
   // The separate car control uses the validated original inputs, including when rebuilding offline.
   unpackFit(ctx,data.fit??packFit(predict(data.version28?prepare({...data,version28:false},true):ctx)));
-  independentPeers(ctx,{career:options.career??true,limit:options.limit??30});
+  (options.peersFn??independentPeers)(ctx,{career:options.career??true,limit:options.limit??30,...options.peerOptions});
   qualifyingBaseline(ctx);
   evaluate(ctx);
   attach25(ctx,data.context24);
   if(options.sparse!==false)adjustSparse26(ctx.all);
+  if(options.driveFn)options.driveFn(ctx,data.context24,options);
   const years=seasonRows(ctx.all,ctx.events,options);
   const reference=new Map();
   calibrate(group(ctx.all,o=>o.era),false,reference);
