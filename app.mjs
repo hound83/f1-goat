@@ -1,18 +1,18 @@
-import {summary28} from './context28.mjs?v=29';
-import {support27} from './insight27.mjs?v=29';
-import {soloPanel,soloHighlights} from './solo.mjs?v=29';
-import {peerPanel} from './peers23.mjs?v=29';
-import {seasonNotes} from './events23.mjs?v=29';
-import {seasonContext} from './context.mjs?v=29';
-import {evidencePanel,seasonSensitivity26} from './evidence.mjs?v=29';
-import {components,weights,group,combine,lists,strongest} from './ranking.mjs?v=29';
-import {renderWK,standing} from './wk.mjs?v=29';
-import {renderForm} from './form.mjs?v=29';
-import {renderRace,initRace} from './race.mjs?v=29';
+import {summary28} from './context28.mjs?v=30';
+import {support27} from './insight27.mjs?v=30';
+import {soloPanel,soloHighlights} from './solo.mjs?v=30';
+import {peerPanel} from './peers30.mjs?v=30';
+import {seasonNotes} from './events23.mjs?v=30';
+import {seasonContext} from './context.mjs?v=30';
+import {evidencePanel,seasonSensitivity26} from './evidence.mjs?v=30';
+import {components,weights,group,combine,lists,strongest} from './ranking.mjs?v=30';
+import {renderWK,standing} from './wk.mjs?v=30';
+import {renderForm} from './form.mjs?v=30';
+import {renderRace,initRace} from './race.mjs?v=30';
 
-import {season29,race29,format29} from './scale29.mjs?v=29';
-import {titles29} from './titles29.mjs?v=29';
-import {pageTools,positionForSize} from './pages29.mjs?v=29';
+import {season29,race29,format29} from './scale30.mjs?v=30';
+import {titles29} from './titles29.mjs?v=30';
+import {pageTools,positionForSize} from './pages29.mjs?v=30';
 
 const $=q=>document.querySelector(q), root=$('#content'),search=$('#quick'), matches=$('#matches');
 const fmt=(n,d=0)=>n==null?'—':Number(n).toLocaleString('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -37,7 +37,9 @@ const raceLabel=r=>{const name=r[2].replace(' Grand Prix','');return places[name
 
 const names=['Race','Kwalificatie','Tempo','Controle'];
 const modernLabel=m=>m?'Modern':'Alle tijden';
-const paths=['goat','alle','seizoenen','prestaties','archief','coureur','methode'];
+const labs=['analyse','netwerk','toets','simulator'];
+let stopLab=null,refreshId=0;
+const paths=['goat','alle','seizoenen','prestaties','archief','coureur','methode',...labs];
 const baseURL='https://github.com/hound83/f1-goat/blob/main/docs/';
 let data,drivers,races,model,entries,driverEntries,allBase,allMod,board,ready=false;
 let modern=false, length=5, incidents=true, tab='goat', rowRef='', season=0, gp='', filter='', page=1, yearFilter=0;
@@ -105,12 +107,12 @@ async function loadJSON(file){
   return new Response(stream).json();
 }
 async function init(){
-  const early=loadJSON('start-28.json.gz').catch(()=>null);
+  const early=loadJSON('start-30.json.gz').catch(()=>null);
   const [snapshot,notes,context24]=await Promise.all([loadJSON('archive-27.json.gz'),loadJSON('incidenten.json'),loadJSON('context-27.json.gz')]);
   data={...snapshot,incidents:notes,context24};
   drivers=new Map(data.drivers.map(d=>[d.ref,d.ref==='fangio'?{...d,name:'Juan Manuel Fangio'}:d]));
   races=new Map(data.races.map(r=>[rkey(r),r]));
-  worker=new Worker(new URL('./worker.mjs?v=29',import.meta.url),{type:'module'});
+  worker=new Worker(new URL('./worker.mjs?v=30',import.meta.url),{type:'module'});
   worker.onerror=()=>fail(new Error('Het rekenmodel kon niet starten. Gebruik een actuele browser.'));
   worker.onmessage=({data:reply})=>{
     if(reply.error)return fail(new Error(reply.error));
@@ -125,6 +127,8 @@ async function init(){
   }
 }
 function refresh(top){
+  const revision=++refreshId;
+  if(stopLab){stopLab();stopLab=null}
   const available=cache[incidents]||(incidents&&['goat','alle','seizoenen'].includes(tab)?preview:null);
   if(!available){
     root.innerHTML='<section class="waiting"><div class="tag">F1 GOAT &nbsp; / &nbsp; 1950 – 2026</div><h1>De coureursindex</h1><p role="status">De beoordelingen voor alle 867 coureurs worden berekend…</p><progress aria-label="Beoordelingen berekenen"></progress></section>';
@@ -143,12 +147,20 @@ function refresh(top){
   board=length===5&&!custom?(modern?allMod:allBase):lists(data,model,{modern,n:length,custom});
   for(const a of document.querySelectorAll('nav a')){
     const name=a.getAttribute('href').slice(1).split('?')[0];a.href=url(name);
-    if(tab===name||name==='goat'&&['alle','coureur'].includes(tab))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    if(tab===name||name==='goat'&&['alle','coureur'].includes(tab)||name==='analyse'&&labs.includes(tab))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   }
   if(['goat','alle','seizoenen','prestaties'].includes(tab)){
     profileReturn='';lastIndex=location.hash||'#goat'; lastView={filter,page,order,pageSize};
   }
 
+  if(labs.includes(tab)){
+    root.innerHTML='<section class="waiting" role="status">Analyse laden…</section>';
+    if(top)window.scrollTo(0,0);
+    import('./lab30.mjs?v=30').then(({mountLab})=>{
+      if(revision===refreshId)stopLab=mountLab(root,{model,data,loadJSON,tab,ref:rowRef,year:season,incidents});
+    }).catch(err=>{if(revision===refreshId)fail(err)});
+    return;
+  }
   const display=({goat:ranking,alle:ranking,seizoenen:ranking,prestaties:ranking,coureur:profile,archief:archive,methode:method})[tab];
   root.innerHTML=display();
   if(tab==='archief')initRace(root);
@@ -241,7 +253,7 @@ function ranking(){
     tab==='seizoenen'?'Kies een jaar of tik op een coureur voor het verhaal achter de score.':kind==='weekend'?'Race en kwalificatie samen, volgens je eigen weging. Alleen complete weekenden tellen mee.':kind==='quali'?'Alleen de kwalificatie telt mee.':kind==='pace'||kind==='control'?'Kies een coureur om de race te bekijken.':'Alleen de race telt. Kies een GP voor het verloop, de simulaties en het verslag.';
   const foot=all?`<p class="footnote">Bij ${board.all.filter(d=>d.neutral).length} coureurs zonder meting tonen we de startwaarde 5,00.</p>`:
     goat?`<p class="footnote">${short?'Deze resultaten staan los van de GOAT-lijst.':length?'Klik op een naam om te zien welke jaren meetellen.':'Alle gemeten jaren tellen mee.'} <a href="#methode">Hoe werkt de rating?</a></p>`:'';
-  return `<div class="intro"><div><div class="tag">Formule 1 &nbsp; / &nbsp; ${modern?1982:1950}–2026</div><h1>${title}</h1><p>${intro}</p><a class="footnote" href="#methode">Hoe lees je de nieuwe schaal? →</a></div>
+  return `<div class="intro"><div><div class="tag">Formule 1 &nbsp; / &nbsp; ${modern?1982:1950}–2026</div><h1>${title}</h1><p>${intro}</p><a class="footnote" href="#methode">Hoe werkt het cijfer?</a> <span class="footnote"> · </span> <a class="footnote" href="#simulator">Simuleer een seizoen →</a></div>
     <div class="boardopts">${tabs()}${goat&&!short?nSelect():''}${gear()}</div></div>
     <section class="surface listing">${controls()}<div id="list">${table()}</div></section>${foot}`;
 }
@@ -546,6 +558,7 @@ function profile(){
     <p>Voor de race kijken we naar de uitslag, het tempo tegenover het veld, de teamgenoot en de gewonnen of verloren posities. Bij het middelen krijgen uitzonderlijk sterke én zwakke races wat minder invloed.</p>
     ${seasonEvents.some(e=>e.sparse26)?'<p>Voor enkele races hebben we wel finishduels, maar geen meting van de opmars. We corrigeren de schatting met informatie uit recentere races waarvoor we dezelfde gegevens hebben weggelaten.</p>':''}
     ${howFast}${fault}
+    <div class="doclinks"><a href="#analyse?id=${h(d.ref)}&jaar=${season}">Vergelijk 2.9 en 3.0</a><a href="#netwerk?id=${h(d.ref)}&jaar=${season}">Bekijk het teamnetwerk</a></div>
     ${peerPanel(model,d.ref,season)}
     ${seasonContext(model,d.ref,season)}
     ${seasonImpact(yr)}
@@ -601,33 +614,34 @@ function archive(){
 }
 
 function method(){
-  return `${back()}<div class="intro"><div><div class="tag">Methode &nbsp; / &nbsp; 2.9</div><h1>Wat vertelt het cijfer?</h1></div></div>
+  return `${back()}<div class="intro"><div><div class="tag">Methode &nbsp; / &nbsp; 3.0</div><h1>Wat vertelt het cijfer?</h1></div></div>
   <article class="surface pad article">
     <h2>Een 5 is gemiddeld. Wat betekent een 10?</h2>
     <p>Op de nieuwe schaal staat 5,00 voor een gemiddelde F1-prestatie. Bij de standaardweging ligt het gemiddelde van alle 1.281 beoordeelde seizoenen op 5,00. Ook de 15.586 individuele racecijfers komen gemiddeld op 5,00 uit. Een filter verandert de schaal niet.</p>
-    <p>Vanaf 9,00 spreken we van wereldklasse. Zes seizoenen en 62 raceprestaties halen 9,75 of hoger. Voor een 10 moet een coureur alle GP’s op de kalender op eigen kracht winnen, elke pole pakken, telkens het beste vergelijkbare racetempo hebben, alle gemeten teamduels winnen en zonder eigen fouten met gevolgen blijven. Er moet minstens één meetbaar duel zijn en alle voorwaarden moeten verifieerbaar zijn.</p>
-    <p>Voor het GOAT-cijfer zetten we het bestaande gemiddelde pas na het middelen om. Zo blijft de volgorde van 2.8 behouden. De afzonderlijke jaarcijfers op het scherm middelen kan daardoor een ander cijfer geven.</p>
+    <p>Vanaf 9,00 spreken we van wereldklasse. Voor een 10 moet een coureur alle GP’s op de kalender op eigen kracht winnen, elke pole pakken, telkens het beste vergelijkbare racetempo hebben, alle gemeten teamduels winnen en zonder eigen fouten met gevolgen blijven. Er moet minstens één meetbaar duel zijn en alle voorwaarden moeten verifieerbaar zijn.</p>
+    <p>Voor het GOAT-cijfer middelen we eerst de onderliggende prestaties en zetten het resultaat daarna om naar de cijferschaal. De afzonderlijke jaarcijfers op het scherm middelen kan daardoor een ander cijfer geven.</p>
     <h2>Hoeveel haalt een coureur uit de auto?</h2>
     <p>Een coureur kan ook in de snelste auto uitzonderlijk presteren. Kijk naar de uitslagen van beide rijders, hun onderlinge verschillen en hoe sterk de tegenstanders waren. De race telt standaard voor 75% en de kwalificatie voor 25%.</p>
     <p>Modern laat de seizoenen vóór 1982 weg. Vallen alle jaren van een coureur binnen beide selecties, dan blijven zijn cijfer en zijn beste jaren gelijk. Zijn plaats kan veranderen als er andere coureurs meedoen.</p>
     <h2>Wat meet de racescore?</h2>
     <p>Bij <a href="#prestaties?type=drive">Beste races</a> telt alleen de race. De <a href="#prestaties?type=quali">kwalificaties</a> en <a href="#prestaties?type=weekend">hele weekenden</a> hebben een eigen lijst.</p>
-    <p>Het grootste gewicht krijgt de uitslag ten opzichte van de verwachting voor de auto (30). Dan volgen het tempo tegenover het veld (25), de vergelijking met de teamgenoot (15) en de opmars (maximaal 15). Dit zijn onderlinge verhoudingen. Hoe meer ronden iemand aan de leiding rijdt, hoe minder de opmars meetelt. Ook een pitstop kan een positiewisseling verklaren.</p>
+    <p>We vergelijken de uitslag met de verwachting voor deze auto vanaf de startplek, het tempo tegenover het veld, de teamgenoot en de opmars. Open bij een GP ‘Hoe ontstaat het cijfer?’ voor de gebruikte metingen. Ontbrekende gegevens en een lange tijd aan de leiding veranderen welke onderdelen we kunnen beoordelen.</p>
     <p>Bij het teamduel vergelijken we de rondetijden op dezelfde ronden. Bij schade of uitval vergelijken we waar mogelijk de eerdere ronden. We laten minstens drie ronden vóór de verstoring weg. Een uitvaller krijgt geen fictieve finish. Zijn er geen vergelijkbare rondetijden en zijn beide rijders gefinisht, dan kan bij gelijk chassistype en volledige afstand de tijd tussen de twee auto’s meetellen. Bij een onbetrouwbare marge gebruiken we de finishplaatsen, mits het duel zelf geldig is. Het tempo tegenover het veld krijgt geen tweede teamvergelijking. Bij een onbruikbaar duel tellen de andere onderdelen relatief zwaarder mee.</p>
-    <p>We schatten de sterkte van de teamgenoot via diens prestaties met andere rijders. We laten alle rechtstreekse duels tussen het onderzochte duo buiten die schatting. Nabije seizoenen wegen zwaarder. Een gezamenlijke ervaringscurve houdt rekening met de loopbaanfase en een terugkeer na een pauze. Die curve kan voor een individuele coureur afwijken.</p>
+    <p>We schatten de sterkte van de teamgenoot via diens prestaties met andere rijders. We laten alle rechtstreekse duels tussen het onderzochte duo buiten die schatting. Nabije seizoenen wegen zwaarder. Versie 3.0 verwerkt race en kwalificatie in afzonderlijke netwerken. Per onderdeel schatten we de invloed van ervaring door te volgen hoe het verschil bij terugkerende duo’s verandert. De individuele ontwikkeling kan afwijken. <a href="#netwerk">Onderzoek een duo</a>.</p>
     <p>Voor sommige races kennen we de finishplaatsen van beide teamgenoten, maar ontbreken de positiewisselingen. Dan schatten we hoeveel verschil die ontbrekende gegevens kunnen maken. Daarvoor hebben we recentere races opnieuw beoordeeld met dezelfde beperkte informatie. Zo’n correctie blijft een benadering.</p>
     <h2>Welke gegevens zijn vergelijkbaar?</h2>
     <p>De inschrijver bepaalt wie teamgenoten zijn. Verschillende teams konden hetzelfde chassis kopen. Het ingeschreven type en de historische doorkomsten vind je bij de GP. Historische positiewinst blijft aanvullende informatie, omdat pitstops niet altijd te scheiden zijn van inhaalacties.</p>
     <p>We vergelijken teamgenoten per ronde. Afwijkende banden of een verschil in bandenleeftijd van meer dan zeven ronden verlagen het gewicht. Bij ontbrekende bandengegevens gebruiken we de stintlengte. Ook verkeer voor maar één van beiden verlaagt het gewicht. Grote tempoverschillen vlakken geleidelijk af.</p>
     <p>Herhaalde duels van hetzelfde tweetal wegen per meting minder zwaar naarmate hun gezamenlijke reeks langer is. In het profiel zie je onder betrouwbaarheid welke andere coureur het zwaarst meetelt.</p>
     <h2>Wat voegen simulaties toe?</h2>
-    <p>Een gemiddelde en een sterke coureur nemen om de beurt dezelfde auto over. De sterke vervanger staat op de grens van de beste 10% van het veld in dat jaar. We simuleren per race 10.000 uitslagen, waar mogelijk vanaf de echte startplek. De verwachte finishplaats helpt om de werkelijke uitslag te beoordelen.</p>
+    <p>In het racearchief nemen een gemiddelde en een sterke coureur om de beurt dezelfde auto over. De sterke vervanger staat op de grens van de beste 10% van het veld in dat jaar. Daar tonen we 10.000 simulaties per race. Voor de beoordeling berekenen we de verwachte finishplaats rechtstreeks, met dezelfde startregels waar de grid betrouwbaar is. Zo hangt het cijfer niet af van een toevallige trekking.</p>
+    <p>In de <a href="#simulator">kampioenschapssimulator</a> kun je zelf een coureur vervangen of het veld gelijke auto’s geven. De uitkomsten van die proeven staan los van de ranglijst.</p>
     <p>Dit is een terugblik met de finishers al bekend. De simulatie voorspelt geen uitval, regen of pitstops. De verslagen helpen zulke gebeurtenissen te begrijpen. Zoekwoorden leveren geen punten op. Bij gedocumenteerde uitzonderingen kan een onvergelijkbaar duel vervallen.</p>
     <h2>Van race naar seizoen</h2>
     <p>Bij twee of drie vergelijkbare kwalificatiesessies telt het gemiddelde onderlinge tijdsverschil één keer. Bij verstoringen of sterk wisselende omstandigheden houden we de eerder geselecteerde geldige vergelijking aan. Een gridstraf wijzigt de kwalificatietijd niet.</p>
     <p>Per seizoen bepalen we de middelste raceprestatie, de mediaan. Bij het middelen tellen grote afwijkingen daarvan geleidelijk minder zwaar, aan beide kanten. Elke bruikbare race blijft meetellen. Voor de kwalificatie gebruiken we het gewone gemiddelde.</p><p>Een klein aantal metingen geeft minder zekerheid, dus het geschatte niveau blijft dan dichter bij het gemiddelde. Drie beoordeelde races geven 65% van de bewijskracht van 24 races, achttien races al 97,5%. Ook bij 100% blijft de uitkomst een schatting.</p>
     <p>We combineren de onderliggende prestaties vóór de omzetting naar een cijfer. Voor losse weekenden gebruiken we de raceschaal en voor jaren en loopbanen de seizoensschaal. Een cijfer is een schatting. Kleine verschillen kunnen binnen de onzekerheid vallen.</p><p>De punten in de simulatie, het aandeel in de teampunten en de proef met één auto zijn aparte vergelijkingen. Er is geen vaste bonus voor een kampioenschap of een lage winkans.</p>
-    <div class="doclinks">${doc('methode-29.md','Schaal en controles 2.9')}${doc('methode-28.md','Onderliggend model 2.8')}<a href='https://github.com/hound83/f1-goat/blob/main/research28/vergelijking.md'>Onderzoek bij 2.8 ↗</a><a href="https://github.com/hound83/f1-goat/blob/main/research27/bronnen.md">Verslagen en rondetijden ↗</a><a href="./bronnen27.html">Broncontrole per GP</a></div>
+    <div class="doclinks">${doc('methode-30.md','Versie 3.0')}<a href="#toets">Backtests</a><a href="#analyse">Vergelijk de cijfers</a>${doc('methode-29.md','Schaal en controles 2.9')}${doc('methode-28.md','Onderliggend model 2.8')}<a href='https://github.com/hound83/f1-goat/blob/main/research28/vergelijking.md'>Onderzoek bij 2.8 ↗</a><a href="https://github.com/hound83/f1-goat/blob/main/research27/bronnen.md">Verslagen en rondetijden ↗</a><a href="./bronnen27.html">Broncontrole per GP</a></div>
     <h2>Wie komt op de lijst?</h2>
     <p>Alle <a href="#alle">867 coureurs</a> hebben een profiel. Bij de ${allBase.all.filter(d=>d.neutral).length} profielen zonder meting tonen we een startwaarde van 5,00. De GOAT-lijst toont maximaal 50 coureurs uit de selectie. Standaard zijn vijf zeges en vijf bruikbare seizoenen vereist. Wereldtitels zijn de werkelijke WK-titels binnen het gekozen tijdperk. Per seizoen zijn starts in minstens twee derde van de GP’s, drie meetbare finishes en drie gemeten kwalificatieduels nodig. De Indianapolis 500 heeft een eigen referentiegroep en valt buiten de selectie.</p>
     <p>Bij de beste vijf, tien of vijftien seizoenen middelen we vóór de omzetting naar de nieuwe schaal. Ze mogen verspreid liggen. De coureur moet minstens zoveel bruikbare jaren hebben. Hele carrière gebruikt alle gemeten jaren, naar rato van de dekking. Korte carrières met drie of vier bruikbare jaren tonen we apart over de beste drie.</p>
@@ -704,7 +718,8 @@ document.addEventListener('click',e=>{
   }
   if(btn.tagName==='A'&&btn.hash&&paths.includes(btn.hash.slice(1).split('?')[0])){
     e.preventDefault();const path=btn.hash.slice(1).split('?')[0];
-    if(btn.classList.contains('back'))go(btn.hash,true,lastView);
+    if(labs.includes(path)||labs.includes(tab))go(btn.hash);
+    else if(btn.classList.contains('back'))go(btn.hash,true,lastView);
     else{includeShort=false;if(path==='alle')modern=false;if(path==='prestaties'&&btn.hash.includes('?type=')){const type=new URLSearchParams(btn.hash.split('?')[1]).get('type');if(Object.hasOwn(kinds,type))kind=type}go(url(path))}
   }
 });

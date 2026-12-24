@@ -92,7 +92,7 @@ export function experienceByYear(byYear){
   return years;
 }
 
-function fitYear(y,seasons,requested,levels,limit,future){
+export function fitYear(y,seasons,requested,levels,limit,future,curveDelta=null){
   const ids=new Map(),id=ref=>{
     if(!ids.has(ref))ids.set(ref,ids.size);
     return ids.get(ref);
@@ -102,7 +102,7 @@ function fitYear(y,seasons,requested,levels,limit,future){
     if(Math.abs(y-year)>9)continue;
     const decay=2**(-Math.abs(y-year)/3)*(year>y?future:1);
     const level=levels?.get(year);
-    const block={obs:[],keys:new Set(),scale:seasonScale(rows,null)};
+    const block={year,obs:[],keys:new Set(),scale:seasonScale(rows,null)};
     blocks.push(block);
     for(const z of rows){
       const a=id(z.a),b=id(z.b),w=z.weight*decay;
@@ -143,6 +143,7 @@ function fitYear(y,seasons,requested,levels,limit,future){
     baseQ[z.a]+=z.value;baseQ[z.b]-=z.value;
   }
   const results=new Map();
+  const refs=curveDelta?[...ids.keys()]:null;
   for(const k of requested){
     const edge=links.get(k)??{n:0,w:0,q:0};
     const changes=new Map();
@@ -160,11 +161,22 @@ function fitYear(y,seasons,requested,levels,limit,future){
         qb[z.a]+=delta;qb[z.b]-=delta;
       }
     }
+    // Optional 3.0 correction for coefficients trained without this pair.
+    // Only the RHS changes. Reuse the same matrix and exact link deletion.
+    const offset=curveDelta?.(k);
+    if(offset)for(const block of blocks)for(const z of block.obs){
+      if(z.k===k)continue;
+      const d=z.w*(offset(block.year,refs[z.b])-offset(block.year,refs[z.a]));
+      const q=z.q==null?0:d,delta=q+(z.r==null?0:d);
+      const p=links.get(z.k);
+      changes.set(z.k,(changes.get(z.k)??0)+(z.a===p.a?delta:-delta));
+      b[z.a]+=delta;b[z.b]-=delta;qb[z.a]+=q;qb[z.b]-=q;
+    }
     const names=k.split('/'),out=new Map();
     for(const ref of names){
       const i=ids.get(ref),j=ids.get(names[0]===ref?names[1]:names[0]);
       // Add the shift back at the TARGET year, preserving nulls.
-      const shift=levels?.get(y)?.get(ref)??0;
+      const shift=(levels?.get(y)?.get(ref)??0)+(offset?.(y,ref)??0);
       const level=v=>v==null?null:v+shift;
       const otherLevel=level(both(i,j,edge.w,b)),otherQ=level(qual(i,j,edge.q,qb));
       const peers=(neighbours.get(i)||[]).filter(x=>x.k!==k).sort((a,b)=>b.w-a.w||a.ref.localeCompare(b.ref,'en'));
