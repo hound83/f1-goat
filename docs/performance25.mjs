@@ -1,8 +1,9 @@
 // A field-only pace channel, and exactly one duel channel. Fallback to
 // positions only when no eligible paired lap sample exists.
-import {otherThan} from './peers23.mjs?v=26';
-import {windows26} from './paired26.mjs?v=26';
-import {cutoff26} from './window26.mjs?v=26';
+import {otherThan} from './peers23.mjs?v=27';
+import {windows26} from './paired26.mjs?v=27';
+import {cutoff26} from './window26.mjs?v=27';
+import {prefix27} from './pace27.mjs?v=27';
 const perDriver=new Map();
 for(const [gp,a,b,n,last,gap,stop] of windows26){
   perDriver.set(gp+':'+a,[b,n,last,gap,stop]);
@@ -20,9 +21,16 @@ export function partialEvidence26(e){
   const issue=affected.cut26;
   const reason=issue?.note??'Na de laatste geregistreerde ronde volgde uitval door een ongeval, spin of botsing. De laatste drie voltooide ronden blijven uit voorzorg buiten het duel.';
   const source=issue?.url??'https://github.com/TracingInsights/RaceData/tree/main/data';
-  return {mate,n,last,gap,stop,reason,source};
+  const weighted=prefix27(e,mate,n,last,gap,stop);
+  return {mate,n,last,gap:weighted,stop,reason,source};
 }
 const cap=(v,t)=>Math.max(-t,Math.min(t,v));
+// A continuous, strictly monotone tail. The derivative is one at the join.
+export function soften(x,start,tail){
+ const d=Math.abs(x)-start;
+ return d<=0?x:Math.sign(x)*(start+tail*d/(tail+d));
+}
+const timedDelta=(gap,scale)=>.701659*soften(gap/scale,1.75,1.25);
 const sum=a=>a.reduce((s,n)=>s+n,0);
 const mean=a=>a.length?sum(a)/a.length:null;
 const rank=(x,n)=>Math.log((n+.5-x)/(x-.5));
@@ -50,9 +58,9 @@ export function duel25(e,mates,medianGap){
   e.partial26=partialEvidence26(e);
   if(!mates.length&&e.partial26&&e.finish&&!e.duelBlocked&&!e.excluded23){
     const prior=otherThan(e.peers[0],e.ref);
-    const delta=.701659*cap(e.partial26.gap/medianGap,2.5);
+    const delta=timedDelta(e.partial26.gap,medianGap);
     e.duelMode25='partial';
-    return (prior==null ? .7:1)*cap(delta,1.85)+.68*(prior??0);
+    return (prior==null ? .7:1)*delta+.68*(prior??0);
   }
   let timed=false;
   const values=mates.map(m=>{
@@ -60,8 +68,8 @@ export function duel25(e,mates,medianGap){
     const measured=e.lap25?.[2]===m.ref&&Number.isFinite(e.lap25[1]);
     timed ||= measured;
     // RMS matching on the 1994–2013 training data, frozen before scoring.
-    const delta=measured ? .701659*cap(e.lap25[1]/medianGap,2.5):.76*(e.rField-m.rField);
-    return (prior==null ? .7:1)*cap(delta,1.85)+.68*(prior??0);
+    const delta=measured ? timedDelta(e.lap25[1],medianGap):cap(.76*(e.rField-m.rField),1.85);
+    return (prior==null ? .7:1)*delta+.68*(prior??0);
   });
   e.duelMode25=timed?'tempo':values.length?'finish':null;
   return mean(values);
@@ -89,7 +97,7 @@ export function attach25(ctx,context){
       const actual=rank(e.finishRank,n),baseline=rank(clamp(average?.[2]??e.car,n),n);
       e.field24=cap(.32*actual+.63*(actual-baseline),2.65);
       const pace=e.p0==null?null:cap(e.p0,2.35)/(1+.18*Math.abs(e.p12-e.p13));
-      const duel=e.duel23==null?null:cap(e.duel23,2);
+      const duel=e.duel23==null?null:e.duelMode25==='finish'?cap(e.duel23,2):soften(e.duel23,1.85,.5);
       const share=e.lap25?.[4]??null;
       const move=e.lap25?.[e.duelBlocked?5:3]??null;
       e.control24=share;

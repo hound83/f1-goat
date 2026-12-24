@@ -1,4 +1,4 @@
-import {incidents} from './qfacts25.mjs?v=26';
+import {incidents} from './qfacts25.mjs?v=27';
 export const disruption=e=>incidents.get(key(e));
 const key = e => [e.year, e.round, e.ref].join('/');
 const median = xs => {

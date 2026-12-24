@@ -77,6 +77,7 @@ export function raceReport(report,ref) {
     <div class="rp-flex"><h3>${notes.length?'Wat er gebeurde':'Bronnen bij deze GP'}</h3>
       <div class="rp-refs">${main}${second}</div>
     </div>
+    ${report.survey27?`<details class="rp-more"><summary>Broncontrole van deze GP</summary><p>We hebben de racepagina en ${report.survey27.refs} bronvermeldingen gescreend. Voor ${report.survey27.direct} vermeldingen leverde de gekoppelde pagina leesbare regels op. Ook korte fragmenten tellen mee. Een tekstsignaal leidt pas na controle tot een aanpassing.</p><div class="rp-refs"><a href="./bronnen27.html#${Number(report.year)}-${Number(report.round)}">Bekijk alle vermeldingen</a>${(report.survey27.extra||[]).map(([url,label])=>link(url,label)).join('')}${link('https://github.com/hound83/f1-goat/blob/main/research27/bronnen.md','Bronnenonderzoek')}</div></details>`:''}
     ${notes.length?list(shown):''}
     ${rest.length?`<details class="rp-more"><summary>Nog ${rest.length} ${rest.length===1?'gebeurtenis':'gebeurtenissen'} in deze GP</summary>${list(rest)}</details>`:''}
     ${notes.length?'<p class="rp-muted">Een bronnotitie geeft geen bonus. Als een vergelijking vervalt, lees je dat bij de beoordeling.</p>':''}

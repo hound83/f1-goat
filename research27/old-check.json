@@ -1,0 +1,858 @@
+[
+  {
+    "year": 1954,
+    "round": 6,
+    "ref": "lang",
+    "url": "https://www.motorsportmagazine.com/archive/article/march-1995/54/one-race-wonder/",
+    "verdict": "conflict",
+    "reason": "Motor Sport noemt een geblokkeerde transmissie als oorzaak en betwist de uitleg van Mercedes."
+  },
+  {
+    "year": 1955,
+    "round": 5,
+    "ref": "kling",
+    "url": "https://www.formulaonehistory.com/1955-dutch-grand-prix/",
+    "verdict": "unclear",
+    "reason": "Kling spinde, maar de precieze aanleiding ontbreekt."
+  },
+  {
+    "year": 1960,
+    "round": 10,
+    "ref": "surtees",
+    "url": "https://www.motorsportmagazine.com/archive/article/december-1960/41/2nd-american-grand-prix/",
+    "verdict": "unclear",
+    "reason": "Surtees spinde en Clark raakte hem. De schade door dat contact en de oorzaak van de spin zijn lastig te scheiden."
+  },
+  {
+    "year": 1966,
+    "round": 6,
+    "ref": "clark",
+    "url": "https://f1i.com/images/313554-mixing-things-germany-66.html",
+    "verdict": "confirmed",
+    "reason": "De terugblik beschrijft een zeldzame rijfout van Clark op ongeschikte banden."
+  },
+  {
+    "year": 1967,
+    "round": 2,
+    "ref": "courage",
+    "url": "https://www.motorsportmagazine.com/archive/article/june-1967/35/xxv-monaco-grand-prix/",
+    "verdict": "unclear",
+    "reason": "De spin en de afgeslagen motor zijn bevestigd. Het verslag verklaart de spin niet."
+  },
+  {
+    "year": 1968,
+    "round": 10,
+    "ref": "gavin",
+    "url": "https://www.grandprix.com/races/canadian-gp-1968.html",
+    "verdict": "unclear",
+    "reason": "De spin van Servoz-Gavin kostte hem zijn positie. De oorzaak blijft open."
+  },
+  {
+    "year": 1971,
+    "round": 3,
+    "ref": "hill",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1971/44/the-29th-monaco-grand-prix/",
+    "verdict": "confirmed",
+    "reason": "Hill raakte eerst de binnenste vangrail bij Tabac. Motor Sport noemt het expliciet een fout."
+  },
+  {
+    "year": 1975,
+    "round": 5,
+    "ref": "watson",
+    "url": "https://www.motorsportmagazine.com/archive/article/june-1975/26/33rd-monaco-grand-prix/",
+    "verdict": "conflict",
+    "reason": "Watson moest uitwijken voor Brambilla. Daarbij sloeg zijn motor af."
+  },
+  {
+    "year": 1975,
+    "round": 6,
+    "ref": "jarier",
+    "url": "https://www.grandprix.com/races/belgian-gp-1975.html",
+    "verdict": "unclear",
+    "reason": "De uitslag bevestigt een spin na dertien ronden, zonder oorzaak."
+  },
+  {
+    "year": 1975,
+    "round": 12,
+    "ref": "mario_andretti",
+    "url": "https://atlasf1.autosport.com/2003/nov26/okeefe.html",
+    "verdict": "unclear",
+    "reason": "De Parnelli spinde al in de openingsronde in de regen. De oorzaak is niet vastgesteld."
+  },
+  {
+    "year": 1976,
+    "round": 10,
+    "ref": "peterson",
+    "url": "https://www.grandprix.com/races/german-gp-1976.html",
+    "verdict": "unclear",
+    "reason": "Peterson verloor bij Flugplatz de controle. De aanleiding wordt niet benoemd."
+  },
+  {
+    "year": 1976,
+    "round": 13,
+    "ref": "hunt",
+    "url": "https://www.motorsportmagazine.com/archive/article/october-1976/23/italian-grand-prix-10/",
+    "verdict": "unclear",
+    "reason": "Het verslag toont de spin in Monza, zonder de oorzaak vast te stellen."
+  },
+  {
+    "year": 1977,
+    "round": 5,
+    "ref": "keegan",
+    "url": "https://www.motorsportmagazine.com/archive/article/june-1977/70/spanish-grand-prix-10/",
+    "verdict": "unclear",
+    "reason": "De terugblik bevestigt een spin voor halfweg, zonder verklaring."
+  },
+  {
+    "year": 1977,
+    "round": 7,
+    "ref": "mass",
+    "url": "https://www.formula1.com/nl-NL/latest/article/moments-in-time-the-belgian-grand-prix.2bJxwoBEgCzcC1Yrlzj1Qv",
+    "verdict": "unclear",
+    "reason": "Het gladde wegdek speelde een rol. Geen concrete rijfout vastgesteld."
+  },
+  {
+    "year": 1977,
+    "round": 7,
+    "ref": "reutemann",
+    "url": "https://www.grandprix.com/races/belgian-gp-1977.html",
+    "verdict": "unclear",
+    "reason": "De spin volgde enkele ronden na zijn inhaalactie op Mass. De aanleiding blijft onbekend."
+  },
+  {
+    "year": 1979,
+    "round": 9,
+    "ref": "piquet",
+    "url": "https://www.motorsportmagazine.com/archive/article/august-1979/33/the-british-grand-prix-9/",
+    "verdict": "confirmed",
+    "reason": "Volgens Motor Sport ging Piquet te hard de chicane bij Woodcote in."
+  },
+  {
+    "year": 1979,
+    "round": 15,
+    "ref": "laffite",
+    "url": "https://www.motorsportmagazine.com/archive/article/november-1979/39/united-states-east-grand-prix-2/",
+    "verdict": "unclear",
+    "reason": "De Ligier eindigde na een spin in de vanghekken. Ook Ickx ging daar van de baan."
+  },
+  {
+    "year": 1981,
+    "round": 13,
+    "ref": "watson",
+    "url": "https://www.motorsportmagazine.com/archive/article/october-1981/46/the-italian-grand-prix-10/",
+    "verdict": "confirmed",
+    "reason": "Watson liep te ver naar buiten en kwam bij Lesmo met twee wielen naast de baan."
+  },
+  {
+    "year": 1984,
+    "round": 10,
+    "ref": "manfred_winkelhock",
+    "url": "https://www.motorsportmagazine.com/archive/article/august-1984/59/the-british-grand-prix-15/",
+    "verdict": "unclear",
+    "reason": "Motor Sport houdt er expliciet rekening mee dat een andere auto de spin veroorzaakte."
+  },
+  {
+    "year": 1984,
+    "round": 14,
+    "ref": "mansell",
+    "url": "https://www.fia.com/sites/default/files/f1_gp_italia_2017_media_kit_def_29-08_1.pdf#page=83",
+    "verdict": "unclear",
+    "reason": "De uitslag vermeldt een spin en geeft geen verdere oorzaak."
+  },
+  {
+    "year": 1986,
+    "round": 7,
+    "ref": "piquet",
+    "url": "https://www.autosport.com/f1/news/grand-prix-gold-detroit-gp-1986-5091203/5091203/",
+    "verdict": "confirmed",
+    "reason": "Piquet raakte bij het insturen de muur en miste daardoor de lijn naar de uitgang."
+  },
+  {
+    "year": 1987,
+    "round": 16,
+    "ref": "streiff",
+    "url": "https://lapledger.org/cars/tyrrell-dg016",
+    "verdict": "unclear",
+    "reason": "De uitslag registreert een spin, zonder onderbouwing van een fout."
+  },
+  {
+    "year": 1988,
+    "round": 13,
+    "ref": "berger",
+    "url": "https://www.formuradar.com/en/results/1988/13",
+    "verdict": "unclear",
+    "reason": "De uitslag bevestigt een spin, zonder duidelijke aanleiding."
+  },
+  {
+    "year": 1988,
+    "round": 16,
+    "ref": "nannini",
+    "url": "https://www.motorsportmagazine.com/archive/article/december-1988/18/the-end-of-an-era-2/",
+    "verdict": "unclear",
+    "reason": "Motor Sport wijst bij beide Benettons op een structureel gebrek aan mechanische grip."
+  },
+  {
+    "year": 1989,
+    "round": 8,
+    "ref": "alesi",
+    "url": "https://www.motorsportmagazine.com/archive/article/august-1989/24/the-price-of-progress/",
+    "verdict": "confirmed",
+    "reason": "Alesi zat in Club te dicht achter Alliot en verloor in de verstoorde lucht de controle."
+  },
+  {
+    "year": 1989,
+    "round": 11,
+    "ref": "herbert",
+    "url": "https://f1almanac.com/r/results/1989/belgian-grand-prix",
+    "verdict": "unclear",
+    "reason": "De classificatie bevestigt een spin na drie ronden, zonder oorzaak."
+  },
+  {
+    "year": 1990,
+    "round": 12,
+    "ref": "alboreto",
+    "url": "https://www.fia.com/sites/default/files/f1_gp_italia_2017_media_kit_def_29-08_1.pdf#page=85",
+    "verdict": "unclear",
+    "reason": "Het resultaat vermeldt een spin kort voor het einde, zonder verklaring."
+  },
+  {
+    "year": 1990,
+    "round": 12,
+    "ref": "alesi",
+    "url": "https://www.grandprix.com/races/italian-gp-1990.html",
+    "verdict": "unclear",
+    "reason": "De spin in ronde vijf is bevestigd. De aanleiding ontbreekt."
+  },
+  {
+    "year": 1991,
+    "round": 3,
+    "ref": "alesi",
+    "url": "https://www.motorsportmagazine.com/archive/article/june-1991/8/formula-one-san-marino-grand-prix/",
+    "verdict": "confirmed",
+    "reason": "Motor Sport meldt dat Alesi na zijn uitval zelf een fout erkende."
+  },
+  {
+    "year": 1991,
+    "round": 3,
+    "ref": "suzuki",
+    "url": "https://www.tenthz.com/drivers/suzuki",
+    "verdict": "unclear",
+    "reason": "Er staat een spin na twee ronden geregistreerd. Geen nadere toedracht."
+  },
+  {
+    "year": 1991,
+    "round": 3,
+    "ref": "piquet",
+    "url": "https://www.grandprix.com/races/san-marino-gp-1991.html",
+    "verdict": "unclear",
+    "reason": "Piquet gleed de grindbak in. Het verslag specificeert geen rijfout."
+  },
+  {
+    "year": 1991,
+    "round": 15,
+    "ref": "mansell",
+    "url": "https://www.motorsportmagazine.com/archive/article/december-1991/8/japanese-grand-prix-3/",
+    "verdict": "unclear",
+    "reason": "Motor Sport noemt ook turbulentie en een remprobleem bij het te wijd gaan. De oorzaak is betwist."
+  },
+  {
+    "year": 1992,
+    "round": 4,
+    "ref": "patrese",
+    "url": "https://www.motorsportmagazine.com/archive/article/june-1992/8/questions-unanswered/",
+    "verdict": "confirmed",
+    "reason": "Motor Sport noemt de spin in de regen expliciet een fout van Patrese."
+  },
+  {
+    "year": 1992,
+    "round": 4,
+    "ref": "gugelmin",
+    "url": "https://www.grandprix.com/races/spanish-gp-1992.html",
+    "verdict": "unclear",
+    "reason": "De classificatie vermeldt een spin na 24 ronden, zonder oorzaak."
+  },
+  {
+    "year": 1992,
+    "round": 4,
+    "ref": "senna",
+    "url": "https://www.f1-fansite.com/f1-result/results-1992-formula-1-grand-prix-of-spain/",
+    "verdict": "unclear",
+    "reason": "Er is ook een lezing met aquaplaning. Een vermijdbare fout staat niet vast."
+  },
+  {
+    "year": 1992,
+    "round": 5,
+    "ref": "capelli",
+    "url": "https://www.osservatoresportivo.com/blog-detail/post/184110/contact-us",
+    "verdict": "conflict",
+    "reason": "De terugblik vermeldt problemen met de achterremmen van Capelli."
+  },
+  {
+    "year": 1992,
+    "round": 6,
+    "ref": "capelli",
+    "url": "https://www.grandprix.com/races/monaco-gp-1992.html",
+    "verdict": "unclear",
+    "reason": "Het verslag noemt ook een stuurarm. De oorzaak van de eerste spin blijft onduidelijk."
+  },
+  {
+    "year": 1992,
+    "round": 10,
+    "ref": "katayama",
+    "url": "https://porschecarshistory.com/wp-content/old/biblio4/19/1992%20Grand%20Prix%20Year.pdf#page=90",
+    "verdict": "confirmed",
+    "reason": "Het jaaroverzicht meldt dat Katayama zich in ronde negen verschakelde."
+  },
+  {
+    "year": 1992,
+    "round": 10,
+    "ref": "patrese",
+    "url": "https://www.grandprix.com/races/german-gp-1992.html",
+    "verdict": "unclear",
+    "reason": "De spin bij de aanval op Senna is bevestigd. De precieze aanleiding blijft open."
+  },
+  {
+    "year": 1992,
+    "round": 11,
+    "ref": "poele",
+    "url": "https://www.formulaonehistory.com/drivers/eric-van-de-poele/",
+    "verdict": "unclear",
+    "reason": "De terugblik bevestigt een spin in Hongarije zonder oorzaak."
+  },
+  {
+    "year": 1992,
+    "round": 12,
+    "ref": "boutsen",
+    "url": "https://porschecarshistory.com/wp-content/old/biblio4/19/1992%20Grand%20Prix%20Year.pdf#page=106",
+    "verdict": "unclear",
+    "reason": "Het jaaroverzicht wijst op een vroege overstap naar slicks op een nog natte baan."
+  },
+  {
+    "year": 1992,
+    "round": 15,
+    "ref": "grouillard",
+    "url": "https://tracinginsights.com/stats/races/1992/15/japan",
+    "verdict": "unclear",
+    "reason": "Er staat een spin na zes ronden geregistreerd. Een rijfout is niet aangetoond."
+  },
+  {
+    "year": 1993,
+    "round": 4,
+    "ref": "andretti",
+    "url": "https://www.motorsportmagazine.com/archive/article/june-1993/10/canon/",
+    "verdict": "unclear",
+    "reason": "Andretti spinde toen hij Wendlinger wilde passeren. De oorzaak ontbreekt."
+  },
+  {
+    "year": 1993,
+    "round": 9,
+    "ref": "andretti",
+    "url": "https://www.motorsportmagazine.com/archive/article/august-1993/18/hill-makes-a-point/",
+    "verdict": "confirmed",
+    "reason": "Andretti ging bij Copse te wijd toen hij twee auto's buitenom probeerde te passeren."
+  },
+  {
+    "year": 1993,
+    "round": 13,
+    "ref": "herbert",
+    "url": "https://www.fia.com/sites/default/files/f1_gp_italia_2017_media_kit_def_29-08_1.pdf#page=86",
+    "verdict": "unclear",
+    "reason": "De classificatie bevestigt een ongeluk, zonder informatie over de oorzaak."
+  },
+  {
+    "year": 1994,
+    "round": 1,
+    "ref": "senna",
+    "url": "https://www.grandprix.com/races/brazilian-gp-1994.html",
+    "verdict": "confirmed",
+    "reason": "Volgens het verslag overschreed Senna de limiet bij zijn poging Schumacher terug te pakken."
+  },
+  {
+    "year": 1994,
+    "round": 2,
+    "ref": "verstappen",
+    "url": "https://www.motorsportmagazine.com/archive/article/june-1994/12/benetton-at-the-double/",
+    "verdict": "confirmed",
+    "reason": "Motor Sport meldt dat Verstappen direct op nieuwe banden te hard pushte."
+  },
+  {
+    "year": 1994,
+    "round": 11,
+    "ref": "brundle",
+    "url": "https://racecontroldata.com/history/1994/11",
+    "verdict": "unclear",
+    "reason": "De uitslag vermeldt een spin na 24 ronden, zonder verklaring."
+  },
+  {
+    "year": 1994,
+    "round": 11,
+    "ref": "barrichello",
+    "url": "https://f1since81.wordpress.com/2018/08/22/1994-belgian-grand-prix/",
+    "verdict": "unclear",
+    "reason": "De baan was glad en Barrichello reed met een volle tank op nieuwe banden. Geen duidelijke eigen fout."
+  },
+  {
+    "year": 1994,
+    "round": 14,
+    "ref": "mansell",
+    "url": "https://www.racefans.net/2014/10/16/1994-european-grand-prix/",
+    "verdict": "confirmed",
+    "reason": "RaceFans beschrijft dat Mansell te ver naar buiten liep bij het uitkomen van de bocht."
+  },
+  {
+    "year": 1995,
+    "round": 1,
+    "ref": "katayama",
+    "url": "https://pitstat.com/1995/results/1",
+    "verdict": "unclear",
+    "reason": "De uitslag vermeldt een spin. De aanleiding is onbekend."
+  },
+  {
+    "year": 1995,
+    "round": 1,
+    "ref": "moreno",
+    "url": "https://pitstat.com/1995/results/1",
+    "verdict": "unclear",
+    "reason": "Ook de tweede registratie vermeldt alleen een spin."
+  },
+  {
+    "year": 1995,
+    "round": 8,
+    "ref": "brundle",
+    "url": "https://www.grandprix.com/races/british-gp-1995.html",
+    "verdict": "unclear",
+    "reason": "Een spin na zestien ronden is bevestigd, zonder verdere verklaring."
+  },
+  {
+    "year": 1995,
+    "round": 8,
+    "ref": "inoue",
+    "url": "https://www.grandprix.com/races/british-gp-1995.html",
+    "verdict": "unclear",
+    "reason": "Grandprix.com bevestigt de spin. Of Inoue zelf een fout maakte blijft open."
+  },
+  {
+    "year": 1995,
+    "round": 8,
+    "ref": "montermini",
+    "url": "https://www.grandprix.com/races/british-gp-1995.html",
+    "verdict": "unclear",
+    "reason": "De uitslag vermeldt een spin na 21 ronden, zonder nadere oorzaak."
+  },
+  {
+    "year": 1995,
+    "round": 14,
+    "ref": "panis",
+    "url": "https://www.motorsportmagazine.com/archive/article/november-1995/22/european-grand-prix-5/",
+    "verdict": "unclear",
+    "reason": "Motor Sport bevestigt de spin. De aanleiding wordt niet opgehelderd."
+  },
+  {
+    "year": 1995,
+    "round": 15,
+    "ref": "suzuki",
+    "url": "https://enaracing.com/1995/pacific-grand-prix/",
+    "verdict": "unclear",
+    "reason": "De classificatie bevestigt alleen een spin bij de Pacific GP."
+  },
+  {
+    "year": 1995,
+    "round": 17,
+    "ref": "moreno",
+    "url": "https://enaracing.com/1995/australian-grand-prix/",
+    "verdict": "unclear",
+    "reason": "Een spin staat geregistreerd. De volgorde van de spin en de schade blijft onzeker."
+  },
+  {
+    "year": 1996,
+    "round": 2,
+    "ref": "villeneuve",
+    "url": "https://www.grandprix.com/races/brazilian-gp-1996.html",
+    "verdict": "confirmed",
+    "reason": "Volgens het verslag ging Villeneuve te snel de natte bocht in bij zijn duel met Alesi."
+  },
+  {
+    "year": 1996,
+    "round": 6,
+    "ref": "brundle",
+    "url": "https://www.irishtimes.com/sport/panes-profits-as-schumacher-and-hill-slip-up-1.50872",
+    "verdict": "unclear",
+    "reason": "De spin kort voor halfweg is bevestigd. Er staat geen oorzaak bij."
+  },
+  {
+    "year": 1996,
+    "round": 7,
+    "ref": "damon_hill",
+    "url": "https://www.formula1.com/en/latest/article/were-streaming-the-1996-spanish-gp-heres-why-you-should-watch.48F2jHJQ2tpgKiHauqcEfw",
+    "verdict": "unclear",
+    "reason": "De spin na twee eerdere uitstapjes gebeurde in zware regen. Hill bevestigt de lastige omstandigheden."
+  },
+  {
+    "year": 1996,
+    "round": 7,
+    "ref": "berger",
+    "url": "https://www.grandprix.com/races/spanish-gp-1996.html",
+    "verdict": "confirmed",
+    "reason": "Berger erkende zelf zijn fout tijdens de poging om Diniz te passeren."
+  },
+  {
+    "year": 1996,
+    "round": 8,
+    "ref": "berger",
+    "url": "https://f1since81.wordpress.com/author/johnthebloggist/page/4/",
+    "verdict": "unclear",
+    "reason": "Het verslag benoemt het uitbreken van de achterkant, zonder eenduidige verklaring voor de spin."
+  },
+  {
+    "year": 1996,
+    "round": 16,
+    "ref": "alesi",
+    "url": "https://www.formulaonehistory.com/1996-japanese-grand-prix/",
+    "verdict": "unclear",
+    "reason": "Een spin in de tweede bocht is bevestigd. De aanleiding blijft onbekend."
+  },
+  {
+    "year": 1996,
+    "round": 16,
+    "ref": "diniz",
+    "url": "https://www.grandprix.com/races/japanese-gp-1996.html",
+    "verdict": "conflict",
+    "reason": "Het verslag noemt afnemende remwerking en bandenslijtage bij de chicane."
+  },
+  {
+    "year": 1997,
+    "round": 1,
+    "ref": "verstappen",
+    "url": "https://www.newsonf1.com/1997/97ozres.htm",
+    "verdict": "unclear",
+    "reason": "De uitslag registreert een spin, zonder te verklaren waardoor die ontstond."
+  },
+  {
+    "year": 1997,
+    "round": 1,
+    "ref": "fisichella",
+    "url": "https://atlasf1.autosport.com/97/aus/galvin.html",
+    "verdict": "unclear",
+    "reason": "Bij de aanval op Barrichello verloor de Jordan achter grip tijdens het remmen. Een rijfout is niet vastgesteld."
+  },
+  {
+    "year": 1997,
+    "round": 4,
+    "ref": "berger",
+    "url": "https://www.grandprix.com/races/san-marino-gp-1997.html",
+    "verdict": "unclear",
+    "reason": "Het verslag scheidt het startprobleem van de latere spin, maar geeft geen oorzaak voor de spin."
+  },
+  {
+    "year": 1997,
+    "round": 10,
+    "ref": "villeneuve",
+    "url": "https://www.grandprix.com/races/german-gp-1997.html",
+    "verdict": "unclear",
+    "reason": "Villeneuve blokkeerde de wielen en beschreef ook hinder van Trulli. De toedracht is omstreden."
+  },
+  {
+    "year": 1997,
+    "round": 17,
+    "ref": "diniz",
+    "url": "https://enaracing.com/1997/european-grand-prix/",
+    "verdict": "unclear",
+    "reason": "Een spin staat geregistreerd. De aanleiding van het stilvallen blijft onzeker."
+  },
+  {
+    "year": 1998,
+    "round": 2,
+    "ref": "ralf_schumacher",
+    "url": "https://24racing.com/races/1998/brazilian-grand-prix/race",
+    "verdict": "unclear",
+    "reason": "De uitslag noemt een spin zonder verdere toedracht."
+  },
+  {
+    "year": 1998,
+    "round": 6,
+    "ref": "tuero",
+    "url": "https://enaracing.com/1998/monaco-grand-prix/",
+    "verdict": "unclear",
+    "reason": "Er staat een spin geregistreerd. De reden voor het van de baan raken ontbreekt."
+  },
+  {
+    "year": 1998,
+    "round": 9,
+    "ref": "damon_hill",
+    "url": "https://www.atlasf1.com/98/bri/burley.html",
+    "verdict": "confirmed",
+    "reason": "Volgens Atlas F1 ging Hill bij zijn aanval op Villeneuve te vroeg op het gas."
+  },
+  {
+    "year": 1999,
+    "round": 3,
+    "ref": "hakkinen",
+    "url": "https://www.atlasf1.com/news/1999/1265.htm",
+    "verdict": "confirmed",
+    "reason": "Häkkinen erkende de fout nadat hij vanuit de leiding crashte."
+  },
+  {
+    "year": 1999,
+    "round": 6,
+    "ref": "zonta",
+    "url": "https://www.atlasf1.com/news/1999/1348.htm",
+    "verdict": "unclear",
+    "reason": "Zonta wist zelf niet of het aan de banden lag of dat hij een fout had gemaakt."
+  },
+  {
+    "year": 1999,
+    "round": 7,
+    "ref": "alesi",
+    "url": "https://www.atlasf1.com/news/1999/1384.htm",
+    "verdict": "conflict",
+    "reason": "Het verslag noemt Alesi als een van vier rijders die door aquaplaning van de baan gingen."
+  },
+  {
+    "year": 1999,
+    "round": 13,
+    "ref": "hakkinen",
+    "url": "https://www.atlasf1.com/news/1999/sep/1621.htm",
+    "verdict": "confirmed",
+    "reason": "Häkkinen zei dat hij per vergissing de eerste in plaats van de tweede versnelling koos."
+  },
+  {
+    "year": 1999,
+    "round": 14,
+    "ref": "fisichella",
+    "url": "https://au.motorsport.com/f1/news/european-gp-sauber-preview-2004-05-26/1137863/",
+    "verdict": "conflict",
+    "reason": "Fisichella schreef de spin later toe aan een losgeraakte hoofdsteun."
+  },
+  {
+    "year": 2000,
+    "round": 2,
+    "ref": "irvine",
+    "url": "https://www.atlasf1.com/2000/bra/lupini.html",
+    "verdict": "unclear",
+    "reason": "Het verslag noemt een moeilijk bestuurbare Jaguar waarvan de achterkant opnieuw uitbrak."
+  },
+  {
+    "year": 2000,
+    "round": 4,
+    "ref": "zonta",
+    "url": "https://atlasf1.autosport.com/news/2000/apr/2332.htm",
+    "verdict": "confirmed",
+    "reason": "Zonta nam zelf de verantwoordelijkheid voor de spin op zich."
+  },
+  {
+    "year": 2000,
+    "round": 5,
+    "ref": "diniz",
+    "url": "https://atlasf1.autosport.com/2000/spn/lupini.html",
+    "verdict": "unclear",
+    "reason": "Het verslag bevestigt een spin in de openingsronde, zonder oorzaak."
+  },
+  {
+    "year": 2000,
+    "round": 7,
+    "ref": "wurz",
+    "url": "https://sporteden.com/en-US/history/formula-1/2000/monaco",
+    "verdict": "unclear",
+    "reason": "De uitslag vermeldt een ongeval na achttien ronden, zonder specifieke fout."
+  },
+  {
+    "year": 2000,
+    "round": 7,
+    "ref": "verstappen",
+    "url": "https://news.verstappen.com/nl/article/1715",
+    "verdict": "unclear",
+    "reason": "Zijn eigen website bevestigt een spin bij Tabac. Hoe die ontstond blijft onduidelijk."
+  },
+  {
+    "year": 2000,
+    "round": 8,
+    "ref": "gene",
+    "url": "https://atlasf1.autosport.com/2000/can/lupini.html",
+    "verdict": "unclear",
+    "reason": "Meerdere spins staan beschreven, waaronder de laatste in ronde 64. De oorzaak ontbreekt."
+  },
+  {
+    "year": 2000,
+    "round": 9,
+    "ref": "mazzacane",
+    "url": "https://www.grandprix.com/races/french-gp-2000.html",
+    "verdict": "unclear",
+    "reason": "De spin halverwege de race is bevestigd, zonder toelichting op de oorzaak."
+  },
+  {
+    "year": 2000,
+    "round": 11,
+    "ref": "verstappen",
+    "url": "https://www.grandprix.com/races/german-gp-2000.html",
+    "verdict": "unclear",
+    "reason": "Het verslag bevestigt dat Verstappen van de baan ging. Een duidelijke rijfout blijkt er niet uit."
+  },
+  {
+    "year": 2000,
+    "round": 15,
+    "ref": "salo",
+    "url": "https://www.grandprix.com/races/united-states-gp-2000.html",
+    "verdict": "unclear",
+    "reason": "De auto stuurde slecht voordat Salo spinde. Het verslag stelt geen rijfout vast."
+  },
+  {
+    "year": 2000,
+    "round": 16,
+    "ref": "ralf_schumacher",
+    "url": "https://www.grandprix.com/races/japanese-gp-2000.html",
+    "verdict": "unclear",
+    "reason": "Ralf vermeldde dat Gené na afloop zijn excuses aanbood. De rol van de achterblijver blijft onduidelijk."
+  },
+  {
+    "year": 2001,
+    "round": 1,
+    "ref": "bernoldi",
+    "url": "https://www.autosport.com/f1/news/bernoldi-disappointed-by-debut-mistake-5056241/5056241/",
+    "verdict": "confirmed",
+    "reason": "Bernoldi verklaarde dat hij een wiel op het gras zette en daardoor de auto verloor."
+  },
+  {
+    "year": 2001,
+    "round": 7,
+    "ref": "montoya",
+    "url": "https://atlasf1.autosport.com/2001/mon/elizalde.html",
+    "verdict": "confirmed",
+    "reason": "Montoya schampte eerst de muur bij het zwembad. De daardoor ontstane schade leidde tot de uitval."
+  },
+  {
+    "year": 2001,
+    "round": 8,
+    "ref": "montoya",
+    "url": "https://www.atlasf1.com/news/2001/jun/report.php/id/4634/.html",
+    "verdict": "unclear",
+    "reason": "Montoya kon zelf niet verklaren waarom hij de controle verloor."
+  },
+  {
+    "year": 2001,
+    "round": 9,
+    "ref": "alesi",
+    "url": "https://www.newsonf1.com/2001/races/europe/rres.htm",
+    "verdict": "unclear",
+    "reason": "De uitslag vermeldt een spin en een klassering op drie ronden. De oorzaak is niet bevestigd."
+  },
+  {
+    "year": 2001,
+    "round": 13,
+    "ref": "irvine",
+    "url": "https://atlasf1.autosport.com/2001/hun/elizalde.html",
+    "verdict": "conflict",
+    "reason": "Het rondeverslag noemt een incident met Fisichella in de eerste bocht."
+  },
+  {
+    "year": 2001,
+    "round": 13,
+    "ref": "bernoldi",
+    "url": "https://atlasf1.autosport.com/2001/hun/elizalde.html",
+    "verdict": "unclear",
+    "reason": "De spin van Bernoldi staat in het rondeverslag, zonder duidelijke aanleiding."
+  },
+  {
+    "year": 2001,
+    "round": 13,
+    "ref": "button",
+    "url": "https://www.theguardian.com/sport/2001/aug/19/formulaone.formulaone20012",
+    "verdict": "unclear",
+    "reason": "The Guardian bevestigt de spin in de laatste bocht en de afgeslagen motor, zonder oorzaak."
+  },
+  {
+    "year": 2001,
+    "round": 16,
+    "ref": "ralf_schumacher",
+    "url": "https://racedatahub.com/en/f1/2001/united-states-grand-prix",
+    "verdict": "unclear",
+    "reason": "Ralf spinde na 36 ronden. De classificatie maakt de oorzaak niet duidelijk."
+  },
+  {
+    "year": 2002,
+    "round": 5,
+    "ref": "rosa",
+    "url": "https://au.motorsport.com/f1/news/spanish-gp-jaguar-race-notes-2002-04-29/955382/",
+    "verdict": "unclear",
+    "reason": "De la Rosa wist zelf niet of hij of de auto de oorzaak was."
+  },
+  {
+    "year": 2002,
+    "round": 5,
+    "ref": "sato",
+    "url": "https://www.atlasf1.com/2002/spn/scarborough.html",
+    "verdict": "unclear",
+    "reason": "Sato beschreef dat zijn auto rechtdoor bleef gaan ondanks het insturen. De oorzaak van het onderstuur blijft open."
+  },
+  {
+    "year": 2002,
+    "round": 7,
+    "ref": "mcnish",
+    "url": "https://toyotagazooracing.com/archive/ms/en/F1archive/season/gp2002/07_monaco/02_mon_10.html",
+    "verdict": "confirmed",
+    "reason": "Toyota schrijft de crash bij Sainte Dévote toe aan een instuurfout van McNish."
+  },
+  {
+    "year": 2002,
+    "round": 10,
+    "ref": "irvine",
+    "url": "https://www.grandprix.com/races/british-gp-2002.html",
+    "verdict": "unclear",
+    "reason": "De spin in ronde 24 staat vast. De aanleiding wordt niet opgehelderd."
+  },
+  {
+    "year": 2002,
+    "round": 13,
+    "ref": "davidson",
+    "url": "https://www.autosport.com/f1/news/disappointed-davidson-admits-to-mistake-5060847/5060847/",
+    "verdict": "confirmed",
+    "reason": "Davidson erkende zelf de rijfout bij zijn debuut."
+  },
+  {
+    "year": 2002,
+    "round": 13,
+    "ref": "button",
+    "url": "https://au.motorsport.com/f1/news/hungarian-gp-michelin-race-notes-2002-08-18/987607/",
+    "verdict": "unclear",
+    "reason": "De spin onder druk van Räikkönen is bevestigd. Deze bron bevat geen schulderkenning."
+  },
+  {
+    "year": 2002,
+    "round": 14,
+    "ref": "davidson",
+    "url": "https://atlasf1.autosport.com/news/2002/sep/report.php/id/8451/.html",
+    "verdict": "confirmed",
+    "reason": "Davidson erkende zelf zijn fout tijdens de achtervolging op Sato."
+  },
+  {
+    "year": 2002,
+    "round": 17,
+    "ref": "massa",
+    "url": "https://www.atlasf1.com/news/2002/oct/report.php/id/8850/.html",
+    "verdict": "confirmed",
+    "reason": "Massa beschreef hoe hij over de kerb reed en in het spoor van Villeneuve de baan niet meer haalde."
+  },
+  {
+    "year": 2003,
+    "round": 1,
+    "ref": "matta",
+    "url": "https://toyotagazooracing.com/archive/ms/en/F1archive/season/gp2003/01_australia/03_aus_07.html",
+    "verdict": "confirmed",
+    "reason": "Toyota meldt dat Da Matta bij zijn inhaalpoging het rempunt miste."
+  },
+  {
+    "year": 2003,
+    "round": 7,
+    "ref": "frentzen",
+    "url": "https://www.atlasf1.com/2003/mon/elizalde.html",
+    "verdict": "confirmed",
+    "reason": "Het rondeverslag beschrijft hoe Frentzen de binnenste kerb raakte en naar de buitenste vangrail gleed."
+  },
+  {
+    "year": 2004,
+    "round": 4,
+    "ref": "matta",
+    "url": "https://www.atlasf1.com/news/2004/apr/report.php/id/13105/.html",
+    "verdict": "confirmed",
+    "reason": "Da Matta bediende bij de doorrijstraf ook de knop die de tractiecontrole uitschakelde."
+  }
+]

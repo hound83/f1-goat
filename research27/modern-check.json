@@ -1,0 +1,338 @@
+[
+  {
+    "year": 2006,
+    "round": 3,
+    "ref": "michael_schumacher",
+    "url": "https://www.autosport.com/f1/news/ferrari-rue-weekend-to-forget-4401273/4401273/",
+    "verdict": "unclear",
+    "reason": "Schumacher meldt plotseling sterk onderstuur vlak achter Button. Het gras en de klap zijn bevestigd, een specifieke stuurfout niet."
+  },
+  {
+    "year": 2006,
+    "round": 6,
+    "ref": "montoya",
+    "url": "https://au.motorsport.com/f1/news/spanish-gp-mclaren-race-notes-2006-05-14/1326109/",
+    "verdict": "unclear",
+    "reason": "Montoya kon de spin niet verklaren. McLaren kondigde onderzoek aan naar de oorzaak."
+  },
+  {
+    "year": 2006,
+    "round": 14,
+    "ref": "liuzzi",
+    "url": "https://au.motorsport.com/f1/news/turkish-gp-toro-rosso-race-notes/2097318/",
+    "verdict": "unclear",
+    "reason": "Liuzzi meldde problemen met de auto en een mogelijk blokkerende achteras bij het insturen."
+  },
+  {
+    "year": 2007,
+    "round": 7,
+    "ref": "sato",
+    "url": "https://www.autosport.com/general/news/the-complete-2007-us-gp-review-5078359/5078359/",
+    "verdict": "confirmed",
+    "reason": "Autosport beschrijft hoe Sato net als Fisichella te wijd ging en spinde. Sato bleef in het grind staan."
+  },
+  {
+    "year": 2007,
+    "round": 16,
+    "ref": "sutil",
+    "url": "https://www.grandprix.com/races/chinese-gp-2007-sunday-team-quotes.html",
+    "verdict": "unclear",
+    "reason": "Sutil koppelde de crash aan de vroege overstap op droogweerbanden toen de regen terugkwam. De individuele oorzaak blijft onzeker."
+  },
+  {
+    "year": 2008,
+    "round": 2,
+    "ref": "bourdais",
+    "url": "https://www.grandprix.com/races/malaysian-gp-2008-sunday-team-quotes.html",
+    "verdict": "unclear",
+    "reason": "Bourdais raakte in een duel op de vuile kant van de baan en had kort daarvoor schakelproblemen. De precieze oorzaak is onvoldoende onderbouwd."
+  },
+  {
+    "year": 2008,
+    "round": 2,
+    "ref": "massa",
+    "url": "https://www.autosport.com/f1/news/massa-denies-problems-with-new-rules-4418699/4418699/",
+    "verdict": "conflict",
+    "reason": "Massa ontkende een eigen fout en schreef de spin toe aan een verandering in de auto na het raken van een kerb."
+  },
+  {
+    "year": 2008,
+    "round": 9,
+    "ref": "fisichella",
+    "url": "https://www.grandprix.com/races/british-gp-2008-sunday-team-quotes.html",
+    "verdict": "unclear",
+    "reason": "Fisichella meldde sterk korrelende banden en een zware auto op een opdrogende baan. Er is geen specifieke bedieningsfout bevestigd."
+  },
+  {
+    "year": 2008,
+    "round": 9,
+    "ref": "sutil",
+    "url": "https://www.grandprix.com/races/british-gp-2008-sunday-team-quotes.html",
+    "verdict": "unclear",
+    "reason": "Sutil meldde aquaplaning in een plas op een verder opdrogende baan. Een eigen fout is niet aangetoond."
+  },
+  {
+    "year": 2009,
+    "round": 2,
+    "ref": "kovalainen",
+    "url": "https://www.f1technical.net/news/12069",
+    "verdict": "confirmed",
+    "reason": "Kovalainen erkende zijn fout toen hij achter Hamilton wilde aansluiten en de achterkant verloor. De bron bevestigt het losse rubber niet."
+  },
+  {
+    "year": 2009,
+    "round": 6,
+    "ref": "vettel",
+    "url": "https://www.autosport.com/f1/news/vettel-bemoans-early-monaco-exit-4430159/4430159/",
+    "verdict": "confirmed",
+    "reason": "Vettel verklaarde dat hij waarschijnlijk te laat remde, de achterwielen blokkeerde en de muur raakte."
+  },
+  {
+    "year": 2009,
+    "round": 15,
+    "ref": "alguersuari",
+    "url": "https://au.motorsport.com/f1/news/japanese-gp-toro-rosso-race-report-2009-10-08/2364424/",
+    "verdict": "unclear",
+    "reason": "Alguersuari kon het verlies van de achterkant niet verklaren en wilde de bandenspanning en een mogelijke lekke band laten onderzoeken."
+  },
+  {
+    "year": 2010,
+    "round": 2,
+    "ref": "petrov",
+    "url": "https://www.grandprix.com/races/australian-gp-2010-sunday-team-quotes.html",
+    "verdict": "unclear",
+    "reason": "Petrov en Renault noemen remmen op slicks op een vochtige baan. Een aantoonbaar gemist rempunt is niet bevestigd."
+  },
+  {
+    "year": 2010,
+    "round": 13,
+    "ref": "alonso",
+    "url": "https://www.autosport.com/f1/news/the-complete-2010-belgian-gp-review-5081561/5081561/",
+    "verdict": "confirmed",
+    "reason": "Autosport schrijft de latere crash toe aan te ruim gebruik van de natte kerb bij Malmedy. Het eerdere contact met Barrichello staat hier los van."
+  },
+  {
+    "year": 2010,
+    "round": 17,
+    "ref": "grassi",
+    "url": "https://au.motorsport.com/f1/news/korean-gp-virgin-race-report/2515655/",
+    "verdict": "conflict",
+    "reason": "Di Grassi en Virgin verklaarden dat hij crashte bij een uitwijkactie voor Yamamoto. De context maakt een eenzijdige toerekening onhoudbaar."
+  },
+  {
+    "year": 2010,
+    "round": 17,
+    "ref": "petrov",
+    "url": "https://www.autosport.com/f1/news/korea-sunday-quotes-renault-4442639/4442639/",
+    "verdict": "unclear",
+    "reason": "Petrov en Renault beschrijven versleten intermediates en gripverlies in extreme omstandigheden. De precieze fout is niet vastgesteld."
+  },
+  {
+    "year": 2010,
+    "round": 17,
+    "ref": "webber",
+    "url": "https://www.skysports.com/f1/news/6465250/my-fault-admits-webber",
+    "verdict": "confirmed",
+    "reason": "Webber nam de schuld voor zijn spin op de natte kerb op zich. Het contact met Rosberg volgde pas daarna."
+  },
+  {
+    "year": 2014,
+    "round": 11,
+    "ref": "grosjean",
+    "url": "https://www.crash.net/f1/feature/207159/1/f1-driver-quotes-sunday-hungarian-grand-prix",
+    "verdict": "confirmed",
+    "reason": "Grosjean erkende een fout tijdens het warmhouden van de banden achter de safetycar."
+  },
+  {
+    "year": 2014,
+    "round": 11,
+    "ref": "perez",
+    "url": "https://www.grandprix.com/races/hungarian-gp-2014-race-report-somebody-forgot-to-tell-him.html",
+    "verdict": "confirmed",
+    "reason": "Pérez zei dat hij bij het uitkomen van de laatste bocht te wijd over de kerb reed en zo de achterkant verloor."
+  },
+  {
+    "year": 2015,
+    "round": 2,
+    "ref": "ericsson",
+    "url": "https://www.autosport.com/f1/news/malaysia-a-formula-1-breakthrough-despite-spin-says-ericsson-5008870/5008870/",
+    "verdict": "confirmed",
+    "reason": "Ericsson bevestigde dat hij iets te laat remde toen hij Hülkenberg probeerde in te halen."
+  },
+  {
+    "year": 2015,
+    "round": 17,
+    "ref": "vettel",
+    "url": "https://www.autosport.com/f1/news/mexican-gp-sebastian-vettel-takes-the-blame-for-race-ending-crash-4998028/4998028/",
+    "verdict": "confirmed",
+    "reason": "Vettel nam de verantwoordelijkheid voor de laatste crash op zich en ontkende dat er iets aan de auto brak."
+  },
+  {
+    "year": 2017,
+    "round": 6,
+    "ref": "ericsson",
+    "url": "https://www.autosport.com/f1/news/sauber-f1-driver-ericsson-blames-brakes-and-tyres-for-monaco-crash-5003318/5003318/",
+    "verdict": "conflict",
+    "reason": "Ericsson wees op oververhitte remmen en koude banden achter de safetycar. Hij kon de auto niet tijdig afremmen."
+  },
+  {
+    "year": 2018,
+    "round": 4,
+    "ref": "grosjean",
+    "url": "https://www.formula1.com/en/latest/article/grosjean-blames-accidental-switch-bump-for-safety-car-crash.6xSKdQvIreCcEW0OIIs8Is",
+    "verdict": "confirmed",
+    "reason": "Grosjean raakte zelf een schakelaar bij het opwarmen van de banden. De gewijzigde rembalans deed de achterwielen blokkeren."
+  },
+  {
+    "year": 2018,
+    "round": 10,
+    "ref": "ericsson",
+    "url": "https://www.autosport.com/f1/news/ericssons-british-gp-crash-caused-by-slipping-off-drs-button-5297260/5297260/",
+    "verdict": "confirmed",
+    "reason": "Ericsson bevestigde dat zijn vinger van de knop gleed en hij zijn DRS daardoor te laat sloot."
+  },
+  {
+    "year": 2019,
+    "round": 11,
+    "ref": "perez",
+    "url": "https://www.formula1.com/en/latest/article/perez-apologises-to-racing-point-for-stupid-mistake-at-hockenheim.1f338v3q2RTJ4HGJTT9BQe",
+    "verdict": "confirmed",
+    "reason": "Pérez erkende zijn eigen fout bij de crash op het natte circuit en bood zijn team excuses aan."
+  },
+  {
+    "year": 2020,
+    "round": 7,
+    "ref": "giovinazzi",
+    "url": "https://www.formula1.com/it-IT/latest/article/i-was-pushing-too-much-giovinazzi-explains-second-big-spa-crash-in-two-years.PMZM39QWOGOidmSUo4evJ",
+    "verdict": "confirmed",
+    "reason": "Giovinazzi gaf aan dat hij te hard pushte. De botsing van Russell met het losgeraakte wiel kwam daarna."
+  },
+  {
+    "year": 2020,
+    "round": 8,
+    "ref": "leclerc",
+    "url": "https://www.formula1.com/nl-NL/latest/article/leclerc-admits-spectacular-monza-crash-was-my-mistake.4NGAuCDZZz4KyORDcdbQKG",
+    "verdict": "confirmed",
+    "reason": "Leclerc nam de verantwoordelijkheid voor de crash in de Parabolica op zich."
+  },
+  {
+    "year": 2020,
+    "round": 13,
+    "ref": "russell",
+    "url": "https://www.formula1.com/it-IT/latest/article/gutted-russell-rues-stupid-mistake-after-crash-behind-safety-car-costs-him.2ZfbuxQPl3A5xhDfXM1mxH",
+    "verdict": "confirmed",
+    "reason": "Russell erkende een eigen fout op koude banden achter de safetycar."
+  },
+  {
+    "year": 2021,
+    "round": 1,
+    "ref": "mazepin",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-bahrain-2021.2UUM5Z3u52CJvOGEYxmVGx",
+    "verdict": "confirmed",
+    "reason": "Mazepin gaf naar eigen zeggen te veel gas met koude banden op de kerb."
+  },
+  {
+    "year": 2021,
+    "round": 22,
+    "ref": "latifi",
+    "url": "https://f1i.com/magazine/428571-team-talk-sunday-in-abu-dhabi-2021.html/10",
+    "verdict": "confirmed",
+    "reason": "Latifi erkende dat hij na zijn duel met Schumacher met vervuilde banden een fout maakte."
+  },
+  {
+    "year": 2022,
+    "round": 7,
+    "ref": "mick_schumacher",
+    "url": "https://www.motorsport.com/f1/news/schumacher-explains-what-triggered-weird-monaco-gp-crash/10318996/",
+    "verdict": "confirmed",
+    "reason": "Schumacher verklaarde na controle van de data dat hij net naast de droge lijn op een natte plek reed."
+  },
+  {
+    "year": 2022,
+    "round": 9,
+    "ref": "tsunoda",
+    "url": "https://www.formula1.com/en/latest/article/tsunoda-apologetic-over-pit-lane-crash-in-montreal-as-gasly-says-alphatauri.7vdaSdyGatIV7BqtTwzUuk",
+    "verdict": "confirmed",
+    "reason": "Tsunoda erkende dat hij te hard reed bij het verlaten van de pits."
+  },
+  {
+    "year": 2022,
+    "round": 19,
+    "ref": "bottas",
+    "url": "https://www.formula1.com/en/latest/article/it-was-my-mistake-admits-bottas-as-he-rues-spinning-out-of-us-gp-on-a-day.1kSfefcdkL4qo4Jk9k2eRa",
+    "verdict": "confirmed",
+    "reason": "Bottas erkende de spin als zijn eigen fout. Hij maakte onderscheid met het contact bij de start."
+  },
+  {
+    "year": 2023,
+    "round": 3,
+    "ref": "albon",
+    "url": "https://www.formula1.com/nl-NL/latest/article/im-very-angry-with-myself-albon-shoulders-blame-after-crashing-out-of-p6-in.6pKv2pEWI0W6uVuvIkQwlV",
+    "verdict": "confirmed",
+    "reason": "Albon nam de schuld op zich. Een eerdere afwijking van de lijn had de bandentemperatuur doen oplopen."
+  },
+  {
+    "year": 2023,
+    "round": 21,
+    "ref": "norris",
+    "url": "https://www.formula1.com/en/latest/article/mclaren-confirm-norris-discharged-after-medical-checks-as-stella-explains.1kgZHuL3DbP7A8srhVZeOv",
+    "verdict": "unclear",
+    "reason": "McLaren wees op een hobbel in combinatie met koude banden en de positie van de auto. Een individuele fout is onvoldoende aangetoond."
+  },
+  {
+    "year": 2024,
+    "round": 2,
+    "ref": "stroll",
+    "url": "https://www.astonmartinf1.com/api/news/on-track/the-debrief-by-aramco-saudi-arabian-grand-prix",
+    "verdict": "confirmed",
+    "reason": "Stroll en zijn team bevestigden dat hij bij het opbouwen van een voorsprong de muur aan de binnenkant raakte."
+  },
+  {
+    "year": 2024,
+    "round": 9,
+    "ref": "sargeant",
+    "url": "https://www.williamsf1.com/articles/5d0f76bf-10d2-42a1-b011-0aaae668e858/2024-canadian-grand-prix",
+    "verdict": "confirmed",
+    "reason": "Sargeant erkende twee kostbare fouten op de natte baan. Williams koppelde de tweede aan zijn uitval."
+  },
+  {
+    "year": 2025,
+    "round": 12,
+    "ref": "bortoleto",
+    "url": "https://www.pitdebrief.com/post/bortoleto-explains-f1-british-gp-crash-and-shares-delight-over-hulkenbergs-historic-podium/",
+    "verdict": "confirmed",
+    "reason": "Bortoleto erkende dat hij bij het uitkomen van de eerste bocht te optimistisch op het gas ging."
+  },
+  {
+    "year": 2025,
+    "round": 15,
+    "ref": "hamilton",
+    "url": "https://www.planetf1.com/news/lewis-hamilton-describes-painful-zandvoort-crash-ferrari-double-dnf",
+    "verdict": "confirmed",
+    "reason": "Hamilton beschreef het verlies van de achterkant in de kombocht als een zeldzame eigen fout."
+  },
+  {
+    "year": 2025,
+    "round": 17,
+    "ref": "piastri",
+    "url": "https://www.mclaren.com/racing/formula-1/2025/azerbaijan-grand-prix/race-report/",
+    "verdict": "confirmed",
+    "reason": "Piastri bevestigde na de race zijn fout bij de start en het blokkeren bij het remmen. De crash in de kwalificatie is een ander incident."
+  },
+  {
+    "year": 2026,
+    "round": 12,
+    "ref": "max_verstappen",
+    "url": "https://racingnews365.nl/verstappen-neemt-verantwoordelijkheid-na-megaklapper-op-zandvoort",
+    "verdict": "confirmed",
+    "reason": "Verstappen nam na zijn crash op de vochtige belijning in Zandvoort uitdrukkelijk de verantwoordelijkheid op zich."
+  },
+  {
+    "year": 2026,
+    "round": 21,
+    "ref": "arvid_lindblad",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-las-vegas-2026.2UjFcltnN1WABnZawPqeyP",
+    "verdict": "unclear",
+    "reason": "Lindblad nam de verantwoordelijkheid op zich, maar Racing Bulls wilde de mogelijke bijdrage van de versnellingswissel nog onderzoeken."
+  }
+]

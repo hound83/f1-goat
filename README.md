@@ -1,15 +1,15 @@
-# F1 GOAT 2.6
+# F1 GOAT 2.7
 
-**[Open de coureursindex](https://hound83.github.io/f1-goat/?v=2.6#goat)** · [Seizoenen](https://hound83.github.io/f1-goat/?v=2.6#seizoenen) · [Berekening](docs/methode-26.md) · [Wat verandert er sinds 2.5?](research26/vergelijking.md)
+**[Open de coureursindex](https://hound83.github.io/f1-goat/?v=2.7#goat)** · [Seizoenen](https://hound83.github.io/f1-goat/?v=2.7#seizoenen) · [Berekening](docs/methode-27.md) · [Vergelijking met 2.6](research27/vergelijking.md)
 
-De site vergelijkt 867 coureurs en 1.326 geklasseerde seizoenen. De standaardranglijst vraagt vijf overwinningen en vijf bruikbare jaren. De keuze Modern filtert op 1982 en later. Een profiel laat de finishduels, gemeten tempoverschillen, datadekking en gevoeligheid voor één weekend zien.
+De site vergelijkt 867 coureurs en 1.280 toegelaten seizoensprestaties. De standaardranglijst vraagt vijf overwinningen en vijf bruikbare jaren. De keuze Modern filtert op 1982 en later. Een profiel laat de finishduels, gemeten tempoverschillen, datadekking en gevoeligheid voor één weekend zien.
 
 ## Wat is er veranderd?
 
-- Eén formule voor alle gewichten, gevolgd door een vaste cijferschaal.
-- De onafhankelijke inschatting van de teamgenoot houdt rekening met de loopbaanfase.
-- Vergelijkbare ronden vóór een incident kunnen behouden blijven. De schatting voor oudere metingen is op recentere races met weggelaten informatie getoetst.
-- Extra broncontroles en robuuste racegemiddelden. Het [controleverslag](research26/vergelijking.md) laat zien wat de wijzigingen met de resultaten doen en waar de metingen beperkt blijven.
+- Per GP bepalen de inschrijvingen welke rijders teamgenoten zijn. Het profiel laat zien hoeveel de schatting van een teamgenoot leunt op andere rijders.
+- Het onderlinge tempo houdt rekening met verkeer, banden en stintlengte. We controleren de gereden afstand en de bruikbare ronden vóór een incident.
+- Doorkomsten bij alle 346 F1-races vóór 1982 geven historische context. We onderscheiden posities en gemeten tijden.
+- De [bronbrowser](https://hound83.github.io/f1-goat/bronnen27.html) toont per seizoen en wedstrijd welke verwijzingen direct tekst opleverden, waar alleen een titel overeenkwam en wat nog openstaat. Lees de [verantwoording](research27/bronnen.md) voor de beperkingen van deze controle.
 
 ## Lokaal draaien en controleren
 
@@ -18,16 +18,13 @@ Start een webserver vanuit de projectmap met `python -m http.server 8000 --direc
 Gebruik Node.js 24 vanuit de hoofdmap. Er zijn geen externe npm-pakketten nodig.
 
 ```bash
-node tools/build26.mjs --check
-node tests/release26.mjs
-node research26/compare.mjs
-node research26/peers.mjs
-node research26/history.mjs
-node research26/robust.mjs
-node tests/scale26.mjs --ablate
+node tools/build27.mjs --check
+node tests/release27.mjs
+node research27/compare.mjs
+node research27/peers.mjs
 ```
 
-Zonder `--check` maakt de eerste opdracht de samengevoegde feiten, autoschattingen, 10.000 simulaties per race en eerste ranglijst opnieuw. De context voor de wedstrijdverslagen komt uit de meegeleverde 2.4-bronversie. De gepubliceerde 2.5-ranglijst blijft beschikbaar voor de vergelijking.
+Zonder `--check` maakt de eerste opdracht de samengevoegde feiten, autoschattingen, 10.000 simulaties per race en eerste ranglijst opnieuw. De context voor de wedstrijdverslagen komt uit de meegeleverde 2.4-bronversie. De gepubliceerde 2.6-ranglijst blijft beschikbaar voor de vergelijking.
 
 De herbouw vanaf de oorspronkelijke CSV-bestanden is optioneel. [Metingen](tools/metingen25.mjs) noemt de exacte Git-objecten. Met de CSV-map als eerste argument controleren `node research25/bouw.mjs <map> --check` en `node tools/partials26.mjs <map> --check --validation` de afgeleide bestanden, inclusief de proef met de twee racehelften. Voor een herbouw van de tijdvensters na wijzigingen aan de incidentgegevens moeten eerst de feiten worden samengevoegd, daarna de tijdvensters opnieuw worden gemaakt en tot slot de site opnieuw worden berekend.
 
@@ -35,4 +32,4 @@ De herbouw vanaf de oorspronkelijke CSV-bestanden is optioneel. [Metingen](tools
 
 De hoofdbranch bevat broncode, documentatie en tests. GitHub Pages gebruikt de bestanden uit docs aan de basis van de branch gh-pages. [Bronnen en licenties](docs/bronnen.md).
 
-De oudere tests horen bij hun eigen revisie. Zie [versie 2.5](https://github.com/hound83/f1-goat/tree/28d935b0552b05608128fe48239df47680338c9c) en [versie 2.4](https://github.com/hound83/f1-goat/tree/2a1683f5ac5dab38c1fe405804245269fd4050a3).
+De oudere tests horen bij hun eigen revisie. Zie [versie 2.6](https://github.com/hound83/f1-goat/tree/c01f19afb746d56a1c1906885d227d527dab0117), [versie 2.5](https://github.com/hound83/f1-goat/tree/28d935b0552b05608128fe48239df47680338c9c) en [versie 2.4](https://github.com/hound83/f1-goat/tree/2a1683f5ac5dab38c1fe405804245269fd4050a3).

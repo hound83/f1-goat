@@ -1,0 +1,2645 @@
+[
+  {
+    "year": 1984,
+    "round": 6,
+    "ref": "mansell",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Mansell verklaarde dat hij in de klim na Sainte-Dévote de verkeerde lijn koos. Op de natte wegmarkering verloor hij de controle over zijn Lotus.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1984/84/reflections-in-the-monte-carlo-puddles/"
+  },
+  {
+    "year": 1988,
+    "round": 3,
+    "ref": "senna",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Senna verloor vanuit de leiding de controle en reed in de vangrail bij Portier.",
+    "url": "https://www.formula1.com/nl-NL/latest/article/moments-in-time-ayrton-senna.5hUILgBi61MBdBR0btxAPe"
+  },
+  {
+    "year": 1996,
+    "round": 14,
+    "ref": "damon_hill",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Hill verklaarde dat hij in de zesde ronde de chicane te krap nam en de bandenstapel raakte. Daarbij brak de voorwielophanging.",
+    "url": "https://www.independent.co.uk/sport/i-was-lucky-to-keep-my-lead-intact-1362726.html"
+  },
+  {
+    "year": 1997,
+    "round": 7,
+    "ref": "villeneuve",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Villeneuve verklaarde dat hij de laatste chicane te snel inreed. Hij verloor de achterkant en botste tegen de muur.",
+    "url": "https://www.formula1.com/en/latest/article/watch-11-infamous-crashes-at-canadas-wall-of-champions.mhn0IfGSTw6loqIMWyv1s"
+  },
+  {
+    "year": 1997,
+    "round": 17,
+    "ref": "villeneuve",
+    "phase": "race",
+    "kind": "contact",
+    "note": "Villeneuve reed na de botsing met Schumacher in de 48e ronde door en finishte als derde.",
+    "url": "https://www.motorsport.com/f1/news/anger-desperation-f1-most-controversial-clashes/10729296/"
+  },
+  {
+    "year": 1999,
+    "round": 6,
+    "ref": "damon_hill",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Hill raakte de muur bij de laatste chicane en schreef de crash toe aan een eigen fout.",
+    "url": "https://www.formula1.com/en/latest/article/watch-11-infamous-crashes-at-canadas-wall-of-champions.mhn0IfGSTw6loqIMWyv1s"
+  },
+  {
+    "year": 1999,
+    "round": 6,
+    "ref": "michael_schumacher",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Schumacher raakte buiten de ideale lijn, gleed de muur in en nam de verantwoordelijkheid voor de crash.",
+    "url": "https://www.formula1.com/en/latest/article/watch-11-infamous-crashes-at-canadas-wall-of-champions.mhn0IfGSTw6loqIMWyv1s"
+  },
+  {
+    "year": 1999,
+    "round": 6,
+    "ref": "villeneuve",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Villeneuve verklaarde dat hij de chicane te snel inging, de controle verloor en tegen de muur reed.",
+    "url": "https://www.formula1.com/en/latest/article/watch-11-infamous-crashes-at-canadas-wall-of-champions.mhn0IfGSTw6loqIMWyv1s"
+  },
+  {
+    "year": 2002,
+    "round": 16,
+    "ref": "barrichello",
+    "phase": "race",
+    "kind": "decisive_order",
+    "note": "Schumacher vertraagde voor een gezamenlijke finish met Barrichello. Barrichello passeerde de lijn als eerste.",
+    "url": "https://www.autosport.com/f1/news/schumacher-grants-indy-win-to-barrichello-5061209/5061209/"
+  },
+  {
+    "year": 2002,
+    "round": 16,
+    "ref": "michael_schumacher",
+    "phase": "race",
+    "kind": "decisive_order",
+    "note": "Schumacher vertraagde voor een gezamenlijke finish met Barrichello. Barrichello passeerde de lijn als eerste.",
+    "url": "https://www.autosport.com/f1/news/schumacher-grants-indy-win-to-barrichello-5061209/5061209/"
+  },
+  {
+    "year": 2005,
+    "round": 8,
+    "ref": "button",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Button verklaarde dat hij eerst vuil op de banden kreeg en vervolgens met onderstuur bij de laatste chicane de muur raakte. Hij schreef dat aan zichzelf toe.",
+    "url": "https://www.formula1.com/en/latest/article/watch-11-infamous-crashes-at-canadas-wall-of-champions.mhn0IfGSTw6loqIMWyv1s"
+  },
+  {
+    "year": 2012,
+    "round": 12,
+    "ref": "karthikeyan",
+    "phase": "race",
+    "kind": "technical",
+    "note": "Karthikeyan meldde na zijn tweede pitstop problemen met de ophanging voordat hij van de baan spinde.",
+    "url": "https://www.pitpass.com/47161/Belgian-GP-Race-notes-HRT"
+  },
+  {
+    "year": 2012,
+    "round": 13,
+    "ref": "alonso",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 3,
+    "note": "Alonso meldde in Q3 een vermoedelijk defect aan de achterste stabilisatorstang.",
+    "url": "https://www.autosport.com/f1/news/italian-gp-fernando-alonso-says-monza-pole-would-have-been-easy-for-ferrari-4457495/4457495/"
+  },
+  {
+    "year": 2012,
+    "round": 19,
+    "ref": "alonso",
+    "phase": "race",
+    "kind": "order",
+    "note": "Ferrari verbrak het zegel van Massa’s versnellingsbak. Zijn gridstraf van vijf plaatsen bracht Alonso naar de schonere kant van de startopstelling.",
+    "url": "https://www.autosport.com/f1/news/united-states-gp-ferrari-incurs-penalty-for-massa-to-boost-alonso-4462642/4462642/"
+  },
+  {
+    "year": 2012,
+    "round": 19,
+    "ref": "massa",
+    "phase": "race",
+    "kind": "order",
+    "note": "Ferrari verbrak het zegel van Massa’s versnellingsbak. Zijn gridstraf van vijf plaatsen bracht Alonso naar de schonere kant van de startopstelling.",
+    "url": "https://www.autosport.com/f1/news/united-states-gp-ferrari-incurs-penalty-for-massa-to-boost-alonso-4462642/4462642/"
+  },
+  {
+    "year": 2012,
+    "round": 20,
+    "ref": "alonso",
+    "phase": "race",
+    "kind": "order",
+    "note": "Massa liet Alonso tijdens de race voorbij voor de tweede plaats.",
+    "url": "https://www.fia.com/news/button-wins-vettel-world-champion"
+  },
+  {
+    "year": 2012,
+    "round": 20,
+    "ref": "massa",
+    "phase": "race",
+    "kind": "order",
+    "note": "Massa liet Alonso tijdens de race voorbij voor de tweede plaats.",
+    "url": "https://www.fia.com/news/button-wins-vettel-world-champion"
+  },
+  {
+    "year": 2015,
+    "round": 12,
+    "ref": "hulkenberg",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 3,
+    "note": "Force India berekende de brandstofhoeveelheid verkeerd. Hülkenberg kwam na zijn eerste poging in Q3 stil te staan en miste de tweede run op nieuwe banden.",
+    "url": "https://www.autosport.com/f1/news/italian-gp-nico-hulkenbergs-car-ran-out-of-fuel-in-f1-qualifying-5001594/5001594/"
+  },
+  {
+    "year": 2016,
+    "round": 13,
+    "ref": "hamilton",
+    "phase": "qualifying",
+    "kind": "external",
+    "stage": 1,
+    "note": "Hamilton kreeg gridstraffen wegens motorwissels. Hij beperkte zijn kwalificatie tot één tijd binnen de 107%-grens in Q1.",
+    "url": "https://f1i.com/news/68699-rosberg-edges-verstappen-raikkonen-pole.html"
+  },
+  {
+    "year": 2019,
+    "round": 1,
+    "ref": "hamilton",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Mercedes constateerde schade aan de vloer die de balans en prestaties van Hamilton tijdens een groot deel van de race beïnvloedde.",
+    "url": "https://www.formula1.com/en/latest/article/revealed-the-floor-damage-sustained-by-hamiltons-mercedes-in-australia.4vkJz23RABpMkzIEAzwaf8"
+  },
+  {
+    "year": 2019,
+    "round": 12,
+    "ref": "bottas",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Bottas raakte in de openingsronde Hamilton en Leclerc. Daarbij liep zijn voorvleugel schade op.",
+    "url": "https://www.formula1.com/en/video/hungarian-gp-bottas-contact-with-hamilton-and-leclerc-on-lap-1.6079386710001"
+  },
+  {
+    "year": 2019,
+    "round": 15,
+    "ref": "bottas",
+    "phase": "race",
+    "kind": "order",
+    "note": "Mercedes vroeg Bottas na zijn pitstop rustiger te rijden zodat Hamilton na zijn stop voor hem kon blijven.",
+    "url": "https://www.formula1.com/en/latest/article/there-are-certain-rules-bottas-has-no-qualms-with-mercedes-singapore.39LHh9U6TjcFKzqTxp4X5V"
+  },
+  {
+    "year": 2019,
+    "round": 15,
+    "ref": "hamilton",
+    "phase": "race",
+    "kind": "order",
+    "note": "Mercedes vroeg Bottas na zijn pitstop rustiger te rijden zodat Hamilton na zijn stop voor hem kon blijven.",
+    "url": "https://www.formula1.com/en/latest/article/there-are-certain-rules-bottas-has-no-qualms-with-mercedes-singapore.39LHh9U6TjcFKzqTxp4X5V"
+  },
+  {
+    "year": 2019,
+    "round": 20,
+    "ref": "albon",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Na contact met Hamilton in de slotfase spinde Albon en viel hij terug tot buiten de punten.",
+    "url": "https://www.formula1.com/en/video/brazil-2019-hamilton-spins-albon-around-and-out-of-the-podium.1687516738252309219"
+  },
+  {
+    "year": 2020,
+    "round": 2,
+    "ref": "perez",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 1,
+    "note": "De rode vlag na de spin van Giovinazzi onderbrak de laatste snelle ronde van Pérez in Q1.",
+    "url": "https://www.formula1.com/es-ES/latest/article/what-the-teams-said-qualifying-in-styria.6aMu9CPb8ZqHisYtmJCQ3V"
+  },
+  {
+    "year": 2021,
+    "round": 5,
+    "ref": "bottas",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 3,
+    "note": "De rode vlag na de crash van Leclerc onderbrak de laatste poging in Q3. De eerder gereden tijd bleef staan.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-monaco-2021.3nP0Et7KdxuHn8nOBI4pnt"
+  },
+  {
+    "year": 2021,
+    "round": 5,
+    "ref": "gasly",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 3,
+    "note": "De rode vlag na de crash van Leclerc onderbrak de laatste poging in Q3. De eerder gereden tijd bleef staan.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-monaco-2021.3nP0Et7KdxuHn8nOBI4pnt"
+  },
+  {
+    "year": 2021,
+    "round": 5,
+    "ref": "hamilton",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 3,
+    "note": "De rode vlag na de crash van Leclerc onderbrak de laatste poging in Q3. De eerder gereden tijd bleef staan.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-monaco-2021.3nP0Et7KdxuHn8nOBI4pnt"
+  },
+  {
+    "year": 2021,
+    "round": 5,
+    "ref": "max_verstappen",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 3,
+    "note": "De rode vlag na de crash van Leclerc onderbrak de laatste poging in Q3. De eerder gereden tijd bleef staan.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-monaco-2021.3nP0Et7KdxuHn8nOBI4pnt"
+  },
+  {
+    "year": 2021,
+    "round": 5,
+    "ref": "sainz",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 3,
+    "note": "De rode vlag na de crash van Leclerc onderbrak de laatste poging in Q3. De eerder gereden tijd bleef staan.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-monaco-2021.3nP0Et7KdxuHn8nOBI4pnt"
+  },
+  {
+    "year": 2021,
+    "round": 7,
+    "ref": "stroll",
+    "phase": "qualifying",
+    "kind": "red_flag",
+    "stage": 1,
+    "note": "De crash van Mick Schumacher beëindigde Q1 terwijl Stroll nog geen geldige tijd had. Zijn eerdere ronde was geschrapt wegens het overschrijden van de baanlimieten.",
+    "url": "https://www.formula1.com/it-IT/latest/article/watch-schumacher-crash-ends-q1-early-at-paul-ricard-and-costs-stroll-a.6Np1NENd5xpAn7F3SqI3ki"
+  },
+  {
+    "year": 2021,
+    "round": 10,
+    "ref": "hamilton",
+    "phase": "race",
+    "kind": "contact",
+    "note": "Hamilton reed na de botsing met Verstappen in Copse door.",
+    "url": "https://www.fia.com/sites/default/files/decision-document/2021%20British%20Grand%20Prix%20-%20Offence%20-%20Car%2044%20-%20Causing%20a%20collision%20with%20car%2033.pdf#page=1"
+  },
+  {
+    "year": 2021,
+    "round": 11,
+    "ref": "max_verstappen",
+    "phase": "race",
+    "kind": "damage",
+    "note": "Verstappen liep bij het incident in de eerste bocht zware schade op en reed na de onderbreking verder met een beschadigde auto.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-hungary-2021.kaRDJ6GzhC746kreYLQKa"
+  },
+  {
+    "year": 2021,
+    "round": 11,
+    "ref": "ricciardo",
+    "phase": "race",
+    "kind": "damage",
+    "note": "Ricciardo reed na de botsing in de eerste bocht met aanzienlijke schade door.",
+    "url": "https://www.formula1.com/es-ES/latest/article/for-a-moment-i-thought-i-got-through-ricciardo-says-turn-1-crash-damage-was.7yANptGM9q5nvyvd2IZ32x"
+  },
+  {
+    "year": 2021,
+    "round": 15,
+    "ref": "max_verstappen",
+    "phase": "qualifying",
+    "kind": "external",
+    "stage": 1,
+    "note": "Verstappen beperkte zich wegens zijn gridstraf tot installatieronden en zette geen tijd in Q1.",
+    "url": "https://www.formula1.com/nl-NL/latest/article/what-the-teams-said-qualifying-in-russia-2021.xuDmZmr7eI5Y3UN2GNNZe"
+  },
+  {
+    "year": 2022,
+    "round": 8,
+    "ref": "max_verstappen",
+    "phase": "race",
+    "kind": "order",
+    "note": "Red Bull vroeg Pérez via de radio om niet met Verstappen te vechten toen die hem naderde. Pérez liet ruimte in de eerste bocht.",
+    "url": "https://racer.com/2022/06/13/no-fighting-was-the-right-call-perez"
+  },
+  {
+    "year": 2022,
+    "round": 8,
+    "ref": "perez",
+    "phase": "race",
+    "kind": "order",
+    "note": "Red Bull vroeg Pérez via de radio om niet met Verstappen te vechten toen die hem naderde. Pérez liet ruimte in de eerste bocht.",
+    "url": "https://racer.com/2022/06/13/no-fighting-was-the-right-call-perez"
+  },
+  {
+    "year": 2022,
+    "round": 17,
+    "ref": "max_verstappen",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 3,
+    "note": "Red Bull riep Verstappen tijdens zijn laatste snelle ronde in Q3 naar de pits om voldoende brandstof over te houden voor de controle. Eerder in Q3 had hij al een tijd gereden.",
+    "url": "https://www.formula1.com/fr-FR/latest/article/what-the-teams-said-qualifying-in-singapore-2022.73u8qmIejC6MnyCmOsqbLp"
+  },
+  {
+    "year": 2023,
+    "round": 4,
+    "ref": "de_vries",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "De Vries raakte de muur en viel uit. Hij nam zelf de verantwoordelijkheid voor zijn fout.",
+    "url": "https://www.formula1.com/en/video/i-screwed-up-and-i-paid-the-price-admits-de-vries-after-crashing-out-in-baku.1764603811165325663"
+  },
+  {
+    "year": 2023,
+    "round": 15,
+    "ref": "russell",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Russell raakte in de laatste ronde de muur en belandde vervolgens in de bandenstapel.",
+    "url": "https://www.formula1.com/en/latest/article/must-see-heartbreak-for-russell-as-he-crashes-out-of-singapore-grand-prix-on.6NmDLfFDzCrA6KzJiTk4DW"
+  },
+  {
+    "year": 2023,
+    "round": 15,
+    "ref": "piastri",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 1,
+    "note": "Piastri kon zijn laatste ronde in Q1 niet afmaken door de rode vlag na de crash van Stroll.",
+    "url": "https://www.formula1.com/pt-BR/latest/article/sainz-pips-russell-and-leclerc-in-ultra-tight-qualifying-battle-in-singapore.1OkUf77rpYue1xTv4iBPg1"
+  },
+  {
+    "year": 2023,
+    "round": 17,
+    "ref": "russell",
+    "phase": "race",
+    "kind": "contact",
+    "note": "Russell reed na de botsing met Hamilton in de eerste bocht verder.",
+    "url": "https://www.formula1.com/en/latest/article/hamilton-takes-full-responsibility-for-first-lap-collision-with-russell-in.3HQXIqJgGzIARBaBQ6qtWS"
+  },
+  {
+    "year": 2024,
+    "round": 11,
+    "ref": "max_verstappen",
+    "phase": "race",
+    "kind": "contact",
+    "note": "Verstappen liep na de botsing met Norris een lekke band op, maakte een pitstop en reed verder.",
+    "url": "https://www.formula1.com/en/latest/article/must-see-huge-drama-in-austria-as-verstappen-and-norris-collide-while.2O8jvDPthMBPbV8Jd62gLB"
+  },
+  {
+    "year": 2024,
+    "round": 11,
+    "ref": "norris",
+    "phase": "race",
+    "kind": "retired",
+    "note": "Norris staakte de race na de botsing met Verstappen. Hij bleef op basis van zijn gereden afstand geklasseerd.",
+    "url": "https://www.formula1.com/en/latest/article/must-see-huge-drama-in-austria-as-verstappen-and-norris-collide-while.2O8jvDPthMBPbV8Jd62gLB"
+  },
+  {
+    "year": 2024,
+    "round": 20,
+    "ref": "perez",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Pérez meldde schade aan de zijkant van zijn auto na zijn gevecht met Lawson.",
+    "url": "https://www.formula1.com/en/latest/article/i-dont-think-it-was-a-very-clever-move-perez-unhappy-with-lawson-over-battle.h2f9hn7RoSo5SpoXsj4QI"
+  },
+  {
+    "year": 2024,
+    "round": 21,
+    "ref": "max_verstappen",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 2,
+    "note": "De rode vlag na de crash van Stroll beëindigde Q2. De Red Bull-rijders konden hun tijden niet meer verbeteren.",
+    "url": "https://www.formula1.com/it-IT/latest/article/red-bull-drivers-left-frustrated-after-dramatic-q2-exit-in-sao-paulo-as-they.7DNX3DUU11zFmM8LkKE9dl"
+  },
+  {
+    "year": 2024,
+    "round": 21,
+    "ref": "perez",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "stage": 2,
+    "note": "De rode vlag na de crash van Stroll beëindigde Q2. De Red Bull-rijders konden hun tijden niet meer verbeteren.",
+    "url": "https://www.formula1.com/it-IT/latest/article/red-bull-drivers-left-frustrated-after-dramatic-q2-exit-in-sao-paulo-as-they.7DNX3DUU11zFmM8LkKE9dl"
+  },
+  {
+    "year": 2026,
+    "round": 21,
+    "ref": "hadjar",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Hadjar verloor in Las Vegas tijd door een gebroken voorvleugel.",
+    "url": "https://www.formula1.com/en/latest/article/hadjar-clueless-on-reason-for-front-wing-failure-as-post-race-penalty-demotes-him-a-place-in-las-vegas-gp.2tF9g5VLiq5P6MtIpiaZ1J"
+  },
+  {
+    "year": 1972,
+    "round": 4,
+    "ref": "gethin",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Gethin miste de chicane en reed tegen de afzetting. De schade aan de neus maakte een einde aan zijn race.",
+    "url": "https://www.statsf1.com/fr/1972/monaco.aspx"
+  },
+  {
+    "year": 1973,
+    "round": 6,
+    "ref": "beltoise",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Beltoise gleed bij het Casino te ver naar buiten en raakte de vangrail. De achterwielophanging brak bij die eerste klap.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1973/35/the-31st-monaco-grand-prix/"
+  },
+  {
+    "year": 1975,
+    "round": 5,
+    "ref": "jarier",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Jarier viel Lauda op de natte baan aan bij Tabac. Hij verloor de controle en raakte in de eerste ronde beide vangrails.",
+    "url": "https://www.statsf1.com/fr/1975/monaco.aspx"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "regazzoni",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Regazzoni ging in de slotfase bij zijn jacht op Scheckter te ver en reed de neus van zijn Ferrari stuk tegen de vangrail.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1976/49/the-34th-monaco-grand-prix-lauda-wins-for-ferrari/"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "hunt",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Tijdens de beslissende kwalificatie liep de versnellingsbak van Hunt drie keer vast. De monteurs moesten de bak telkens openen.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1976/49/the-34th-monaco-grand-prix-lauda-wins-for-ferrari/"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "mass",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Ook Mass kampte in de kwalificatie met een versnellingsbakprobleem bij McLaren.",
+    "url": "https://www.statsf1.com/fr/1976/monaco.aspx"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "nilsson",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "De Lotus van Nilsson sprong steeds uit de tweede versnelling. Hij moest zijn kwalificatieronden zonder die versnelling rijden.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1976/49/the-34th-monaco-grand-prix-lauda-wins-for-ferrari/"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "perkins",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Een wielmoer kwam los en Perkins verloor een voorwiel tijdens de beslissende kwalificatie.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1976/49/the-34th-monaco-grand-prix-lauda-wins-for-ferrari/"
+  },
+  {
+    "year": 1976,
+    "round": 6,
+    "ref": "merzario",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "De achterwielophanging brak in de ongetimede training. De auto van Merzario was voor de laatste kwalificatie niet meer te repareren.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1976/49/the-34th-monaco-grand-prix-lauda-wins-for-ferrari/"
+  },
+  {
+    "year": 1977,
+    "round": 6,
+    "ref": "mario_andretti",
+    "phase": "qualifying",
+    "kind": "external",
+    "stage": 1,
+    "note": "Andretti gleed tijdens de laatste kwalificatie over olie uit de auto van Keegan en raakte de vangrail.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1977/61/monaco-grand-prix-9/"
+  },
+  {
+    "year": 1977,
+    "round": 6,
+    "ref": "stuck",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "De motor van Stuck ging vroeg in de laatste kwalificatie stuk. Hij bleef aangewezen op de tijd van donderdag.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1977/61/monaco-grand-prix-9/"
+  },
+  {
+    "year": 1977,
+    "round": 6,
+    "ref": "keegan",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Olie uit de motor kwam op de achterbanden van Keegan terecht. Het olieverlies hield aan in de laatste kwalificatie.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1977/61/monaco-grand-prix-9/"
+  },
+  {
+    "year": 1978,
+    "round": 5,
+    "ref": "laffite",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Problemen met de tandwielen in de versnellingsbak hinderden Laffite in de kwalificatie.",
+    "url": "https://www.statsf1.com/fr/1978/monaco.aspx"
+  },
+  {
+    "year": 1979,
+    "round": 7,
+    "ref": "jones",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Jones raakte met zijn rechtervoorwiel de vangrail. De stuurstang boog bij de klap en hij moest opgeven.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1979/63/monaco-grand-prix-8/"
+  },
+  {
+    "year": 1979,
+    "round": 7,
+    "ref": "jabouille",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "De transmissie van Jabouille brak. Hij kon in de auto van Arnoux geen goede rijpositie vinden en moest zijn poging opgeven.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1979/63/monaco-grand-prix-8/"
+  },
+  {
+    "year": 1979,
+    "round": 7,
+    "ref": "arnoux",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Een scheur in het uitlaatspruitstuk kostte Arnoux turbodruk in de beslissende kwalificatie.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1979/63/monaco-grand-prix-8/"
+  },
+  {
+    "year": 1981,
+    "round": 6,
+    "ref": "piquet",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Piquet schatte bij Tabac de ruimte verkeerd in toen hij Tambay op een ronde wilde zetten. Hij gleed tegen de vangrail zonder Tambay te raken.",
+    "url": "https://www.motorsportmagazine.com/archive/article/july-1981/78/monaco-grand-prix-7/"
+  },
+  {
+    "year": 1981,
+    "round": 6,
+    "ref": "jabouille",
+    "phase": "qualifying",
+    "kind": "technical",
+    "stage": 1,
+    "note": "Technische problemen belemmerden Jabouille tijdens de kwalificatie. Hij haalde de startopstelling niet.",
+    "url": "https://www.statsf1.com/fr/1981/monaco.aspx"
+  },
+  {
+    "year": 2022,
+    "round": 15,
+    "ref": "hamilton",
+    "phase": "qualifying",
+    "stage": 3,
+    "kind": "lost_attempt",
+    "note": "Na de spin van Pérez maakte de gele vlag een einde aan de laatste snelle ronde in Q3.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-the-netherlands.20BtHJsKtp7QUVaTE2hnhH"
+  },
+  {
+    "year": 2022,
+    "round": 15,
+    "ref": "russell",
+    "phase": "qualifying",
+    "stage": 3,
+    "kind": "lost_attempt",
+    "note": "Na de spin van Pérez maakte de gele vlag een einde aan de laatste snelle ronde in Q3.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-the-netherlands.20BtHJsKtp7QUVaTE2hnhH"
+  },
+  {
+    "year": 2022,
+    "round": 15,
+    "ref": "tsunoda",
+    "phase": "qualifying",
+    "stage": 3,
+    "kind": "lost_attempt",
+    "note": "Na de spin van Pérez maakte de gele vlag een einde aan de laatste snelle ronde in Q3.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-the-netherlands.20BtHJsKtp7QUVaTE2hnhH"
+  },
+  {
+    "year": 2023,
+    "round": 6,
+    "ref": "norris",
+    "phase": "qualifying",
+    "stage": 3,
+    "kind": "lost_attempt",
+    "note": "Norris trof Leclerc in de tunnel en werd op zijn snelle ronde in Q3 gehinderd.",
+    "url": "https://www.formula1.com/es-ES/latest/article/leclerc-hit-with-three-place-grid-penalty-for-impeding-norris-in-monaco.2OJL1fzUqp8U5vQqhXEzG3"
+  },
+  {
+    "year": 2023,
+    "round": 8,
+    "ref": "gasly",
+    "phase": "qualifying",
+    "stage": 1,
+    "kind": "lost_attempt",
+    "note": "Gasly moest voor Sainz uitwijken bij de laatste chicane en verloor zijn slotpoging in Q1.",
+    "url": "https://www.formula1.com/it-IT/latest/article/sainz-handed-three-place-grid-penalty-for-impeding-gasly-in-montreal.54sHU8kH2Rn0ETKlweeQdR"
+  },
+  {
+    "year": 1954,
+    "round": 6,
+    "ref": "lang",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Motor Sport noemt een geblokkeerde transmissie als oorzaak en betwist de uitleg van Mercedes. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1954_German_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/march-1995/54/one-race-wonder/"
+  },
+  {
+    "year": 1955,
+    "round": 5,
+    "ref": "kling",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Kling spinde, maar de precieze aanleiding ontbreekt. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1955_Dutch_Grand_Prix",
+    "second": "https://www.formulaonehistory.com/1955-dutch-grand-prix/"
+  },
+  {
+    "year": 1960,
+    "round": 10,
+    "ref": "surtees",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Surtees spinde en Clark raakte hem. De schade door dat contact en de oorzaak van de spin zijn lastig te scheiden. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1960_United_States_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/december-1960/41/2nd-american-grand-prix/"
+  },
+  {
+    "year": 1966,
+    "round": 6,
+    "ref": "clark",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Clark maakte op de verkeerde banden een fout en spinde in een greppel.",
+    "url": "https://en.wikipedia.org/wiki/1966_German_Grand_Prix",
+    "second": "https://f1i.com/images/313554-mixing-things-germany-66.html"
+  },
+  {
+    "year": 1967,
+    "round": 2,
+    "ref": "courage",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De spin en de afgeslagen motor zijn bevestigd. Het verslag verklaart de spin niet. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1967_Monaco_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/june-1967/35/xxv-monaco-grand-prix/"
+  },
+  {
+    "year": 1968,
+    "round": 10,
+    "ref": "gavin",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De spin van Servoz-Gavin kostte hem zijn positie. De oorzaak blijft open. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1968_Canadian_Grand_Prix",
+    "second": "https://www.grandprix.com/races/canadian-gp-1968.html"
+  },
+  {
+    "year": 1971,
+    "round": 3,
+    "ref": "hill",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Hill maakte in de tweede ronde een fout bij Tabac en raakte de muur.",
+    "url": "https://en.wikipedia.org/wiki/1971_Monaco_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/july-1971/44/the-29th-monaco-grand-prix/"
+  },
+  {
+    "year": 1975,
+    "round": 5,
+    "ref": "watson",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Watson moest uitwijken voor Brambilla. Daarbij sloeg zijn motor af. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1975_Monaco_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/june-1975/26/33rd-monaco-grand-prix/"
+  },
+  {
+    "year": 1975,
+    "round": 6,
+    "ref": "jarier",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De uitslag bevestigt een spin na dertien ronden, zonder oorzaak. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1975_Belgian_Grand_Prix",
+    "second": "https://www.grandprix.com/races/belgian-gp-1975.html"
+  },
+  {
+    "year": 1975,
+    "round": 12,
+    "ref": "mario_andretti",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De Parnelli spinde al in de openingsronde in de regen. De oorzaak is niet vastgesteld. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1975_Austrian_Grand_Prix",
+    "second": "https://atlasf1.autosport.com/2003/nov26/okeefe.html"
+  },
+  {
+    "year": 1976,
+    "round": 10,
+    "ref": "peterson",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Peterson verloor bij Flugplatz de controle. De aanleiding wordt niet benoemd. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1976_German_Grand_Prix",
+    "second": "https://www.grandprix.com/races/german-gp-1976.html"
+  },
+  {
+    "year": 1976,
+    "round": 13,
+    "ref": "hunt",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Het verslag toont de spin in Monza, zonder de oorzaak vast te stellen. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1976_Italian_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/october-1976/23/italian-grand-prix-10/"
+  },
+  {
+    "year": 1977,
+    "round": 5,
+    "ref": "keegan",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De terugblik bevestigt een spin voor halfweg, zonder verklaring. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1977_Spanish_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/june-1977/70/spanish-grand-prix-10/"
+  },
+  {
+    "year": 1977,
+    "round": 7,
+    "ref": "mass",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Het gladde wegdek speelde een rol. Geen concrete rijfout vastgesteld. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1977_Belgian_Grand_Prix",
+    "second": "https://www.formula1.com/nl-NL/latest/article/moments-in-time-the-belgian-grand-prix.2bJxwoBEgCzcC1Yrlzj1Qv"
+  },
+  {
+    "year": 1977,
+    "round": 7,
+    "ref": "reutemann",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De spin volgde enkele ronden na zijn inhaalactie op Mass. De aanleiding blijft onbekend. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1977_Belgian_Grand_Prix",
+    "second": "https://www.grandprix.com/races/belgian-gp-1977.html"
+  },
+  {
+    "year": 1979,
+    "round": 9,
+    "ref": "piquet",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Piquet maakte aan het einde van ronde twee een fout bij Woodcote en spinde van de baan.",
+    "url": "https://en.wikipedia.org/wiki/1979_British_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/august-1979/33/the-british-grand-prix-9/"
+  },
+  {
+    "year": 1979,
+    "round": 15,
+    "ref": "laffite",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De Ligier eindigde na een spin in de vanghekken. Ook Ickx ging daar van de baan. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1979_United_States_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/november-1979/39/united-states-east-grand-prix-2/"
+  },
+  {
+    "year": 1981,
+    "round": 13,
+    "ref": "watson",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Watson verloor in ronde twintig bij het uitkomen van Lesmo twee de controle en raakte de vangrail.",
+    "url": "https://en.wikipedia.org/wiki/1981_Italian_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/october-1981/46/the-italian-grand-prix-10/"
+  },
+  {
+    "year": 1984,
+    "round": 10,
+    "ref": "manfred_winkelhock",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Motor Sport houdt er expliciet rekening mee dat een andere auto de spin veroorzaakte. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1984_British_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/august-1984/59/the-british-grand-prix-15/"
+  },
+  {
+    "year": 1984,
+    "round": 14,
+    "ref": "mansell",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De uitslag vermeldt een spin en geeft geen verdere oorzaak. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1984_Italian_Grand_Prix",
+    "second": "https://www.fia.com/sites/default/files/f1_gp_italia_2017_media_kit_def_29-08_1.pdf#page=83"
+  },
+  {
+    "year": 1986,
+    "round": 7,
+    "ref": "piquet",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Piquet nam te veel risico in de linkerbocht voor de laatste chicane en crashte in de bandenstapel.",
+    "url": "https://en.wikipedia.org/wiki/1986_Detroit_Grand_Prix",
+    "second": "https://www.autosport.com/f1/news/grand-prix-gold-detroit-gp-1986-5091203/5091203/"
+  },
+  {
+    "year": 1987,
+    "round": 16,
+    "ref": "streiff",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De uitslag registreert een spin, zonder onderbouwing van een fout. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1987_Australian_Grand_Prix",
+    "second": "https://lapledger.org/cars/tyrrell-dg016"
+  },
+  {
+    "year": 1988,
+    "round": 13,
+    "ref": "berger",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De uitslag bevestigt een spin, zonder duidelijke aanleiding. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1988_Portuguese_Grand_Prix",
+    "second": "https://www.formuradar.com/en/results/1988/13"
+  },
+  {
+    "year": 1988,
+    "round": 16,
+    "ref": "nannini",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Motor Sport wijst bij beide Benettons op een structureel gebrek aan mechanische grip. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1988_Australian_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/december-1988/18/the-end-of-an-era-2/"
+  },
+  {
+    "year": 1989,
+    "round": 8,
+    "ref": "alesi",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Alesi spinde bij Club van de baan in ronde 29.",
+    "url": "https://en.wikipedia.org/wiki/1989_British_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/august-1989/24/the-price-of-progress/"
+  },
+  {
+    "year": 1989,
+    "round": 11,
+    "ref": "herbert",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De classificatie bevestigt een spin na drie ronden, zonder oorzaak. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1989_Belgian_Grand_Prix",
+    "second": "https://f1almanac.com/r/results/1989/belgian-grand-prix"
+  },
+  {
+    "year": 1990,
+    "round": 12,
+    "ref": "alboreto",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Het resultaat vermeldt een spin kort voor het einde, zonder verklaring. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1990_Italian_Grand_Prix",
+    "second": "https://www.fia.com/sites/default/files/f1_gp_italia_2017_media_kit_def_29-08_1.pdf#page=85"
+  },
+  {
+    "year": 1990,
+    "round": 12,
+    "ref": "alesi",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De spin in ronde vijf is bevestigd. De aanleiding ontbreekt. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1990_Italian_Grand_Prix",
+    "second": "https://www.grandprix.com/races/italian-gp-1990.html"
+  },
+  {
+    "year": 1991,
+    "round": 3,
+    "ref": "alesi",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Bij een inhaalpoging op Modena spinde Alesi in de derde ronde van de baan.",
+    "url": "https://en.wikipedia.org/wiki/1991_San_Marino_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/june-1991/8/formula-one-san-marino-grand-prix/"
+  },
+  {
+    "year": 1991,
+    "round": 3,
+    "ref": "suzuki",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Er staat een spin na twee ronden geregistreerd. Geen nadere toedracht. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1991_San_Marino_Grand_Prix",
+    "second": "https://www.tenthz.com/drivers/suzuki"
+  },
+  {
+    "year": 1991,
+    "round": 3,
+    "ref": "piquet",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Piquet gleed de grindbak in. Het verslag specificeert geen rijfout. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1991_San_Marino_Grand_Prix",
+    "second": "https://www.grandprix.com/races/san-marino-gp-1991.html"
+  },
+  {
+    "year": 1991,
+    "round": 15,
+    "ref": "mansell",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Motor Sport noemt ook turbulentie en een remprobleem bij het te wijd gaan. De oorzaak is betwist. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1991_Japanese_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/december-1991/8/japanese-grand-prix-3/"
+  },
+  {
+    "year": 1992,
+    "round": 4,
+    "ref": "patrese",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Patrese spinde in ronde twintig van de baan toen hij een achterblijver op een ronde probeerde te zetten.",
+    "url": "https://en.wikipedia.org/wiki/1992_Spanish_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/june-1992/8/questions-unanswered/"
+  },
+  {
+    "year": 1992,
+    "round": 4,
+    "ref": "gugelmin",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De classificatie vermeldt een spin na 24 ronden, zonder oorzaak. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1992_Spanish_Grand_Prix",
+    "second": "https://www.grandprix.com/races/spanish-gp-1992.html"
+  },
+  {
+    "year": 1992,
+    "round": 4,
+    "ref": "senna",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Er is ook een lezing met aquaplaning. Een vermijdbare fout staat niet vast. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1992_Spanish_Grand_Prix",
+    "second": "https://www.f1-fansite.com/f1-result/results-1992-formula-1-grand-prix-of-spain/"
+  },
+  {
+    "year": 1992,
+    "round": 5,
+    "ref": "capelli",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De terugblik vermeldt problemen met de achterremmen van Capelli. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1992_San_Marino_Grand_Prix",
+    "second": "https://www.osservatoresportivo.com/blog-detail/post/184110/contact-us"
+  },
+  {
+    "year": 1992,
+    "round": 6,
+    "ref": "capelli",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Het verslag noemt ook een stuurarm. De oorzaak van de eerste spin blijft onduidelijk. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1992_Monaco_Grand_Prix",
+    "second": "https://www.grandprix.com/races/monaco-gp-1992.html"
+  },
+  {
+    "year": 1992,
+    "round": 10,
+    "ref": "katayama",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Katayama spinde van de baan en moest opgeven.",
+    "url": "https://en.wikipedia.org/wiki/1992_German_Grand_Prix",
+    "second": "https://porschecarshistory.com/wp-content/old/biblio4/19/1992%20Grand%20Prix%20Year.pdf#page=90"
+  },
+  {
+    "year": 1992,
+    "round": 10,
+    "ref": "patrese",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De spin bij de aanval op Senna is bevestigd. De precieze aanleiding blijft open. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1992_German_Grand_Prix",
+    "second": "https://www.grandprix.com/races/german-gp-1992.html"
+  },
+  {
+    "year": 1992,
+    "round": 11,
+    "ref": "poele",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De terugblik bevestigt een spin in Hongarije zonder oorzaak. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1992_Hungarian_Grand_Prix",
+    "second": "https://www.formulaonehistory.com/drivers/eric-van-de-poele/"
+  },
+  {
+    "year": 1992,
+    "round": 12,
+    "ref": "boutsen",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Het jaaroverzicht wijst op een vroege overstap naar slicks op een nog natte baan. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1992_Belgian_Grand_Prix",
+    "second": "https://porschecarshistory.com/wp-content/old/biblio4/19/1992%20Grand%20Prix%20Year.pdf#page=106"
+  },
+  {
+    "year": 1992,
+    "round": 15,
+    "ref": "grouillard",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Er staat een spin na zes ronden geregistreerd. Een rijfout is niet aangetoond. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1992_Japanese_Grand_Prix",
+    "second": "https://tracinginsights.com/stats/races/1992/15/japan"
+  },
+  {
+    "year": 1993,
+    "round": 4,
+    "ref": "andretti",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Andretti spinde toen hij Wendlinger wilde passeren. De oorzaak ontbreekt. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1993_San_Marino_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/june-1993/10/canon/"
+  },
+  {
+    "year": 1993,
+    "round": 9,
+    "ref": "andretti",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Michael Andretti spinde in de openingsronde bij Copse van de baan.",
+    "url": "https://en.wikipedia.org/wiki/1993_British_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/august-1993/18/hill-makes-a-point/"
+  },
+  {
+    "year": 1993,
+    "round": 13,
+    "ref": "herbert",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De classificatie bevestigt een ongeluk, zonder informatie over de oorzaak. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1993_Italian_Grand_Prix",
+    "second": "https://www.fia.com/sites/default/files/f1_gp_italia_2017_media_kit_def_29-08_1.pdf#page=86"
+  },
+  {
+    "year": 1994,
+    "round": 1,
+    "ref": "senna",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Senna verloor tijdens de achtervolging op Schumacher de controle over zijn Williams en viel uit.",
+    "url": "https://en.wikipedia.org/wiki/1994_Brazilian_Grand_Prix",
+    "second": "https://www.grandprix.com/races/brazilian-gp-1994.html"
+  },
+  {
+    "year": 1994,
+    "round": 2,
+    "ref": "verstappen",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Jos Verstappen spinde na het verlaten van de pits van de baan en moest opgeven.",
+    "url": "https://en.wikipedia.org/wiki/1994_Pacific_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/june-1994/12/benetton-at-the-double/"
+  },
+  {
+    "year": 1994,
+    "round": 11,
+    "ref": "brundle",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De uitslag vermeldt een spin na 24 ronden, zonder verklaring. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1994_Belgian_Grand_Prix",
+    "second": "https://racecontroldata.com/history/1994/11"
+  },
+  {
+    "year": 1994,
+    "round": 11,
+    "ref": "barrichello",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De baan was glad en Barrichello reed met een volle tank op nieuwe banden. Geen duidelijke eigen fout. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1994_Belgian_Grand_Prix",
+    "second": "https://f1since81.wordpress.com/2018/08/22/1994-belgian-grand-prix/"
+  },
+  {
+    "year": 1994,
+    "round": 14,
+    "ref": "mansell",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Mansell spinde in ronde 48 van de baan en viel uit.",
+    "url": "https://en.wikipedia.org/wiki/1994_European_Grand_Prix",
+    "second": "https://www.racefans.net/2014/10/16/1994-european-grand-prix/"
+  },
+  {
+    "year": 1995,
+    "round": 1,
+    "ref": "katayama",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De uitslag vermeldt een spin. De aanleiding is onbekend. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1995_Brazilian_Grand_Prix",
+    "second": "https://pitstat.com/1995/results/1"
+  },
+  {
+    "year": 1995,
+    "round": 1,
+    "ref": "moreno",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Ook de tweede registratie vermeldt alleen een spin. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1995_Brazilian_Grand_Prix",
+    "second": "https://pitstat.com/1995/results/1"
+  },
+  {
+    "year": 1995,
+    "round": 8,
+    "ref": "brundle",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Een spin na zestien ronden is bevestigd, zonder verdere verklaring. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1995_British_Grand_Prix",
+    "second": "https://www.grandprix.com/races/british-gp-1995.html"
+  },
+  {
+    "year": 1995,
+    "round": 8,
+    "ref": "inoue",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Grandprix.com bevestigt de spin. Of Inoue zelf een fout maakte blijft open. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1995_British_Grand_Prix",
+    "second": "https://www.grandprix.com/races/british-gp-1995.html"
+  },
+  {
+    "year": 1995,
+    "round": 8,
+    "ref": "montermini",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De uitslag vermeldt een spin na 21 ronden, zonder nadere oorzaak. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1995_British_Grand_Prix",
+    "second": "https://www.grandprix.com/races/british-gp-1995.html"
+  },
+  {
+    "year": 1995,
+    "round": 14,
+    "ref": "panis",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Motor Sport bevestigt de spin. De aanleiding wordt niet opgehelderd. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1995_European_Grand_Prix",
+    "second": "https://www.motorsportmagazine.com/archive/article/november-1995/22/european-grand-prix-5/"
+  },
+  {
+    "year": 1995,
+    "round": 15,
+    "ref": "suzuki",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De classificatie bevestigt alleen een spin bij de Pacific GP. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1995_Pacific_Grand_Prix",
+    "second": "https://enaracing.com/1995/pacific-grand-prix/"
+  },
+  {
+    "year": 1995,
+    "round": 17,
+    "ref": "moreno",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Een spin staat geregistreerd. De volgorde van de spin en de schade blijft onzeker. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1995_Australian_Grand_Prix",
+    "second": "https://enaracing.com/1995/australian-grand-prix/"
+  },
+  {
+    "year": 1996,
+    "round": 2,
+    "ref": "villeneuve",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Villeneuve verloor onder druk van Alesi de controle en spinde uit de race.",
+    "url": "https://en.wikipedia.org/wiki/1996_Brazilian_Grand_Prix",
+    "second": "https://www.grandprix.com/races/brazilian-gp-1996.html"
+  },
+  {
+    "year": 1996,
+    "round": 6,
+    "ref": "brundle",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De spin kort voor halfweg is bevestigd. Er staat geen oorzaak bij. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1996_Monaco_Grand_Prix",
+    "second": "https://www.irishtimes.com/sport/panes-profits-as-schumacher-and-hill-slip-up-1.50872"
+  },
+  {
+    "year": 1996,
+    "round": 7,
+    "ref": "damon_hill",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De spin na twee eerdere uitstapjes gebeurde in zware regen. Hill bevestigt de lastige omstandigheden. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1996_Spanish_Grand_Prix",
+    "second": "https://www.formula1.com/en/latest/article/were-streaming-the-1996-spanish-gp-heres-why-you-should-watch.48F2jHJQ2tpgKiHauqcEfw"
+  },
+  {
+    "year": 1996,
+    "round": 7,
+    "ref": "berger",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Berger reed vierde en spinde toen hij Diniz op een ronde probeerde te zetten.",
+    "url": "https://en.wikipedia.org/wiki/1996_Spanish_Grand_Prix",
+    "second": "https://www.grandprix.com/races/spanish-gp-1996.html"
+  },
+  {
+    "year": 1996,
+    "round": 8,
+    "ref": "berger",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Het verslag benoemt het uitbreken van de achterkant, zonder eenduidige verklaring voor de spin. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1996_Canadian_Grand_Prix",
+    "second": "https://f1since81.wordpress.com/author/johnthebloggist/page/4/"
+  },
+  {
+    "year": 1996,
+    "round": 16,
+    "ref": "alesi",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Een spin in de tweede bocht is bevestigd. De aanleiding blijft onbekend. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1996_Japanese_Grand_Prix",
+    "second": "https://www.formulaonehistory.com/1996-japanese-grand-prix/"
+  },
+  {
+    "year": 1996,
+    "round": 16,
+    "ref": "diniz",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Het verslag noemt afnemende remwerking en bandenslijtage bij de chicane. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1996_Japanese_Grand_Prix",
+    "second": "https://www.grandprix.com/races/japanese-gp-1996.html"
+  },
+  {
+    "year": 1997,
+    "round": 1,
+    "ref": "verstappen",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De uitslag registreert een spin, zonder te verklaren waardoor die ontstond. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1997_Australian_Grand_Prix",
+    "second": "https://www.newsonf1.com/1997/97ozres.htm"
+  },
+  {
+    "year": 1997,
+    "round": 1,
+    "ref": "fisichella",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Bij de aanval op Barrichello verloor de Jordan achter grip tijdens het remmen. Een rijfout is niet vastgesteld. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1997_Australian_Grand_Prix",
+    "second": "https://atlasf1.autosport.com/97/aus/galvin.html"
+  },
+  {
+    "year": 1997,
+    "round": 4,
+    "ref": "berger",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Het verslag scheidt het startprobleem van de latere spin, maar geeft geen oorzaak voor de spin. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1997_San_Marino_Grand_Prix",
+    "second": "https://www.grandprix.com/races/san-marino-gp-1997.html"
+  },
+  {
+    "year": 1997,
+    "round": 10,
+    "ref": "villeneuve",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Villeneuve blokkeerde de wielen en beschreef ook hinder van Trulli. De toedracht is omstreden. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1997_German_Grand_Prix",
+    "second": "https://www.grandprix.com/races/german-gp-1997.html"
+  },
+  {
+    "year": 1997,
+    "round": 17,
+    "ref": "diniz",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Een spin staat geregistreerd. De aanleiding van het stilvallen blijft onzeker. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1997_European_Grand_Prix",
+    "second": "https://enaracing.com/1997/european-grand-prix/"
+  },
+  {
+    "year": 1998,
+    "round": 2,
+    "ref": "ralf_schumacher",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De uitslag noemt een spin zonder verdere toedracht. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1998_Brazilian_Grand_Prix",
+    "second": "https://24racing.com/races/1998/brazilian-grand-prix/race"
+  },
+  {
+    "year": 1998,
+    "round": 6,
+    "ref": "tuero",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Er staat een spin geregistreerd. De reden voor het van de baan raken ontbreekt. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1998_Monaco_Grand_Prix",
+    "second": "https://enaracing.com/1998/monaco-grand-prix/"
+  },
+  {
+    "year": 1998,
+    "round": 9,
+    "ref": "damon_hill",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Hill verloor op het vochtige asfalt de controle in de strijd om de zevende plaats met Villeneuve.",
+    "url": "https://en.wikipedia.org/wiki/1998_British_Grand_Prix",
+    "second": "https://www.atlasf1.com/98/bri/burley.html"
+  },
+  {
+    "year": 1999,
+    "round": 3,
+    "ref": "hakkinen",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Häkkinen maakte bij de laatste chicane zelf een fout en crashte uit de leiding.",
+    "url": "https://en.wikipedia.org/wiki/1999_San_Marino_Grand_Prix",
+    "second": "https://www.atlasf1.com/news/1999/1265.htm"
+  },
+  {
+    "year": 1999,
+    "round": 6,
+    "ref": "zonta",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Zonta wist zelf niet of het aan de banden lag of dat hij een fout had gemaakt. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1999_Canadian_Grand_Prix",
+    "second": "https://www.atlasf1.com/news/1999/1348.htm"
+  },
+  {
+    "year": 1999,
+    "round": 7,
+    "ref": "alesi",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Het verslag noemt Alesi als een van vier rijders die door aquaplaning van de baan gingen. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1999_French_Grand_Prix",
+    "second": "https://www.atlasf1.com/news/1999/1384.htm"
+  },
+  {
+    "year": 1999,
+    "round": 13,
+    "ref": "hakkinen",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Häkkinen schakelde bij de eerste chicane per ongeluk naar de eerste versnelling in plaats van de tweede en spinde uit de race.",
+    "url": "https://en.wikipedia.org/wiki/1999_Italian_Grand_Prix",
+    "second": "https://www.atlasf1.com/news/1999/sep/1621.htm"
+  },
+  {
+    "year": 1999,
+    "round": 14,
+    "ref": "fisichella",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Fisichella schreef de spin later toe aan een losgeraakte hoofdsteun. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/1999_European_Grand_Prix",
+    "second": "https://au.motorsport.com/f1/news/european-gp-sauber-preview-2004-05-26/1137863/"
+  },
+  {
+    "year": 2000,
+    "round": 2,
+    "ref": "irvine",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Het verslag noemt een moeilijk bestuurbare Jaguar waarvan de achterkant opnieuw uitbrak. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2000_Brazilian_Grand_Prix",
+    "second": "https://www.atlasf1.com/2000/bra/lupini.html"
+  },
+  {
+    "year": 2000,
+    "round": 4,
+    "ref": "zonta",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Zonta maakte bij Stowe een fout, ging te wijd en spinde de grindbak in.",
+    "url": "https://en.wikipedia.org/wiki/2000_British_Grand_Prix",
+    "second": "https://atlasf1.autosport.com/news/2000/apr/2332.htm"
+  },
+  {
+    "year": 2000,
+    "round": 5,
+    "ref": "diniz",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Het verslag bevestigt een spin in de openingsronde, zonder oorzaak. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2000_Spanish_Grand_Prix",
+    "second": "https://atlasf1.autosport.com/2000/spn/lupini.html"
+  },
+  {
+    "year": 2000,
+    "round": 7,
+    "ref": "wurz",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De uitslag vermeldt een ongeval na achttien ronden, zonder specifieke fout. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2000_Monaco_Grand_Prix",
+    "second": "https://sporteden.com/en-US/history/formula-1/2000/monaco"
+  },
+  {
+    "year": 2000,
+    "round": 7,
+    "ref": "verstappen",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Zijn eigen website bevestigt een spin bij Tabac. Hoe die ontstond blijft onduidelijk. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2000_Monaco_Grand_Prix",
+    "second": "https://news.verstappen.com/nl/article/1715"
+  },
+  {
+    "year": 2000,
+    "round": 8,
+    "ref": "gene",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Meerdere spins staan beschreven, waaronder de laatste in ronde 64. De oorzaak ontbreekt. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2000_Canadian_Grand_Prix",
+    "second": "https://atlasf1.autosport.com/2000/can/lupini.html"
+  },
+  {
+    "year": 2000,
+    "round": 9,
+    "ref": "mazzacane",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De spin halverwege de race is bevestigd, zonder toelichting op de oorzaak. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2000_French_Grand_Prix",
+    "second": "https://www.grandprix.com/races/french-gp-2000.html"
+  },
+  {
+    "year": 2000,
+    "round": 11,
+    "ref": "verstappen",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Het verslag bevestigt dat Verstappen van de baan ging. Een duidelijke rijfout blijkt er niet uit. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2000_German_Grand_Prix",
+    "second": "https://www.grandprix.com/races/german-gp-2000.html"
+  },
+  {
+    "year": 2000,
+    "round": 15,
+    "ref": "salo",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De auto stuurde slecht voordat Salo spinde. Het verslag stelt geen rijfout vast. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2000_United_States_Grand_Prix",
+    "second": "https://www.grandprix.com/races/united-states-gp-2000.html"
+  },
+  {
+    "year": 2000,
+    "round": 16,
+    "ref": "ralf_schumacher",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Ralf vermeldde dat Gené na afloop zijn excuses aanbood. De rol van de achterblijver blijft onduidelijk. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2000_Japanese_Grand_Prix",
+    "second": "https://www.grandprix.com/races/japanese-gp-2000.html"
+  },
+  {
+    "year": 2001,
+    "round": 1,
+    "ref": "bernoldi",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Bernoldi verloor bij het uitkomen van bocht twee de controle en raakte de vangrail.",
+    "url": "https://en.wikipedia.org/wiki/2001_Australian_Grand_Prix",
+    "second": "https://www.autosport.com/f1/news/bernoldi-disappointed-by-debut-mistake-5056241/5056241/"
+  },
+  {
+    "year": 2001,
+    "round": 7,
+    "ref": "montoya",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Montoya ging bij het insturen van het zwembadcomplex te wijd en raakte de vangrail.",
+    "url": "https://en.wikipedia.org/wiki/2001_Monaco_Grand_Prix",
+    "second": "https://atlasf1.autosport.com/2001/mon/elizalde.html"
+  },
+  {
+    "year": 2001,
+    "round": 8,
+    "ref": "montoya",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Montoya kon zelf niet verklaren waarom hij de controle verloor. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2001_Canadian_Grand_Prix",
+    "second": "https://www.atlasf1.com/news/2001/jun/report.php/id/4634/.html"
+  },
+  {
+    "year": 2001,
+    "round": 9,
+    "ref": "alesi",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De uitslag vermeldt een spin en een klassering op drie ronden. De oorzaak is niet bevestigd. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2001_European_Grand_Prix",
+    "second": "https://www.newsonf1.com/2001/races/europe/rres.htm"
+  },
+  {
+    "year": 2001,
+    "round": 13,
+    "ref": "irvine",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Het rondeverslag noemt een incident met Fisichella in de eerste bocht. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2001_Hungarian_Grand_Prix",
+    "second": "https://atlasf1.autosport.com/2001/hun/elizalde.html"
+  },
+  {
+    "year": 2001,
+    "round": 13,
+    "ref": "bernoldi",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De spin van Bernoldi staat in het rondeverslag, zonder duidelijke aanleiding. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2001_Hungarian_Grand_Prix",
+    "second": "https://atlasf1.autosport.com/2001/hun/elizalde.html"
+  },
+  {
+    "year": 2001,
+    "round": 13,
+    "ref": "button",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "The Guardian bevestigt de spin in de laatste bocht en de afgeslagen motor, zonder oorzaak. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2001_Hungarian_Grand_Prix",
+    "second": "https://www.theguardian.com/sport/2001/aug/19/formulaone.formulaone20012"
+  },
+  {
+    "year": 2001,
+    "round": 16,
+    "ref": "ralf_schumacher",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Ralf spinde na 36 ronden. De classificatie maakt de oorzaak niet duidelijk. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2001_United_States_Grand_Prix",
+    "second": "https://racedatahub.com/en/f1/2001/united-states-grand-prix"
+  },
+  {
+    "year": 2002,
+    "round": 5,
+    "ref": "rosa",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De la Rosa wist zelf niet of hij of de auto de oorzaak was. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2002_Spanish_Grand_Prix",
+    "second": "https://au.motorsport.com/f1/news/spanish-gp-jaguar-race-notes-2002-04-29/955382/"
+  },
+  {
+    "year": 2002,
+    "round": 5,
+    "ref": "sato",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Sato beschreef dat zijn auto rechtdoor bleef gaan ondanks het insturen. De oorzaak van het onderstuur blijft open. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2002_Spanish_Grand_Prix",
+    "second": "https://www.atlasf1.com/2002/spn/scarborough.html"
+  },
+  {
+    "year": 2002,
+    "round": 7,
+    "ref": "mcnish",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "McNish verremde zich bij Sainte Dévote en kwam via de binnenste kerbstone in de bandenstapel terecht.",
+    "url": "https://en.wikipedia.org/wiki/2002_Monaco_Grand_Prix",
+    "second": "https://toyotagazooracing.com/archive/ms/en/F1archive/season/gp2002/07_monaco/02_mon_10.html"
+  },
+  {
+    "year": 2002,
+    "round": 10,
+    "ref": "irvine",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De spin in ronde 24 staat vast. De aanleiding wordt niet opgehelderd. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2002_British_Grand_Prix",
+    "second": "https://www.grandprix.com/races/british-gp-2002.html"
+  },
+  {
+    "year": 2002,
+    "round": 13,
+    "ref": "davidson",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Davidson verloor op het stoffige deel van de baan de grip en spinde het grind in. Hij erkende zijn fout.",
+    "url": "https://en.wikipedia.org/wiki/2002_Hungarian_Grand_Prix",
+    "second": "https://www.autosport.com/f1/news/disappointed-davidson-admits-to-mistake-5060847/5060847/"
+  },
+  {
+    "year": 2002,
+    "round": 13,
+    "ref": "button",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "De spin onder druk van Räikkönen is bevestigd. Deze bron bevat geen schulderkenning. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2002_Hungarian_Grand_Prix",
+    "second": "https://au.motorsport.com/f1/news/hungarian-gp-michelin-race-notes-2002-08-18/987607/"
+  },
+  {
+    "year": 2002,
+    "round": 14,
+    "ref": "davidson",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Davidson stuurde te snel in bij Pouhon, kreeg onderstuur en spinde de grindbak in.",
+    "url": "https://en.wikipedia.org/wiki/2002_Belgian_Grand_Prix",
+    "second": "https://atlasf1.autosport.com/news/2002/sep/report.php/id/8451/.html"
+  },
+  {
+    "year": 2002,
+    "round": 17,
+    "ref": "massa",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Massa kwam te dicht achter Villeneuve, ging te wijd en crashte na contact met de kerbstone bij de tweede Degner.",
+    "url": "https://en.wikipedia.org/wiki/2002_Japanese_Grand_Prix",
+    "second": "https://www.atlasf1.com/news/2002/oct/report.php/id/8850/.html"
+  },
+  {
+    "year": 2003,
+    "round": 1,
+    "ref": "matta",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Da Matta wilde Schumacher en Pizzonia binnendoor passeren en spinde de grindbak in.",
+    "url": "https://en.wikipedia.org/wiki/2003_Australian_Grand_Prix",
+    "second": "https://toyotagazooracing.com/archive/ms/en/F1archive/season/gp2003/01_australia/03_aus_07.html"
+  },
+  {
+    "year": 2003,
+    "round": 7,
+    "ref": "frentzen",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Frentzen ging bij de zwembadchicane over de kerbstones, verloor de controle en crashte tegen de vangrail.",
+    "url": "https://en.wikipedia.org/wiki/2003_Monaco_Grand_Prix",
+    "second": "https://www.atlasf1.com/2003/mon/elizalde.html"
+  },
+  {
+    "year": 2004,
+    "round": 4,
+    "ref": "matta",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Da Matta maakte kort na zijn straf een fout, raakte van de baan en moest opgeven.",
+    "url": "https://en.wikipedia.org/wiki/2004_San_Marino_Grand_Prix",
+    "second": "https://www.atlasf1.com/news/2004/apr/report.php/id/13105/.html"
+  },
+  {
+    "year": 2006,
+    "round": 3,
+    "ref": "michael_schumacher",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Schumacher meldt plotseling sterk onderstuur vlak achter Button. Het gras en de klap zijn bevestigd, een specifieke stuurfout niet. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2006_Australian_Grand_Prix",
+    "second": "https://www.autosport.com/f1/news/ferrari-rue-weekend-to-forget-4401273/4401273/"
+  },
+  {
+    "year": 2006,
+    "round": 6,
+    "ref": "montoya",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Montoya kon de spin niet verklaren. McLaren kondigde onderzoek aan naar de oorzaak. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2006_Spanish_Grand_Prix",
+    "second": "https://au.motorsport.com/f1/news/spanish-gp-mclaren-race-notes-2006-05-14/1326109/"
+  },
+  {
+    "year": 2006,
+    "round": 14,
+    "ref": "liuzzi",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Liuzzi meldde problemen met de auto en een mogelijk blokkerende achteras bij het insturen. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2006_Turkish_Grand_Prix",
+    "second": "https://au.motorsport.com/f1/news/turkish-gp-toro-rosso-race-notes/2097318/"
+  },
+  {
+    "year": 2007,
+    "round": 7,
+    "ref": "sato",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Sato spinde van de baan bij bocht drie en kon niet verder.",
+    "url": "https://en.wikipedia.org/wiki/2007_United_States_Grand_Prix",
+    "second": "https://www.autosport.com/general/news/the-complete-2007-us-gp-review-5078359/5078359/"
+  },
+  {
+    "year": 2007,
+    "round": 16,
+    "ref": "sutil",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Sutil koppelde de crash aan de vroege overstap op droogweerbanden toen de regen terugkwam. De individuele oorzaak blijft onzeker. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2007_Chinese_Grand_Prix",
+    "second": "https://www.grandprix.com/races/chinese-gp-2007-sunday-team-quotes.html"
+  },
+  {
+    "year": 2008,
+    "round": 2,
+    "ref": "bourdais",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Bourdais raakte in een duel op de vuile kant van de baan en had kort daarvoor schakelproblemen. De precieze oorzaak is onvoldoende onderbouwd. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2008_Malaysian_Grand_Prix",
+    "second": "https://www.grandprix.com/races/malaysian-gp-2008-sunday-team-quotes.html"
+  },
+  {
+    "year": 2008,
+    "round": 2,
+    "ref": "massa",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Massa ontkende een eigen fout en schreef de spin toe aan een verandering in de auto na het raken van een kerb. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2008_Malaysian_Grand_Prix",
+    "second": "https://www.autosport.com/f1/news/massa-denies-problems-with-new-rules-4418699/4418699/"
+  },
+  {
+    "year": 2008,
+    "round": 9,
+    "ref": "fisichella",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Fisichella meldde sterk korrelende banden en een zware auto op een opdrogende baan. Er is geen specifieke bedieningsfout bevestigd. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2008_British_Grand_Prix",
+    "second": "https://www.grandprix.com/races/british-gp-2008-sunday-team-quotes.html"
+  },
+  {
+    "year": 2008,
+    "round": 9,
+    "ref": "sutil",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Sutil meldde aquaplaning in een plas op een verder opdrogende baan. Een eigen fout is niet aangetoond. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2008_British_Grand_Prix",
+    "second": "https://www.grandprix.com/races/british-gp-2008-sunday-team-quotes.html"
+  },
+  {
+    "year": 2009,
+    "round": 2,
+    "ref": "kovalainen",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Kovalainen spinde van de baan en viel uit.",
+    "url": "https://en.wikipedia.org/wiki/2009_Malaysian_Grand_Prix",
+    "second": "https://www.f1technical.net/news/12069"
+  },
+  {
+    "year": 2009,
+    "round": 6,
+    "ref": "vettel",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Vettel schoof bij het aanremmen van Sainte Dévote tegen de afzetting.",
+    "url": "https://en.wikipedia.org/wiki/2009_Monaco_Grand_Prix",
+    "second": "https://www.autosport.com/f1/news/vettel-bemoans-early-monaco-exit-4430159/4430159/"
+  },
+  {
+    "year": 2009,
+    "round": 15,
+    "ref": "alguersuari",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Alguersuari kon het verlies van de achterkant niet verklaren en wilde de bandenspanning en een mogelijke lekke band laten onderzoeken. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2009_Japanese_Grand_Prix",
+    "second": "https://au.motorsport.com/f1/news/japanese-gp-toro-rosso-race-report-2009-10-08/2364424/"
+  },
+  {
+    "year": 2010,
+    "round": 2,
+    "ref": "petrov",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Petrov en Renault noemen remmen op slicks op een vochtige baan. Een aantoonbaar gemist rempunt is niet bevestigd. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2010_Australian_Grand_Prix",
+    "second": "https://www.grandprix.com/races/australian-gp-2010-sunday-team-quotes.html"
+  },
+  {
+    "year": 2010,
+    "round": 13,
+    "ref": "alonso",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Alonso verloor bij Malmedy op de kerb de controle en belandde tegen de bandenstapel.",
+    "url": "https://en.wikipedia.org/wiki/2010_Belgian_Grand_Prix",
+    "second": "https://www.autosport.com/f1/news/the-complete-2010-belgian-gp-review-5081561/5081561/"
+  },
+  {
+    "year": 2010,
+    "round": 15,
+    "ref": "massa",
+    "phase": "qualifying",
+    "kind": "technical",
+    "note": "De versnellingsbak blokkeerde voordat Massa een tijd kon neerzetten.",
+    "url": "https://en.wikipedia.org/wiki/2010_Singapore_Grand_Prix",
+    "stage": 1
+  },
+  {
+    "year": 2010,
+    "round": 17,
+    "ref": "grassi",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Di Grassi en Virgin verklaarden dat hij crashte bij een uitwijkactie voor Yamamoto. De context maakt een eenzijdige toerekening onhoudbaar. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2010_Korean_Grand_Prix",
+    "second": "https://au.motorsport.com/f1/news/korean-gp-virgin-race-report/2515655/"
+  },
+  {
+    "year": 2010,
+    "round": 17,
+    "ref": "petrov",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Petrov en Renault beschrijven versleten intermediates en gripverlies in extreme omstandigheden. De precieze fout is niet vastgesteld. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2010_Korean_Grand_Prix",
+    "second": "https://www.autosport.com/f1/news/korea-sunday-quotes-renault-4442639/4442639/"
+  },
+  {
+    "year": 2010,
+    "round": 17,
+    "ref": "webber",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Webber raakte de buitenste kerb en spinde tegen de muur voordat hij Rosberg raakte.",
+    "url": "https://en.wikipedia.org/wiki/2010_Korean_Grand_Prix",
+    "second": "https://www.skysports.com/f1/news/6465250/my-fault-admits-webber"
+  },
+  {
+    "year": 2014,
+    "round": 11,
+    "ref": "grosjean",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Grosjean verloor achter de safetycar de controle en crashte.",
+    "url": "https://en.wikipedia.org/wiki/2014_Hungarian_Grand_Prix",
+    "second": "https://www.crash.net/f1/feature/207159/1/f1-driver-quotes-sunday-hungarian-grand-prix"
+  },
+  {
+    "year": 2014,
+    "round": 11,
+    "ref": "perez",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Pérez spinde in de slotbocht tegen de pitmuur.",
+    "url": "https://en.wikipedia.org/wiki/2014_Hungarian_Grand_Prix",
+    "second": "https://www.grandprix.com/races/hungarian-gp-2014-race-report-somebody-forgot-to-tell-him.html"
+  },
+  {
+    "year": 2015,
+    "round": 2,
+    "ref": "ericsson",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Ericsson remde te laat en spinde uit de wedstrijd.",
+    "url": "https://en.wikipedia.org/wiki/2015_Malaysian_Grand_Prix",
+    "second": "https://www.autosport.com/f1/news/malaysia-a-formula-1-breakthrough-despite-spin-says-ericsson-5008870/5008870/"
+  },
+  {
+    "year": 2015,
+    "round": 17,
+    "ref": "vettel",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Vettel spinde opnieuw in de zevende bocht en raakte de afzetting.",
+    "url": "https://en.wikipedia.org/wiki/2015_Mexican_Grand_Prix",
+    "second": "https://www.autosport.com/f1/news/mexican-gp-sebastian-vettel-takes-the-blame-for-race-ending-crash-4998028/4998028/"
+  },
+  {
+    "year": 2015,
+    "round": 19,
+    "ref": "ericsson",
+    "phase": "qualifying",
+    "kind": "technical",
+    "note": "Een technisch probleem hinderde Ericsson in Q1.",
+    "url": "https://en.wikipedia.org/wiki/2015_Abu_Dhabi_Grand_Prix",
+    "stage": 1
+  },
+  {
+    "year": 2015,
+    "round": 19,
+    "ref": "grosjean",
+    "phase": "qualifying",
+    "kind": "technical",
+    "note": "Grosjean moest met technische problemen in Q2 stoppen en zette daarin geen tijd neer.",
+    "url": "https://en.wikipedia.org/wiki/2015_Abu_Dhabi_Grand_Prix",
+    "stage": 2
+  },
+  {
+    "year": 2016,
+    "round": 6,
+    "ref": "nasr",
+    "phase": "qualifying",
+    "kind": "technical",
+    "note": "Een defecte motor dwong Nasr te stoppen in de tunnel tijdens Q1.",
+    "url": "https://en.wikipedia.org/wiki/2016_Monaco_Grand_Prix",
+    "stage": 1
+  },
+  {
+    "year": 2017,
+    "round": 6,
+    "ref": "ericsson",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Ericsson wees op oververhitte remmen en koude banden achter de safetycar. Hij kon de auto niet tijdig afremmen. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2017_Monaco_Grand_Prix",
+    "second": "https://www.autosport.com/f1/news/sauber-f1-driver-ericsson-blames-brakes-and-tyres-for-monaco-crash-5003318/5003318/"
+  },
+  {
+    "year": 2017,
+    "round": 14,
+    "ref": "vettel",
+    "phase": "race",
+    "kind": "contact",
+    "note": "Na contact bij de start spinde Vettel door schade en moest opgeven.",
+    "url": "https://en.wikipedia.org/wiki/2017_Singapore_Grand_Prix"
+  },
+  {
+    "year": 2018,
+    "round": 4,
+    "ref": "grosjean",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Grosjean verloor achter de safetycar de grip en raakte de muur.",
+    "url": "https://en.wikipedia.org/wiki/2018_Azerbaijan_Grand_Prix",
+    "second": "https://www.formula1.com/en/latest/article/grosjean-blames-accidental-switch-bump-for-safety-car-crash.6xSKdQvIreCcEW0OIIs8Is"
+  },
+  {
+    "year": 2018,
+    "round": 10,
+    "ref": "ericsson",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Ericsson sloot zijn DRS te laat en crashte bij Abbey.",
+    "url": "https://en.wikipedia.org/wiki/2018_British_Grand_Prix",
+    "second": "https://www.autosport.com/f1/news/ericssons-british-gp-crash-caused-by-slipping-off-drs-button-5297260/5297260/"
+  },
+  {
+    "year": 2019,
+    "round": 10,
+    "ref": "giovinazzi",
+    "phase": "race",
+    "kind": "technical",
+    "note": "Een technisch defect ging aan de spin van Giovinazzi vooraf.",
+    "url": "https://en.wikipedia.org/wiki/2019_British_Grand_Prix"
+  },
+  {
+    "year": 2019,
+    "round": 11,
+    "ref": "perez",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Pérez spinde na de tiende bocht tegen de binnenmuur.",
+    "url": "https://en.wikipedia.org/wiki/2019_German_Grand_Prix",
+    "second": "https://www.formula1.com/en/latest/article/perez-apologises-to-racing-point-for-stupid-mistake-at-hockenheim.1f338v3q2RTJ4HGJTT9BQe"
+  },
+  {
+    "year": 2019,
+    "round": 16,
+    "ref": "kvyat",
+    "phase": "qualifying",
+    "kind": "technical",
+    "note": "De motorwissel na de derde training was niet op tijd klaar voor de kwalificatie.",
+    "url": "https://en.wikipedia.org/wiki/2019_Russian_Grand_Prix",
+    "stage": 1
+  },
+  {
+    "year": 2020,
+    "round": 4,
+    "ref": "kvyat",
+    "phase": "race",
+    "kind": "technical",
+    "note": "Kvyat crashte na een defect aan de rechter achterband.",
+    "url": "https://en.wikipedia.org/wiki/2020_British_Grand_Prix"
+  },
+  {
+    "year": 2020,
+    "round": 7,
+    "ref": "giovinazzi",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Giovinazzi verloor bij het uitkomen van bocht 14 de controle en raakte de muur.",
+    "url": "https://en.wikipedia.org/wiki/2020_Belgian_Grand_Prix",
+    "second": "https://www.formula1.com/it-IT/latest/article/i-was-pushing-too-much-giovinazzi-explains-second-big-spa-crash-in-two-years.PMZM39QWOGOidmSUo4evJ"
+  },
+  {
+    "year": 2020,
+    "round": 8,
+    "ref": "leclerc",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Leclerc verloor na de herstart de achterkant in de Parabolica en crashte.",
+    "url": "https://en.wikipedia.org/wiki/2020_Italian_Grand_Prix",
+    "second": "https://www.formula1.com/nl-NL/latest/article/leclerc-admits-spectacular-monza-crash-was-my-mistake.4NGAuCDZZz4KyORDcdbQKG"
+  },
+  {
+    "year": 2020,
+    "round": 13,
+    "ref": "russell",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Russell spinde achter de safetycar en raakte de muur.",
+    "url": "https://en.wikipedia.org/wiki/2020_Emilia_Romagna_Grand_Prix",
+    "second": "https://www.formula1.com/it-IT/latest/article/gutted-russell-rues-stupid-mistake-after-crash-behind-safety-car-costs-him.2ZfbuxQPl3A5xhDfXM1mxH"
+  },
+  {
+    "year": 2021,
+    "round": 1,
+    "ref": "mazepin",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Mazepin verloor in de derde bocht de controle en belandde in de afzetting.",
+    "url": "https://en.wikipedia.org/wiki/2021_Bahrain_Grand_Prix",
+    "second": "https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-bahrain-2021.2UUM5Z3u52CJvOGEYxmVGx"
+  },
+  {
+    "year": 2021,
+    "round": 22,
+    "ref": "latifi",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Latifi kwam naast de baan en crashte vervolgens met vervuilde banden bij bocht 14.",
+    "url": "https://en.wikipedia.org/wiki/2021_Abu_Dhabi_Grand_Prix",
+    "second": "https://f1i.com/magazine/428571-team-talk-sunday-in-abu-dhabi-2021.html/10"
+  },
+  {
+    "year": 2022,
+    "round": 7,
+    "ref": "mick_schumacher",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Schumacher verloor in het zwembadgedeelte de controle en raakte de vangrail.",
+    "url": "https://en.wikipedia.org/wiki/2022_Monaco_Grand_Prix",
+    "second": "https://www.motorsport.com/f1/news/schumacher-explains-what-triggered-weird-monaco-gp-crash/10318996/"
+  },
+  {
+    "year": 2022,
+    "round": 9,
+    "ref": "tsunoda",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Tsunoda blokkeerde bij het verlaten van de pits en crashte bij de tweede bocht.",
+    "url": "https://en.wikipedia.org/wiki/2022_Canadian_Grand_Prix",
+    "second": "https://www.formula1.com/en/latest/article/tsunoda-apologetic-over-pit-lane-crash-in-montreal-as-gasly-says-alphatauri.7vdaSdyGatIV7BqtTwzUuk"
+  },
+  {
+    "year": 2022,
+    "round": 13,
+    "ref": "max_verstappen",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "note": "Vermogensverlies verhinderde een representatieve slotpoging in Q3.",
+    "url": "https://www.formula1.com/en/latest/article/mercedes-take-their-first-pole-position-of-2022-as-russell-sets-the-pace-in.6Vqx91758duUbTENjFUaU0",
+    "stage": 3
+  },
+  {
+    "year": 2022,
+    "round": 14,
+    "ref": "bottas",
+    "phase": "race",
+    "kind": "contact",
+    "note": "Bottas raakte betrokken bij de spin van Latifi en bleef in het grind steken.",
+    "url": "https://en.wikipedia.org/wiki/2022_Belgian_Grand_Prix"
+  },
+  {
+    "year": 2022,
+    "round": 19,
+    "ref": "bottas",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Bottas spinde en kwam vast te zitten in het grind.",
+    "url": "https://en.wikipedia.org/wiki/2022_United_States_Grand_Prix",
+    "second": "https://www.formula1.com/en/latest/article/it-was-my-mistake-admits-bottas-as-he-rues-spinning-out-of-us-gp-on-a-day.1kSfefcdkL4qo4Jk9k2eRa"
+  },
+  {
+    "year": 2023,
+    "round": 3,
+    "ref": "albon",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Albon verloor de controle in de zevende bocht en crashte.",
+    "url": "https://en.wikipedia.org/wiki/2023_Australian_Grand_Prix",
+    "second": "https://www.formula1.com/nl-NL/latest/article/im-very-angry-with-myself-albon-shoulders-blame-after-crashing-out-of-p6-in.6pKv2pEWI0W6uVuvIkQwlV"
+  },
+  {
+    "year": 2023,
+    "round": 12,
+    "ref": "hulkenberg",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "note": "Door de reparatie van een hydraulisch lek kon Hülkenberg geen tweede snelle ronde beginnen in Q1.",
+    "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-belgium-2023.7IR6HQs7hSvvhS8IRZUg0a",
+    "stage": 1
+  },
+  {
+    "year": 2023,
+    "round": 19,
+    "ref": "kevin_magnussen",
+    "phase": "race",
+    "kind": "technical",
+    "note": "Magnussen crashte nadat de linker achterophanging het begaf.",
+    "url": "https://en.wikipedia.org/wiki/2023_Mexico_City_Grand_Prix"
+  },
+  {
+    "year": 2023,
+    "round": 21,
+    "ref": "norris",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "McLaren wees op een hobbel in combinatie met koude banden en de positie van de auto. Een individuele fout is onvoldoende aangetoond. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2023_Las_Vegas_Grand_Prix",
+    "second": "https://www.formula1.com/en/latest/article/mclaren-confirm-norris-discharged-after-medical-checks-as-stella-explains.1kgZHuL3DbP7A8srhVZeOv"
+  },
+  {
+    "year": 2024,
+    "round": 2,
+    "ref": "stroll",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Stroll erkende dat hij door een eigen fout de muur raakte en uitviel.",
+    "url": "https://www.formula1.com/es-ES/latest/article/stroll-says-he-needs-to-reset-ahead-of-australia-as-he-explains-cause-of.7eiEZ0pKZI4fDTpR3teo4s",
+    "second": "https://www.astonmartinf1.com/api/news/on-track/the-debrief-by-aramco-saudi-arabian-grand-prix"
+  },
+  {
+    "year": 2024,
+    "round": 4,
+    "ref": "albon",
+    "phase": "race",
+    "kind": "disputed",
+    "note": "Beide auto’s vielen uit na onderling contact tijdens de eerste ronde.",
+    "url": "https://en.wikipedia.org/wiki/2024_Japanese_Grand_Prix"
+  },
+  {
+    "year": 2024,
+    "round": 4,
+    "ref": "ricciardo",
+    "phase": "race",
+    "kind": "disputed",
+    "note": "Beide auto’s vielen uit na onderling contact tijdens de eerste ronde.",
+    "url": "https://en.wikipedia.org/wiki/2024_Japanese_Grand_Prix"
+  },
+  {
+    "year": 2024,
+    "round": 9,
+    "ref": "sargeant",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Sargeant spinde bij de chicane en kon niet verder.",
+    "url": "https://en.wikipedia.org/wiki/2024_Canadian_Grand_Prix",
+    "second": "https://www.williamsf1.com/articles/5d0f76bf-10d2-42a1-b011-0aaae668e858/2024-canadian-grand-prix"
+  },
+  {
+    "year": 2025,
+    "round": 6,
+    "ref": "hamilton",
+    "phase": "race",
+    "kind": "order",
+    "note": "Ferrari liet de coureurs op ronde 38 en 52 van plaats wisselen.",
+    "url": "https://en.wikipedia.org/wiki/2025_Miami_Grand_Prix"
+  },
+  {
+    "year": 2025,
+    "round": 6,
+    "ref": "leclerc",
+    "phase": "race",
+    "kind": "order",
+    "note": "Ferrari liet de coureurs op ronde 38 en 52 van plaats wisselen.",
+    "url": "https://en.wikipedia.org/wiki/2025_Miami_Grand_Prix"
+  },
+  {
+    "year": 2025,
+    "round": 9,
+    "ref": "hamilton",
+    "phase": "race",
+    "kind": "order",
+    "note": "Ferrari gaf Hamilton in ronde negen opdracht om Leclerc voorbij te laten.",
+    "url": "https://en.wikipedia.org/wiki/2025_Spanish_Grand_Prix"
+  },
+  {
+    "year": 2025,
+    "round": 9,
+    "ref": "leclerc",
+    "phase": "race",
+    "kind": "order",
+    "note": "Ferrari gaf Hamilton in ronde negen opdracht om Leclerc voorbij te laten.",
+    "url": "https://en.wikipedia.org/wiki/2025_Spanish_Grand_Prix"
+  },
+  {
+    "year": 2025,
+    "round": 10,
+    "ref": "hamilton",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Hamilton reed in ronde 13 over een marmot en liep schade op.",
+    "url": "https://en.wikipedia.org/wiki/2025_Canadian_Grand_Prix"
+  },
+  {
+    "year": 2025,
+    "round": 12,
+    "ref": "bortoleto",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Bortoleto erkende dat hij bij de herstart een fout maakte op slicks en de controle verloor.",
+    "url": "https://www.formula1.com/en/latest/article/i-made-a-mistake-bortoleto-explains-error-that-led-to-early-exit-from.6ccXD9rgbVWd7B1hMSaJbf",
+    "second": "https://www.pitdebrief.com/post/bortoleto-explains-f1-british-gp-crash-and-shares-delight-over-hulkenbergs-historic-podium/"
+  },
+  {
+    "year": 2025,
+    "round": 15,
+    "ref": "antonelli",
+    "phase": "race",
+    "kind": "order",
+    "note": "Mercedes vroeg Russell om Antonelli voorbij te laten.",
+    "url": "https://en.wikipedia.org/wiki/2025_Dutch_Grand_Prix"
+  },
+  {
+    "year": 2025,
+    "round": 15,
+    "ref": "bortoleto",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Na contact met Stroll was de voorvleugel van Bortoleto beschadigd.",
+    "url": "https://en.wikipedia.org/wiki/2025_Dutch_Grand_Prix"
+  },
+  {
+    "year": 2025,
+    "round": 15,
+    "ref": "hamilton",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Hamilton verloor de controle op de natte belijning in de kombocht en crashte.",
+    "url": "https://www.formula1.com/es-ES/latest/article/must-see-hamilton-dramatically-crashes-out-of-dutch-gp-amid-drops-of-rain.7xFKuvbkGvCiwSPCbhvAsb",
+    "second": "https://www.planetf1.com/news/lewis-hamilton-describes-painful-zandvoort-crash-ferrari-double-dnf"
+  },
+  {
+    "year": 2025,
+    "round": 15,
+    "ref": "russell",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Russell reed met lichte schade door en liet Antonelli later op verzoek van het team passeren.",
+    "url": "https://en.wikipedia.org/wiki/2025_Dutch_Grand_Prix"
+  },
+  {
+    "year": 2025,
+    "round": 17,
+    "ref": "piastri",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Piastri remde in de openingsronde te laat, blokkeerde en belandde in de muur. Hij erkende zijn fout.",
+    "url": "https://www.formula1.com/en/latest/article/more-silly-mistakes-piastri-frustrated-by-lapses-in-judgement-after-crashing.yEKPJX2ePa87SczvkOdk8",
+    "second": "https://www.mclaren.com/racing/formula-1/2025/azerbaijan-grand-prix/race-report/"
+  },
+  {
+    "year": 2025,
+    "round": 18,
+    "ref": "norris",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "De voorvleugel van Norris liep bij contact in de eerste ronde schade op.",
+    "url": "https://en.wikipedia.org/wiki/2025_Singapore_Grand_Prix"
+  },
+  {
+    "year": 2025,
+    "round": 18,
+    "ref": "piastri",
+    "phase": "race",
+    "kind": "contact",
+    "note": "Contact in bocht drie van de eerste ronde kostte Piastri twee posities.",
+    "url": "https://en.wikipedia.org/wiki/2025_Singapore_Grand_Prix"
+  },
+  {
+    "year": 2025,
+    "round": 21,
+    "ref": "bortoleto",
+    "phase": "race",
+    "kind": "contact",
+    "note": "Na contact met Stroll bij de start crashte Bortoleto bij de Senna S.",
+    "url": "https://en.wikipedia.org/wiki/2025_S%C3%A3o_Paulo_Grand_Prix"
+  },
+  {
+    "year": 2025,
+    "round": 21,
+    "ref": "leclerc",
+    "phase": "race",
+    "kind": "contact",
+    "note": "Leclerc verloor een wiel na contact met de Mercedes van Antonelli bij de herstart.",
+    "url": "https://en.wikipedia.org/wiki/2025_S%C3%A3o_Paulo_Grand_Prix"
+  },
+  {
+    "year": 2025,
+    "round": 21,
+    "ref": "max_verstappen",
+    "phase": "race",
+    "kind": "repaired",
+    "note": "Na een lekke linker voorband volgde een extra pitstop. Er is geen aanhoudende schade vastgesteld. De pitronde valt al buiten de tempovergelijking.",
+    "url": "https://en.wikipedia.org/wiki/2025_S%C3%A3o_Paulo_Grand_Prix"
+  },
+  {
+    "year": 2025,
+    "round": 23,
+    "ref": "sainz",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Sainz verloor rondetijd door schade aan de vloer.",
+    "url": "https://en.wikipedia.org/wiki/2025_Qatar_Grand_Prix"
+  },
+  {
+    "year": 2026,
+    "round": 3,
+    "ref": "bearman",
+    "phase": "race",
+    "kind": "disputed",
+    "note": "Bearman crashte bij Spoon tijdens het ontwijken van de langzamere Alpine. De toedracht is niet eenduidig.",
+    "url": "https://en.wikipedia.org/wiki/2026_Japanese_Grand_Prix"
+  },
+  {
+    "year": 2026,
+    "round": 6,
+    "ref": "leclerc",
+    "phase": "race",
+    "kind": "technical",
+    "note": "Leclerc meldde remproblemen bij zijn crash. Een eigen fout is niet aangetoond.",
+    "url": "https://www.formula1.com/en/latest/article/disappointed-sad-angry-leclerc-explains-painful-late-retirement-in-monaco-amid-impossible-brake-situation.7ajdujkiZ9fkwkf6pQVy5N"
+  },
+  {
+    "year": 2026,
+    "round": 7,
+    "ref": "colapinto",
+    "phase": "race",
+    "kind": "order",
+    "note": "Door een opdracht van Alpine kwam Gasly voor Colapinto terecht.",
+    "url": "https://en.wikipedia.org/wiki/2026_Barcelona-Catalunya_Grand_Prix"
+  },
+  {
+    "year": 2026,
+    "round": 7,
+    "ref": "gasly",
+    "phase": "race",
+    "kind": "order",
+    "note": "Door een opdracht van Alpine kwam Gasly voor Colapinto terecht.",
+    "url": "https://en.wikipedia.org/wiki/2026_Barcelona-Catalunya_Grand_Prix"
+  },
+  {
+    "year": 2026,
+    "round": 8,
+    "ref": "antonelli",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "note": "Antonelli brak zijn laatste ronde na de gele vlag bij de crash van Verstappen af.",
+    "url": "https://en.wikipedia.org/wiki/2026_Austrian_Grand_Prix",
+    "stage": 3
+  },
+  {
+    "year": 2026,
+    "round": 8,
+    "ref": "max_verstappen",
+    "phase": "qualifying",
+    "kind": "technical",
+    "note": "Verstappen meldde dat de achtervleugel bij de laatste poging niet goed sloot.",
+    "url": "https://www.formula1.com/en/latest/article/its-just-painful-verstappen-details-recurring-red-bull-issue-behind-his-silverstone-crash.5rxINH6Y6r4hLXpm97Xpj2.5rxINH6Y6r4hLXpm97Xpj2",
+    "stage": 3
+  },
+  {
+    "year": 2026,
+    "round": 9,
+    "ref": "antonelli",
+    "phase": "race",
+    "kind": "damage",
+    "note": "Een tweede stop om beschadigde onderdelen te verwijderen en aanhoudende balansproblemen verstoorden de race.",
+    "url": "https://en.wikipedia.org/wiki/2026_British_Grand_Prix"
+  },
+  {
+    "year": 2026,
+    "round": 9,
+    "ref": "max_verstappen",
+    "phase": "race",
+    "kind": "technical",
+    "note": "Volgens Verstappen sloot de achtervleugel bij Stowe niet volledig. De uitval blijft zonder schuldaftrek.",
+    "url": "https://www.formula1.com/en/latest/article/its-just-painful-verstappen-details-recurring-red-bull-issue-behind-his-silverstone-crash.5rxINH6Y6r4hLXpm97Xpj2.5rxINH6Y6r4hLXpm97Xpj2"
+  },
+  {
+    "year": 2026,
+    "round": 9,
+    "ref": "piastri",
+    "phase": "race",
+    "kind": "damage",
+    "note": "Piastri moest door schade aan de voorvleugel na contact met Lawson al na de eerste ronde stoppen voor reparatie.",
+    "url": "https://en.wikipedia.org/wiki/2026_British_Grand_Prix"
+  },
+  {
+    "year": 2026,
+    "round": 10,
+    "ref": "leclerc",
+    "phase": "qualifying",
+    "kind": "lost_attempt",
+    "note": "Leclerc minderde bij de laatste chicane vaart voor een gele vlag bij de ingang van de pits.",
+    "url": "https://en.wikipedia.org/wiki/2026_Belgian_Grand_Prix",
+    "stage": 3
+  },
+  {
+    "year": 2026,
+    "round": 10,
+    "ref": "ocon",
+    "phase": "race",
+    "kind": "damage",
+    "note": "Ocon kreeg na contact in de eerste ronde een lekke voorband en viel naar achteren terug.",
+    "url": "https://en.wikipedia.org/wiki/2026_Belgian_Grand_Prix"
+  },
+  {
+    "year": 2026,
+    "round": 10,
+    "ref": "piastri",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Piastri liep bij contact met Leclerc schade aan het koetswerk op.",
+    "url": "https://en.wikipedia.org/wiki/2026_Belgian_Grand_Prix"
+  },
+  {
+    "year": 2026,
+    "round": 11,
+    "ref": "russell",
+    "phase": "qualifying",
+    "kind": "technical",
+    "note": "De auto verloor waterdruk na trillingen. Russell moest stoppen.",
+    "url": "https://en.wikipedia.org/wiki/2026_Hungarian_Grand_Prix",
+    "stage": 3
+  },
+  {
+    "year": 2026,
+    "round": 12,
+    "ref": "max_verstappen",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Verstappen gaf op de vochtige belijning gas, verloor de controle en raakte de muur.",
+    "url": "https://www.formula1.com/pt-BR/latest/article/what-the-teams-said-race-day-in-the-netherlands-2026.1GTy1x6hObFlkGkaXKqhNS",
+    "second": "https://racingnews365.nl/verstappen-neemt-verantwoordelijkheid-na-megaklapper-op-zandvoort"
+  },
+  {
+    "year": 2026,
+    "round": 14,
+    "ref": "alonso",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "De voorvleugel van Alonso raakte beschadigd in het contact met Sainz.",
+    "url": "https://en.wikipedia.org/wiki/2026_Spanish_Grand_Prix"
+  },
+  {
+    "year": 2026,
+    "round": 14,
+    "ref": "piastri",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Bij contact met Russell raakte de voorvleugel beschadigd.",
+    "url": "https://en.wikipedia.org/wiki/2026_Spanish_Grand_Prix"
+  },
+  {
+    "year": 2026,
+    "round": 14,
+    "ref": "stroll",
+    "phase": "qualifying",
+    "kind": "technical",
+    "note": "Stroll kon door een vermoedelijk probleem met de waterdruk niet kwalificeren.",
+    "url": "https://en.wikipedia.org/wiki/2026_Spanish_Grand_Prix",
+    "stage": 1
+  },
+  {
+    "year": 2026,
+    "round": 15,
+    "ref": "antonelli",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Antonelli liep vloerschade op door contact met Bearman bij de herstart.",
+    "url": "https://en.wikipedia.org/wiki/2026_Azerbaijan_Grand_Prix"
+  },
+  {
+    "year": 2026,
+    "round": 16,
+    "ref": "leclerc",
+    "phase": "race",
+    "kind": "damage",
+    "note": "Leclerc had na contact met Hülkenberg een pitstop voor een nieuwe voorvleugel nodig.",
+    "url": "https://en.wikipedia.org/wiki/2026_Bahrain_Grand_Prix_in_Malaysia"
+  },
+  {
+    "year": 2026,
+    "round": 19,
+    "ref": "bottas",
+    "phase": "race",
+    "kind": "technical",
+    "note": "Bij het aanremmen voor de eerste bocht brak de ophanging van de Cadillac.",
+    "url": "https://en.wikipedia.org/wiki/2026_Mexico_City_Grand_Prix"
+  },
+  {
+    "year": 2026,
+    "round": 19,
+    "ref": "piastri",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Piastri reed met schade door na contact met Lindblad.",
+    "url": "https://en.wikipedia.org/wiki/2026_Mexico_City_Grand_Prix"
+  },
+  {
+    "year": 2026,
+    "round": 21,
+    "ref": "arvid_lindblad",
+    "phase": "race",
+    "kind": "unresolved",
+    "note": "Lindblad nam de verantwoordelijkheid op zich, maar Racing Bulls wilde de mogelijke bijdrage van de versnellingswissel nog onderzoeken. Geen aftrek voor een eigen fout.",
+    "url": "https://en.wikipedia.org/wiki/2026_Las_Vegas_Grand_Prix",
+    "second": "https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-las-vegas-2026.2UjFcltnN1WABnZawPqeyP"
+  },
+  {
+    "year": 2026,
+    "round": 22,
+    "ref": "hadjar",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Hadjar verloor met een beschadigde voorvleugel plaatsen.",
+    "url": "https://en.wikipedia.org/wiki/2026_Qatar_Grand_Prix"
+  },
+  {
+    "year": 2026,
+    "round": 22,
+    "ref": "russell",
+    "phase": "race",
+    "kind": "limited_damage",
+    "note": "Russell reed na de tweede ronde met vloerschade en vastzittend vuil.",
+    "url": "https://en.wikipedia.org/wiki/2026_Qatar_Grand_Prix"
+  },
+  {
+    "year": 2026,
+    "round": 23,
+    "ref": "bortoleto",
+    "phase": "qualifying",
+    "kind": "technical",
+    "note": "Een hydraulisch lek dwong Bortoleto in Q2 te stoppen.",
+    "url": "https://en.wikipedia.org/wiki/2026_Abu_Dhabi_Grand_Prix",
+    "stage": 2
+  },
+  {
+    "year": 2007,
+    "round": 16,
+    "ref": "hamilton",
+    "phase": "race",
+    "kind": "self_crash",
+    "note": "Hamilton erkende een fout bij het inrijden van de pits op versleten banden. De auto bleef steken in de grindbak.",
+    "url": "https://www.grandprix.com/races/chinese-gp-2007-sunday-team-quotes.html",
+    "second": "https://en.wikipedia.org/wiki/2007_Chinese_Grand_Prix"
+  }
+]
